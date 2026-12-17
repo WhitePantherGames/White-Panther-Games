@@ -1,13 +1,13 @@
 const GAMES = [
-  {
-    id: "panther-dash",
-    title: "Panther Dash",
-    category: "Action",
-    featured: true,
-    thumbnail: "https://placehold.co",
-    url: "games/panther-dash/index.html",
-    description: "Leap across rooftops, dodge obstacles, and set a high score in this fast-paced action runner."
-  },
+{
+  id: "stickman-inferno",
+  title: "Stickman Inferno",
+  category: "Action",
+  featured: true,
+  thumbnail: "https://placehold.co",
+  url: "games/stickman-inferno/index.html",
+  description: "Controls: A/D to move, Space to jump, W to fly, Left Click to shoot fireballs, Q for Rasengan, F for Laser."
+},
   {
     id: "neon-drift",
     title: "Neon Drift",
