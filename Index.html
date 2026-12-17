@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>White Panther Games — Free Online Browser Games</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">🐾</span>
+      <span class="brand-name">White Panther Games</span>
+    </a>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search games..."
+        aria-label="Search games"
+      />
+    </div>
+  </header>
+
+  <nav class="category-bar" id="categoryBar">
+    <button class="pill active" data-category="All">All Games</button>
+    <button class="pill" data-category="Action">Action</button>
+    <button class="pill" data-category="Car">Car</button>
+    <button class="pill" data-category="Puzzle">Puzzle</button>
+    <button class="pill" data-category="Arcade">Arcade</button>
+    <button class="pill" data-category="2 Player">2 Player</button>
+  </nav>
+
+  <main class="container">
+    <div class="section-header">
+      <h1 id="gridTitle">Popular Games</h1>
+      <span id="gameCount" class="count-badge"></span>
+    </div>
+
+    <section class="bento-grid" id="gamesGrid"></section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> White Panther Games. Play free online browser games.</p>
+  </footer>
+
+  <script src="js/games.js"></script>
+  <script>
+    const grid = document.getElementById("gamesGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryBar = document.getElementById("categoryBar");
+    const gridTitle = document.getElementById("gridTitle");
+    const gameCount = document.getElementById("gameCount");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    let activeCategory = "All";
+
+    function renderGames() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = GAMES.filter((game) => {
+        const matchesCategory =
+          activeCategory === "All" || game.category === activeCategory;
+        const matchesSearch =
+          game.title.toLowerCase().includes(query) ||
+          game.category.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      gameCount.textContent = `${filtered.length} ${
+        filtered.length === 1 ? "game" : "games"
+      }`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="empty-msg">No games found matching "${searchInput.value}".</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (game) => `
+          <a href="play.html?game=${encodeURIComponent(game.id)}"
+             class="game-card ${game.featured ? "featured" : ""}">
+            <img src="${game.thumbnail}" alt="${game.title}" loading="lazy" />
+            <div class="card-overlay">
+              <span class="card-tag">${game.category}</span>
+              <h2 class="card-title">${game.title}</h2>
+            </div>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    categoryBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document
+        .querySelectorAll(".pill")
+        .forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category;
+      gridTitle.textContent =
+        activeCategory === "All" ? "Popular Games" : `${activeCategory} Games`;
+      renderGames();
+    });
+
+    searchInput.addEventListener("input", renderGames);
+    renderGames();
+  </script>
+</body>
+</html>
