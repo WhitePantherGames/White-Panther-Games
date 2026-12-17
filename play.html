@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play — White Panther Games</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">🐾</span>
+      <span class="brand-name">White Panther Games</span>
+    </a>
+    <a href="index.html" class="back-btn">← All Games</a>
+  </header>
+
+  <main class="container player-layout">
+    <div class="player-wrapper" id="playerWrapper">
+      <iframe
+        id="gameFrame"
+        src=""
+        title="Game Player"
+        allow="fullscreen; gamepad; autoplay"
+        allowfullscreen
+      ></iframe>
+
+      <div class="player-controls">
+        <div class="player-meta">
+          <img id="gameThumb" src="" alt="" />
+          <div>
+            <h1 id="gameTitle">Loading...</h1>
+            <span id="gameCategory" class="card-tag"></span>
+          </div>
+        </div>
+
+        <button id="fullscreenBtn" class="action-btn">⛶ Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="game-info">
+      <h2>About This Game</h2>
+      <p id="gameDesc"></p>
+    </div>
+
+    <div class="section-header">
+      <h2>More Games</h2>
+    </div>
+    <section class="bento-grid" id="relatedGrid"></section>
+  </main>
+
+  <script src="js/games.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const gameId = params.get("game");
+    const currentGame = GAMES.find((g) => g.id === gameId) || GAMES[0];
+
+    document.title = `${currentGame.title} — White Panther Games`;
+    document.getElementById("gameFrame").src = currentGame.url;
+    document.getElementById("gameThumb").src = currentGame.thumbnail;
+    document.getElementById("gameTitle").textContent = currentGame.title;
+    document.getElementById("gameCategory").textContent = currentGame.category;
+    document.getElementById("gameDesc").textContent = currentGame.description;
+
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const gameFrame = document.getElementById("gameFrame");
+
+    fullscreenBtn.addEventListener("click", () => {
+      if (gameFrame.requestFullscreen) {
+        gameFrame.requestFullscreen();
+      } else if (gameFrame.webkitRequestFullscreen) {
+        gameFrame.webkitRequestFullscreen();
+      }
+    });
+
+    const related = GAMES.filter((g) => g.id !== currentGame.id).slice(0, 8);
+    document.getElementById("relatedGrid").innerHTML = related
+      .map(
+        (game) => `
+        <a href="play.html?game=${encodeURIComponent(game.id)}" class="game-card">
+          <img src="${game.thumbnail}" alt="${game.title}" loading="lazy" />
+          <div class="card-overlay">
+            <span class="card-tag">${game.category}</span>
+            <h3 class="card-title">${game.title}</h3>
+          </div>
+        </a>
+      `
+      )
+      .join("");
+  </script>
+</body>
+</html>
