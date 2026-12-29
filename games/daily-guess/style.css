@@ -8,9 +8,24 @@ body {
   border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.4);
 }
 header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-h1 { font-size: 1.25rem; margin: 0; }
+.title-group, .header-actions { display: flex; align-items: center; gap: 8px; }
+h1 { font-size: 1.2rem; margin: 0; }
+.streak { margin: 0; font-size: 0.9rem; }
 .badge { background: #38bdf8; color: #0f172a; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; }
-.clues { display: grid; gap: 8px; margin: 18px 0; }
+.icon-btn {
+  flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  background: #334155; color: #f8fafc; font-weight: 700; display: grid; place-items: center;
+}
+.mode-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  background: #0f172a; padding: 4px; border-radius: 10px; margin-top: 14px;
+}
+.tab {
+  padding: 8px; border-radius: 7px; background: transparent; color: #94a3b8;
+  font-weight: 600; font-size: 0.85rem;
+}
+.tab.active { background: #38bdf8; color: #0f172a; }
+.clues { display: grid; gap: 8px; margin: 16px 0; }
 .clue { background: #0f172a; padding: 10px 14px; border-radius: 8px; border-left: 3px solid #38bdf8; font-size: 0.95rem; }
 .clue.locked { opacity: 0.4; border-left-color: #475569; }
 .input-wrap { position: relative; }
@@ -33,4 +48,15 @@ button.secondary { background: #334155; color: #f8fafc; }
 .history { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 6px; }
 .history li { background: #7f1d1d; padding: 8px 12px; border-radius: 6px; font-size: 0.9rem; }
 .end-panel { text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid #334155; }
+.modal {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8);
+  display: grid; place-items: center; padding: 16px; z-index: 50;
+}
+.modal-card {
+  width: 100%; max-width: 400px; background: #1e293b; border: 1px solid #334155;
+  border-radius: 16px; padding: 20px;
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; }
+.modal-header h2 { margin: 0; font-size: 1.15rem; }
+.help-list { padding-left: 18px; line-height: 1.6; color: #cbd5e1; margin: 14px 0 18px; }
 .hidden { display: none; }
