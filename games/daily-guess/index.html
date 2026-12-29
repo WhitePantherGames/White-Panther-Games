@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Movie & Song Guess — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <header>
+      <span class="badge" id="category-badge">MOVIE</span>
+      <h1>Daily Guess <span id="day-number">#1</span></h1>
+      <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
+    </header>
+
+    <section id="clues-box" class="clues"></section>
+
+    <section id="controls">
+      <div class="input-wrap">
+        <input type="text" id="guess-input" placeholder="Type a movie or song title..." autocomplete="off" />
+        <ul id="suggestions" class="suggestions hidden"></ul>
+      </div>
+      <div class="btn-row">
+        <button id="submit-btn">Guess</button>
+        <button id="skip-btn" class="secondary">Skip (+1 Clue)</button>
+      </div>
+    </section>
+
+    <ul id="history" class="history"></ul>
+
+    <section id="end-panel" class="end-panel hidden">
+      <h2 id="result-title"></h2>
+      <p id="answer-reveal"></p>
+      <p class="timer">Next puzzle in <span id="countdown">--:--:--</span></p>
+      <button id="share-btn">Copy Result 📋</button>
+    </section>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
