@@ -3,7 +3,7 @@ const PUZZLES = [
     type: "MOVIE",
     answer: "Inception",
     clues: [
-      "2010 • Sci-Fi / Thriller",
+      "2010 • Sci-Fi / Action",
       "Theme: 💤🌀🏢⏳",
       "Quote: \"You mustn't be afraid to dream a little bigger, darling.\"",
       "Directed by Christopher Nolan • Starring Leonardo DiCaprio",
@@ -23,13 +23,35 @@ const PUZZLES = [
   },
   {
     type: "MOVIE",
-    answer: "Spider-Man: Into the Spider-Verse",
+    answer: "The Dark Knight",
     clues: [
-      "2018 • Animated / Superhero",
-      "Theme: 🕷️🎨🌌👟",
-      "Quote: \"Anyone can wear the mask.\"",
-      "Features Miles Morales & Peter B. Parker",
-      "Starts with: S _ _ _ _ _ - M _ N : I _ _ _ ..."
+      "2008 • Superhero / Crime",
+      "Theme: 🦇🃏🏙️🔥",
+      "Quote: \"Why so serious?\"",
+      "Starring Christian Bale & Heath Ledger",
+      "Starts with: T _ E  D _ _ K  K _ _ _ _ T"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Shape of You",
+    clues: [
+      "2017 • Pop / Dancehall",
+      "Vibe: 💃🕺🍻❤️",
+      "Lyric hint: \"The club isn't the best place to find a lover...\"",
+      "Performed by Ed Sheeran",
+      "Starts with: S _ _ _ E  O F  Y _ U"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Interstellar",
+    clues: [
+      "2014 • Sci-Fi / Adventure",
+      "Theme: 🚀🕳️🌽⌚",
+      "Quote: \"Love is the one thing we're capable of perceiving that transcends time and space.\"",
+      "Starring Matthew McConaughey & Anne Hathaway",
+      "Starts with: I _ _ _ _ _ _ _ _ _ _ R"
     ]
   },
   {
@@ -42,12 +64,278 @@ const PUZZLES = [
       "Performed by Queen",
       "Starts with: B _ _ _ _ _ _ _  R _ _ _ _ _ _ Y"
     ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Titanic",
+    clues: [
+      "1997 • Romance / Drama",
+      "Theme: 🚢🧊💎🎻",
+      "Quote: \"I'm the king of the world!\"",
+      "Starring Leonardo DiCaprio & Kate Winslet",
+      "Starts with: T _ _ _ _ _ C"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Believer",
+    clues: [
+      "2017 • Pop Rock",
+      "Vibe: 🥁🔥💪⚡",
+      "Lyric hint: \"First things first, I'ma say all the words inside my head...\"",
+      "Performed by Imagine Dragons",
+      "Starts with: B _ _ _ _ _ _ R"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Avengers: Endgame",
+    clues: [
+      "2019 • Superhero / Sci-Fi",
+      "Theme: 🛡️🔨🧤⏳",
+      "Quote: \"I love you 3000.\"",
+      "Directed by Anthony & Joe Russo • Marvel Studios",
+      "Starts with: A _ _ _ _ _ _ S : E _ _ _ _ _ E"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Levitating",
+    clues: [
+      "2020 • Disco-Pop",
+      "Vibe: 🪩🚀✨🌙",
+      "Lyric hint: \"If you wanna run away with me, I know a galaxy...\"",
+      "Performed by Dua Lipa",
+      "Starts with: L _ _ _ _ _ _ _ _ G"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Jurassic Park",
+    clues: [
+      "1993 • Sci-Fi / Adventure",
+      "Theme: 🦖🌴🚙🧬",
+      "Quote: \"Life, uh, finds a way.\"",
+      "Directed by Steven Spielberg",
+      "Starts with: J _ _ _ _ _ _ C  P _ _ K"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Despacito",
+    clues: [
+      "2017 • Reggaeton / Latin Pop",
+      "Vibe: 🏖️🎸💃☀️",
+      "Lyric hint: \"Sí, sabes que ya llevo un rato mirándote...\"",
+      "Performed by Luis Fonsi ft. Daddy Yankee",
+      "Starts with: D _ _ _ _ _ _ _ O"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "The Lion King",
+    clues: [
+      "1994 • Animated / Musical",
+      "Theme: 🦁👑🌅🐗",
+      "Quote: \"Hakuna Matata! What a wonderful phrase.\"",
+      "Features Simba, Mufasa, and Scar",
+      "Starts with: T _ E  L _ _ N  K _ _ G"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Bad Guy",
+    clues: [
+      "2019 • Electropop",
+      "Vibe: 😈💚🕷️🎧",
+      "Lyric hint: \"So you're a tough guy, like it really rough guy...\"",
+      "Performed by Billie Eilish",
+      "Starts with: B _ D  G _ Y"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Avatar",
+    clues: [
+      "2009 • Sci-Fi / Fantasy",
+      "Theme: 💙🌳🐉🌌",
+      "Quote: \"I see you.\"",
+      "Directed by James Cameron • Set on Pandora",
+      "Starts with: A _ _ _ _ R"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Starboy",
+    clues: [
+      "2016 • R&B / Electropop",
+      "Vibe: ⭐✝️🏎️🖤",
+      "Lyric hint: \"Look what you've done...\"",
+      "Performed by The Weeknd ft. Daft Punk",
+      "Starts with: S _ _ _ _ _ Y"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "The Matrix",
+    clues: [
+      "1999 • Sci-Fi / Cyberpunk",
+      "Theme: 🕶️💊💻🟢",
+      "Quote: \"There is no spoon.\"",
+      "Starring Keanu Reeves as Neo",
+      "Starts with: T _ E  M _ _ _ _ X"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Uptown Funk",
+    clues: [
+      "2014 • Funk-Pop",
+      "Vibe: 🕺🎺🕶️🔥",
+      "Lyric hint: \"This hit, that ice cold, Michelle Pfeiffer, that white gold...\"",
+      "Performed by Mark Ronson ft. Bruno Mars",
+      "Starts with: U _ _ _ _ N  F _ _ K"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Spider-Man: Into the Spider-Verse",
+    clues: [
+      "2018 • Animated / Superhero",
+      "Theme: 🕷️🎨🌌👟",
+      "Quote: \"Anyone can wear the mask.\"",
+      "Features Miles Morales & Peter B. Parker",
+      "Starts with: S _ _ _ _ _ - M _ N : I _ _ O ..."
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Rolling in the Deep",
+    clues: [
+      "2010 • Soul / Pop",
+      "Vibe: 🎤💔🔥🌊",
+      "Lyric hint: \"There's a fire starting in my heart...\"",
+      "Performed by Adele",
+      "Starts with: R _ _ _ _ _ G  I N  T _ E  D _ _ P"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Forrest Gump",
+    clues: [
+      "1994 • Drama / Comedy",
+      "Theme: 🏃‍♂️🍫🏓🪶",
+      "Quote: \"Life was like a box of chocolates. You never know what you're gonna get.\"",
+      "Starring Tom Hanks",
+      "Starts with: F _ _ _ _ _ T  G _ _ P"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Smells Like Teen Spirit",
+    clues: [
+      "1991 • Grunge / Alternative Rock",
+      "Vibe: 🎸🔊🏫🔥",
+      "Lyric hint: \"With the lights out, it's less dangerous...\"",
+      "Performed by Nirvana",
+      "Starts with: S _ _ _ _ S  L _ _ E  T _ _ N  S _ _ _ _ T"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Toy Story",
+    clues: [
+      "1995 • Animated / Family",
+      "Theme: 🤠🚀🧸🛏️",
+      "Quote: \"To infinity and beyond!\"",
+      "Features Woody & Buzz Lightyear",
+      "Starts with: T _ Y  S _ _ _ Y"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Thriller",
+    clues: [
+      "1982 • Pop / Funk",
+      "Vibe: 🧟‍♂️🌕🎃🕺",
+      "Lyric hint: \"Cause this is thriller, thriller night...\"",
+      "Performed by Michael Jackson",
+      "Starts with: T _ _ _ _ _ _ R"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Joker",
+    clues: [
+      "2019 • Psychological Thriller",
+      "Theme: 🤡 stairs 🎭🚬",
+      "Quote: \"Put on a happy face.\"",
+      "Starring Joaquin Phoenix as Arthur Fleck",
+      "Starts with: J _ _ _ R"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Someone Like You",
+    clues: [
+      "2011 • Pop / Ballad",
+      "Vibe: 🎹🌧️💔🎤",
+      "Lyric hint: \"Never mind, I'll find someone like you...\"",
+      "Performed by Adele",
+      "Starts with: S _ _ _ _ _ E  L _ _ E  Y _ U"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "3 Idiots",
+    clues: [
+      "2009 • Comedy / Drama",
+      "Theme: 🎓📸🛠️💡",
+      "Quote: \"All izz well!\"",
+      "Directed by Rajkumar Hirani • Starring Aamir Khan",
+      "Starts with: 3  I _ _ _ _ S"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "Kesariya",
+    clues: [
+      "2022 • Romantic / Bollywood",
+      "Vibe: 🧡✨🌸🎶",
+      "Lyric hint: \"Kesariya tera ishq hai piya...\"",
+      "Sung by Arijit Singh • From Brahmāstra",
+      "Starts with: K _ _ _ _ _ _ A"
+    ]
+  },
+  {
+    type: "MOVIE",
+    answer: "Finding Nemo",
+    clues: [
+      "2003 • Animated / Adventure",
+      "Theme: 🐠🦈🌊🤿",
+      "Quote: \"Just keep swimming.\"",
+      "Set in the Great Barrier Reef & Sydney",
+      "Starts with: F _ _ _ _ _ G  N _ _ O"
+    ]
+  },
+  {
+    type: "SONG",
+    answer: "As It Was",
+    clues: [
+      "2022 • Synth-pop",
+      "Vibe: 🕺🔴🔵🕰️",
+      "Lyric hint: \"In this world, it's just us, you know it's not the same...\"",
+      "Performed by Harry Styles",
+      "Starts with: A S  I T  W _ S"
+    ]
   }
 ];
 
 const EXTRA_TITLES = [
-  "Interstellar", "The Dark Knight", "Avatar", "Titanic", "Shape of You",
-  "Believer", "Levitating", "Avengers: Endgame", "Bad Guy", "Starboy"
+  "Oppenheimer", "Barbie", "Dangal", "Bahubali", "The Godfather",
+  "Pulp Fiction", "Gladiator", "Harry Potter", "Frozen", "Dune",
+  "Anti-Hero", "Flowers", "Cruel Summer", "Stay", "Closer",
+  "Counting Stars", "Radioactive", "Perfect", "Dynamite", "Butter"
 ];
 
 const ALL_TITLES = [...new Set([...PUZZLES.map(p => p.answer), ...EXTRA_TITLES])].sort();
