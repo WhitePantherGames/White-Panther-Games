@@ -340,39 +340,67 @@ const EXTRA_TITLES = [
 
 const ALL_TITLES = [...new Set([...PUZZLES.map(p => p.answer), ...EXTRA_TITLES])].sort();
 const LAUNCH_UTC = Date.UTC(2026, 0, 1);
-const STORAGE_KEY = "wpg_daily_guess_v1";
+const STORAGE_PREFIX = "wpg_daily_guess_v2_";
 
-function getTodayInfo() {
+let currentMode = "ALL"; // "ALL" | "MOVIE" | "SONG"
+let state = null;
+let countdownTimer = null;
+
+function getPool(mode) {
+  return mode === "ALL" ? PUZZLES : PUZZLES.filter(p => p.type === mode);
+}
+
+function getTodayInfo(mode) {
   const now = new Date();
   const todayUTC = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const dayIndex = Math.max(0, Math.floor((todayUTC - LAUNCH_UTC) / 86_400_000));
   const dayKey = now.toISOString().slice(0, 10);
-  return { dayIndex, dayKey, puzzle: PUZZLES[dayIndex % PUZZLES.length] };
+  const pool = getPool(mode);
+  return { dayIndex, dayKey, puzzle: pool[dayIndex % pool.length] };
 }
 
-const { dayIndex, dayKey, puzzle } = getTodayInfo();
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+function loadMode(mode) {
+  currentMode = mode;
+  const { dayKey } = getTodayInfo(mode);
+  const key = STORAGE_PREFIX + mode;
+  let saved = JSON.parse(localStorage.getItem(key) || "null");
 
-if (!state || state.dayKey !== dayKey) {
-  const prevStreak = state?.won ? state.streak : 0;
-  state = { dayKey, guesses: [], done: false, won: false, streak: prevStreak };
-  save();
+  if (!saved || saved.dayKey !== dayKey) {
+    const prevStreak = saved?.won ? saved.streak : 0;
+    saved = { dayKey, guesses: [], done: false, won: false, streak: prevStreak };
+    localStorage.setItem(key, JSON.stringify(saved));
+  }
+  state = saved;
+  render();
 }
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(STORAGE_PREFIX + currentMode, JSON.stringify(state));
 }
 
 const cluesBox = document.getElementById("clues-box");
 const input = document.getElementById("guess-input");
 const suggestions = document.getElementById("suggestions");
 const historyEl = document.getElementById("history");
+const controlsEl = document.getElementById("controls");
 const endPanel = document.getElementById("end-panel");
 
 function render() {
+  const { dayIndex, puzzle } = getTodayInfo(currentMode);
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === currentMode);
+  });
+
   document.getElementById("category-badge").textContent = puzzle.type;
   document.getElementById("day-number").textContent = `#${dayIndex + 1}`;
   document.getElementById("streak-count").textContent = state.streak;
+
+  input.placeholder = currentMode === "MOVIE"
+    ? "Type a movie title..."
+    : currentMode === "SONG"
+      ? "Type a song title..."
+      : "Type a movie or song title...";
 
   const unlocked = state.done ? 5 : Math.min(5, state.guesses.length + 1);
   cluesBox.innerHTML = puzzle.clues.map((text, i) =>
@@ -384,11 +412,15 @@ function render() {
   historyEl.innerHTML = state.guesses.map(g => `<li>❌ ${g}</li>`).join("");
 
   if (state.done) {
-    document.getElementById("controls").classList.add("hidden");
+    controlsEl.classList.add("hidden");
     endPanel.classList.remove("hidden");
     document.getElementById("result-title").textContent = state.won ? "🎉 You Got It!" : "Out of Tries!";
     document.getElementById("answer-reveal").textContent = `Answer: ${puzzle.answer}`;
+    document.getElementById("share-btn").textContent = "Copy Result 📋";
     startCountdown();
+  } else {
+    controlsEl.classList.remove("hidden");
+    endPanel.classList.add("hidden");
   }
 }
 
@@ -397,6 +429,7 @@ function submitGuess(rawValue) {
   const guess = rawValue.trim();
   if (!guess) return;
 
+  const { puzzle } = getTodayInfo(currentMode);
   suggestions.classList.add("hidden");
   input.value = "";
 
@@ -415,6 +448,14 @@ function submitGuess(rawValue) {
   save();
   render();
 }
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    suggestions.classList.add("hidden");
+    input.value = "";
+    loadMode(btn.dataset.mode);
+  });
+});
 
 input.addEventListener("input", () => {
   const q = input.value.trim().toLowerCase();
@@ -435,15 +476,30 @@ document.getElementById("submit-btn").addEventListener("click", () => submitGues
 document.getElementById("skip-btn").addEventListener("click", () => submitGuess("Skipped"));
 
 document.getElementById("share-btn").addEventListener("click", () => {
+  const { dayIndex, puzzle } = getTodayInfo(currentMode);
   const boxes = state.guesses.map(() => "🟥").join("") + (state.won ? "🟩" : "");
   const score = state.won ? `${state.guesses.length + 1}/5` : "X/5";
-  const text = `White Panther Games Daily #${dayIndex + 1} (${puzzle.type}) ${score}\n${boxes}\nhttps://whitepanthergames.com`;
+  const label = currentMode === "ALL" ? puzzle.type : `${currentMode} MODE`;
+  const text = `White Panther Games Daily #${dayIndex + 1} (${label}) ${score}\n${boxes}\nhttps://whitepanthergames.com`;
   navigator.clipboard.writeText(text);
   document.getElementById("share-btn").textContent = "Copied! ✅";
 });
 
+// How to Play modal (auto-opens once on first visit)
+const helpModal = document.getElementById("help-modal");
+const toggleHelp = (show) => helpModal.classList.toggle("hidden", !show);
+document.getElementById("help-btn").addEventListener("click", () => toggleHelp(true));
+document.getElementById("close-help").addEventListener("click", () => toggleHelp(false));
+document.getElementById("start-playing-btn").addEventListener("click", () => toggleHelp(false));
+
+if (!localStorage.getItem("wpg_daily_seen_help")) {
+  toggleHelp(true);
+  localStorage.setItem("wpg_daily_seen_help", "1");
+}
+
 function startCountdown() {
-  setInterval(() => {
+  if (countdownTimer) clearInterval(countdownTimer);
+  const update = () => {
     const now = new Date();
     const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
     const diff = Math.max(0, next - now.getTime());
@@ -451,7 +507,9 @@ function startCountdown() {
     const m = String(Math.floor((diff % 3_600_000) / 60_000)).padStart(2, "0");
     const s = String(Math.floor((diff % 60_000) / 1000)).padStart(2, "0");
     document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
-  }, 1000);
+  };
+  update();
+  countdownTimer = setInterval(update, 1000);
 }
 
-render();
+loadMode("ALL");
