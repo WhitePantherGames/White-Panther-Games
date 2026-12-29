@@ -8,28 +8,37 @@
 </head>
 <body>
   <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
+    </div>
+
     <header>
       <div class="title-group">
         <span class="badge" id="category-badge">MOVIE</span>
+        <span class="badge sub" id="region-badge">HOLLYWOOD</span>
         <h1>Daily Guess <span id="day-number">#1</span></h1>
       </div>
-      <div class="header-actions">
-        <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
-        <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
-      </div>
+      <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
     </header>
 
-    <nav class="mode-tabs" aria-label="Game modes">
-      <button class="tab active" data-mode="ALL">All</button>
-      <button class="tab" data-mode="MOVIE">🎬 Movies</button>
-      <button class="tab" data-mode="SONG">🎵 Songs</button>
+    <nav class="mode-tabs" aria-label="Main category">
+      <button class="tab active" data-type="MOVIE">🎬 Movies</button>
+      <button class="tab" data-type="SONG">🎵 Songs</button>
+    </nav>
+
+    <nav class="sub-tabs" aria-label="Subcategory">
+      <button class="sub-tab active" data-region="ALL">All</button>
+      <button class="sub-tab" data-region="HOLLYWOOD">Hollywood</button>
+      <button class="sub-tab" data-region="BOLLYWOOD">Bollywood</button>
+      <button class="sub-tab" data-region="GLOBAL">Global</button>
     </nav>
 
     <section id="clues-box" class="clues"></section>
 
     <section id="controls">
       <div class="input-wrap">
-        <input type="text" id="guess-input" placeholder="Type a movie or song title..." autocomplete="off" />
+        <input type="text" id="guess-input" placeholder="Type a movie title..." autocomplete="off" />
         <ul id="suggestions" class="suggestions hidden"></ul>
       </div>
       <div class="btn-row">
@@ -56,9 +65,9 @@
       </div>
       <ul class="help-list">
         <li>Guess today's mystery <strong>Movie</strong> or <strong>Song</strong> in <strong>5 tries</strong>.</li>
-        <li>Start with <strong>Clue 1</strong>. Every wrong guess or skip unlocks the next clue.</li>
-        <li>Switch between <strong>All</strong>, <strong>Movies</strong>, and <strong>Songs</strong> tabs for 3 separate daily challenges!</li>
-        <li>A brand-new puzzle unlocks every day at midnight UTC.</li>
+        <li>Every wrong guess or skip unlocks the next clue.</li>
+        <li>Switch between <strong>Movies</strong> and <strong>Songs</strong>, plus <strong>All</strong>, <strong>Hollywood</strong>, <strong>Bollywood</strong>, and <strong>Global</strong> tabs for separate daily challenges!</li>
+        <li>New puzzles unlock every day at <strong>12:00 AM local midnight</strong>.</li>
       </ul>
       <button id="start-playing-btn">Got It!</button>
     </div>
