@@ -30,11 +30,9 @@ async def custom_site():
 
     bundle = "stickman-inferno"
 
-    # the C or js loader could do that but be explicit.
-    appdir = Path(f"/data/data/{bundle}") # /data/data/stickman-inferno
+    appdir = Path(f"/data/data/{bundle}")
     appdir.mkdir()
 
-    # unpack filesystem from compressed archive into work dir
     if platform.window.location.host.find('.itch.zone')>0:
         import zipfile
         async with platform.fopen("stickman-inferno.apk", "rb") as archive:
@@ -47,16 +45,13 @@ async def custom_site():
             tar.extractall(path=appdir.as_posix(), filter='tar')
             tar.close()
 
-    # preloader will change to work dir and prepend it to sys.path
     platform.run_main(PyConfig, loaderhome= appdir / "assets", loadermain=None)
 
-    # wait preloading complete : that includes images and wasm compilation of bundled modules
     while embed.counter()<0:
         await asyncio.sleep(.1)
 
     main = appdir / "assets" / "main.py"
 
-    # test/wait user media interaction
     if not platform.window.MM.UME:
         __import__(__name__).__file__ = main
         msg  = "Ready to start ! Please click/touch page"
@@ -211,128 +206,130 @@ function show_infobox() {
            right: 10px;
            border: 1px solid black;
         }
-    </style>
 
-    <script src="https://github.io"></script>
+        /* Mobile Dual-Joystick Controls */
+        #ff-controls {
+            display: none;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        @media (pointer: coarse), (max-width: 950px) {
+            #ff-controls { display: block; }
+        }
 
-</head>
+        #joy-base {
+            position: absolute;
+            bottom: 28px;
+            left: 28px;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.18) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+            pointer-events: auto;
+            touch-action: none;
+        }
+        #joy-stick {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 52px;
+            height: 52px;
+            margin: -26px 0 0 -26px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(200,210,225,0.55));
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .joy-hint {
+            position: absolute;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+        }
+        .joy-hint.top { top: 6px; left: 50%; transform: translateX(-50%); }
 
-<body>
+        #ff-actions {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            width: 210px;
+            height: 210px;
+            pointer-events: none;
+        }
 
-    <div id="transfer" align=center>
-        <div class="emscripten" id="status">Downloading...</div>
-        <div class="emscripten">
-            <progress value="0" max="100" id="progress"></progress>
-        </div>
-    </div>
+        #shoot-base {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 114px;
+            height: 114px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 110, 20, 0.12) 0%, rgba(255, 130, 40, 0.28) 100%);
+            border: 2px solid rgba(255, 165, 70, 0.65);
+            box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+            pointer-events: auto;
+            touch-action: none;
+        }
+        #shoot-stick {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            margin: -25px 0 0 -25px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffb35c, #ff5e14);
+            border: 2px solid #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+        }
 
-    <canvas class="emscripten" id="canvas"
-width="1px"
-height="1px"
-    oncontextmenu="event.preventDefault()" tabindex=1>
-    </canvas>
+        .ff-btn {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            background: radial-gradient(circle, rgba(20, 24, 34, 0.5) 0%, rgba(255, 255, 255, 0.16) 100%);
+            backdrop-filter: blur(2px);
+            color: #fff;
+            font-weight: 800;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            touch-action: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            transition: transform 0.08s ease, background 0.08s ease;
+        }
+        .ff-btn:active, .ff-btn.active {
+            transform: scale(0.92);
+            border-color: #ff9d3b;
+            background: radial-gradient(circle, rgba(255, 120, 30, 0.8) 0%, rgba(255, 70, 0, 0.5) 100%);
+        }
 
-    <canvas class="emscripten" id="canvas3d"
-width="1280px"
-height="720px"
-    oncontextmenu="event.preventDefault()" tabindex=1 hidden>
-    </canvas>
-
-    <div id="infobox">Loading, please wait ...</div>
-
-    <div id=html></div>
-
-    <div id=crt class=bottomright>
-        <div id="system" hidden>
-            <div class="button-container">
-                <button id="aiostop" disabled>AIO ⏏︎</button>
-                <button id="aiopaused_true" disabled>AIO ■</button>
-                <button id="aiopaused_false" disabled>AIO ▶</button>
-                <button id="pygame_mixer_music_pause" disabled>Music ■</button>
-            </div>
-
-            <div class="button-container">
-                <div id=load_min>min</div>
-                <div id=load_avg>avg</div>
-                <div id=load_max>max</div>
-              <button id="load_rst" disabled>RESET</button>
-            </div>
-
-            <div id="level">(battery level unknown)</div>
-            <div id="stateBattery">(charging state unknown)</div>
-        </div>
-
-        <div id=box class="emscripten_border" hidden=true>
-            <div id="info" class="trinfo"></div>
-            <iframe id="iframe" class="framed" name="iframe"
-width="470px" height="90%"
-allowtransparency="true"
-style="z-index: 10; background: #FFFFFF;"
-frameborder="1"
-                allowfullscreen="true"
-                webkitallowfullscreen="true"
-                msallowfullscreen="true"
-                mozallowfullscreen="true"
-                sandbox="allow-same-origin allow-top-navigation allow-scripts allow-pointer-lock"
-                allow="autoplay; fullscreen *; geolocation; microphone; camera; midi; monetization; xr-spatial-tracking; gamepad; gyroscope; accelerometer; xr; cross-origin-isolated"
-                src="https://github.io"
-                scrolling="yes">
-            </iframe>
-        </div>
-    </div>
-
-    <div id="dlg" hidden>
-        <input type="file" id="dlg_multifile" multiple accept="image/*">
-        <label for="dlg_multifile">Select files</label>
-    </div>
-
-    <div id="pyconsole">
-        <div id="terminal" tabIndex=1 align="left"></div>
-    </div>
-
-    <script type="application/javascript">
-
-    globalThis.__canvas_resized = (self, ecw, ech) => {
-        console.warn("TODO: panda3d canvas monitor", self, ecw, ech)
-    }
-
-    async function custom_onload(debug_hidden) {
-        console.log(__FILE__, "custom_onload")
-        pyconsole.hidden = debug_hidden
-        system.hidden = debug_hidden
-        transfer.hidden = debug_hidden
-        info.hidden = debug_hidden
-        box.hidden = debug_hidden
-        show_infobox()
-    }
-
-    function custom_prerun(){
-        console.log(__FILE__, "custom_prerun")
-    }
-
-    function custom_postrun(){
-        console.log(__FILE__, "custom_postrun")
-    }
-
-    function debug() {
-        python.config.debug = true
-        custom_onload(false)
-        Module.PyRun_SimpleString("shell.uptime()")
-        window_resize()
-    }
-
-    function info_inline(data){
-        document.getElementById("info").innerHTML = data
-    }
-
-    function info_online(url) {
-        fetch(url)
-            .then((response) => response.text())
-            .then((html) => {
-                info_inline(html);
-        })
-        .catch((error) => {
-            console.warn(error);
-        });
-    }
-
+        #btn-laser {
+            top: 12px;
+            right: 26px;
+            width: 64px;
+            height: 64px;
+            font-size: 11px;
+        }
+        #btn-rasengan {
+            bottom: 24px;
+            left: 12px;
