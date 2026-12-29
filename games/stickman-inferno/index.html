@@ -434,7 +434,7 @@ frameborder="1"
 
     </script>
 
-    <!-- Free Fire Style Mobile Controls -->
+  <!-- Dual-Joystick Mobile Controls (Move + Aim/Hold-Shoot) -->
 <style>
   #ff-controls {
     display: none;
@@ -450,7 +450,7 @@ frameborder="1"
     #ff-controls { display: block; }
   }
 
-  /* Left Analog Joystick */
+  /* Left Movement Joystick */
   #joy-base {
     position: absolute;
     bottom: 28px;
@@ -475,38 +475,73 @@ frameborder="1"
     background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(200,210,225,0.55));
     border: 2px solid rgba(255, 255, 255, 0.8);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-    transition: transform 0.04s linear;
   }
   .joy-hint {
     position: absolute;
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.6);
     pointer-events: none;
   }
   .joy-hint.top { top: 6px; left: 50%; transform: translateX(-50%); }
 
-  /* Right Action Cluster (Free Fire Arc) */
+  /* Right Cluster (Aim/Shoot Joystick + Curved Abilities) */
   #ff-actions {
     position: absolute;
-    bottom: 22px;
+    bottom: 24px;
     right: 24px;
-    width: 190px;
-    height: 190px;
+    width: 210px;
+    height: 210px;
     pointer-events: none;
   }
+
+  /* Right Shoot Joystick */
+  #shoot-base {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 114px;
+    height: 114px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 110, 20, 0.12) 0%, rgba(255, 130, 40, 0.28) 100%);
+    border: 2px solid rgba(255, 165, 70, 0.65);
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+    touch-action: none;
+  }
+  #shoot-stick {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    margin: -25px 0 0 -25px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffb35c, #ff5e14);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  }
+
+  /* Ability Buttons Arcing Around Shoot Joystick */
   .ff-btn {
     position: absolute;
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.45);
-    background: radial-gradient(circle, rgba(20, 24, 34, 0.45) 0%, rgba(255, 255, 255, 0.16) 100%);
+    background: radial-gradient(circle, rgba(20, 24, 34, 0.5) 0%, rgba(255, 255, 255, 0.16) 100%);
     backdrop-filter: blur(2px);
     color: #fff;
     font-weight: 800;
     text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     pointer-events: auto;
@@ -517,31 +552,19 @@ frameborder="1"
   .ff-btn:active, .ff-btn.active {
     transform: scale(0.92);
     border-color: #ff9d3b;
-    background: radial-gradient(circle, rgba(255, 120, 30, 0.75) 0%, rgba(255, 70, 0, 0.45) 100%);
+    background: radial-gradient(circle, rgba(255, 120, 30, 0.8) 0%, rgba(255, 70, 0, 0.5) 100%);
   }
 
-  /* Main Big Fire Button (Bottom Right) */
-  #btn-shoot {
-    bottom: 6px;
-    right: 6px;
-    width: 86px;
-    height: 86px;
-    font-size: 14px;
-    border-width: 3px;
-    border-color: rgba(255, 165, 70, 0.75);
-  }
-  /* Laser Button (Top-Right of Shoot) */
   #btn-laser {
-    top: 14px;
-    right: 14px;
+    top: 12px;
+    right: 26px;
     width: 64px;
     height: 64px;
     font-size: 11px;
   }
-  /* Rasengan Button (Left of Shoot) */
   #btn-rasengan {
-    bottom: 18px;
-    left: 14px;
+    bottom: 24px;
+    left: 12px;
     width: 66px;
     height: 66px;
     font-size: 10px;
@@ -549,17 +572,19 @@ frameborder="1"
 </style>
 
 <div id="ff-controls">
-  <!-- Left Joystick -->
+  <!-- Left Movement Joystick -->
   <div id="joy-base">
     <span class="joy-hint top">FLY / JUMP</span>
     <div id="joy-stick"></div>
   </div>
 
-  <!-- Right Free Fire Style Buttons -->
+  <!-- Right Shoot Joystick + Curved Abilities -->
   <div id="ff-actions">
     <button class="ff-btn" id="btn-laser">LASER</button>
     <button class="ff-btn" id="btn-rasengan">RASENGAN</button>
-    <button class="ff-btn" id="btn-shoot">SHOOT</button>
+    <div id="shoot-base">
+      <div id="shoot-stick">SHOOT</div>
+    </div>
   </div>
 </div>
 
@@ -585,13 +610,13 @@ frameborder="1"
     if (canvas) canvas.dispatchEvent(ev);
   }
 
-  // --- 1. Analog Joystick Logic (Move + Jump + Fly) ---
+  // --- 1. Left Analog Joystick (Move + Jump + Fly) ---
   const base = document.getElementById('joy-base');
   const stick = document.getElementById('joy-stick');
   const maxDist = 42;
   let joyTouchId = null;
 
-  function updateJoystick(clientX, clientY) {
+  function updateMoveJoystick(clientX, clientY) {
     const rect = base.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
@@ -606,16 +631,13 @@ frameborder="1"
 
     stick.style.transform = `translate(${dx}px, ${dy}px)`;
 
-    // Horizontal: A / D
     setKey('a', 'KeyA', 65, dx < -14);
     setKey('d', 'KeyD', 68, dx > 14);
-
-    // Vertical Up: Jump (Space) + High Up: Fly (W)
     setKey(' ', 'Space', 32, dy < -18);
     setKey('w', 'KeyW', 87, dy < -26);
   }
 
-  function resetJoystick() {
+  function resetMoveJoystick() {
     joyTouchId = null;
     stick.style.transform = 'translate(0px, 0px)';
     setKey('a', 'KeyA', 65, false);
@@ -629,28 +651,121 @@ frameborder="1"
     e.stopPropagation();
     const t = e.changedTouches[0];
     joyTouchId = t.identifier;
-    updateJoystick(t.clientX, t.clientY);
+    updateMoveJoystick(t.clientX, t.clientY);
   }, { passive: false });
 
   base.addEventListener('touchmove', (e) => {
     e.preventDefault();
     e.stopPropagation();
     for (const t of e.changedTouches) {
-      if (t.identifier === joyTouchId) {
-        updateJoystick(t.clientX, t.clientY);
-      }
+      if (t.identifier === joyTouchId) updateMoveJoystick(t.clientX, t.clientY);
     }
   }, { passive: false });
 
-  const endJoy = (e) => {
+  const endMoveJoy = (e) => {
     for (const t of e.changedTouches) {
-      if (t.identifier === joyTouchId) resetJoystick();
+      if (t.identifier === joyTouchId) resetMoveJoystick();
     }
   };
-  base.addEventListener('touchend', endJoy);
-  base.addEventListener('touchcancel', endJoy);
+  base.addEventListener('touchend', endMoveJoy);
+  base.addEventListener('touchcancel', endMoveJoy);
 
-  // --- 2. Ability Buttons (Laser = F, Rasengan = Q) ---
+  // --- 2. Right Holdable Aim & Shoot Joystick ---
+  const shootBase = document.getElementById('shoot-base');
+  const shootStick = document.getElementById('shoot-stick');
+  const shootMaxDist = 38;
+  let shootTouchId = null;
+  let shootInterval = null;
+  let aimAngle = 0;
+
+  function dispatchAimMouse(type) {
+    const target = document.querySelector('canvas') || document.body;
+    const rect = target.getBoundingClientRect();
+    const centerX = rect.left + rect.width * 0.5;
+    const centerY = rect.top + rect.height * 0.5;
+    const radius = Math.min(rect.width, rect.height) * 0.35;
+
+    const clientX = centerX + Math.cos(aimAngle) * radius;
+    const clientY = centerY + Math.sin(aimAngle) * radius;
+
+    const ev = new MouseEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      button: 0,
+      buttons: type === 'mouseup' ? 0 : 1,
+      clientX,
+      clientY
+    });
+    target.dispatchEvent(ev);
+    window.dispatchEvent(ev);
+  }
+
+  function updateShootJoystick(clientX, clientY) {
+    const rect = shootBase.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    let dx = clientX - cx;
+    let dy = clientY - cy;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist > 6) {
+      aimAngle = Math.atan2(dy, dx);
+    }
+
+    if (dist > shootMaxDist) {
+      dx = (dx / dist) * shootMaxDist;
+      dy = (dy / dist) * shootMaxDist;
+    }
+
+    shootStick.style.transform = `translate(${dx}px, ${dy}px)`;
+    dispatchAimMouse('mousemove');
+  }
+
+  function startFiring() {
+    dispatchAimMouse('mousemove');
+    dispatchAimMouse('mousedown');
+    clearInterval(shootInterval);
+    // Keeps firing continuously while held down
+    shootInterval = setInterval(() => {
+      dispatchAimMouse('mouseup');
+      dispatchAimMouse('mousedown');
+    }, 140);
+  }
+
+  function stopFiring() {
+    shootTouchId = null;
+    clearInterval(shootInterval);
+    shootInterval = null;
+    shootStick.style.transform = 'translate(0px, 0px)';
+    dispatchAimMouse('mouseup');
+  }
+
+  shootBase.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const t = e.changedTouches[0];
+    shootTouchId = t.identifier;
+    updateShootJoystick(t.clientX, t.clientY);
+    startFiring();
+  }, { passive: false });
+
+  shootBase.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    for (const t of e.changedTouches) {
+      if (t.identifier === shootTouchId) updateShootJoystick(t.clientX, t.clientY);
+    }
+  }, { passive: false });
+
+  const endShootJoy = (e) => {
+    for (const t of e.changedTouches) {
+      if (t.identifier === shootTouchId) stopFiring();
+    }
+  };
+  shootBase.addEventListener('touchend', endShootJoy);
+  shootBase.addEventListener('touchcancel', endShootJoy);
+
+  // --- 3. Ability Buttons (Laser = F, Rasengan = Q) ---
   function bindKeyButton(elId, key, code, keyCode) {
     const btn = document.getElementById(elId);
     btn.addEventListener('touchstart', (e) => {
@@ -672,41 +787,9 @@ frameborder="1"
 
   bindKeyButton('btn-laser', 'f', 'KeyF', 70);
   bindKeyButton('btn-rasengan', 'q', 'KeyQ', 81);
-
-  // --- 3. Shoot Button (Simulates Left Mouse Click on Canvas) ---
-  const shootBtn = document.getElementById('btn-shoot');
-  function triggerMouse(type) {
-    const target = document.querySelector('canvas') || document.body;
-    const rect = target.getBoundingClientRect();
-    const ev = new MouseEvent(type, {
-      bubbles: true,
-      cancelable: true,
-      button: 0,
-      buttons: type === 'mousedown' ? 1 : 0,
-      clientX: rect.left + rect.width * 0.75,
-      clientY: rect.top + rect.height * 0.5
-    });
-    target.dispatchEvent(ev);
-    window.dispatchEvent(ev);
-  }
-
-  shootBtn.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    shootBtn.classList.add('active');
-    triggerMouse('mousedown');
-  }, { passive: false });
-
-  const endShoot = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    shootBtn.classList.remove('active');
-    triggerMouse('mouseup');
-  };
-  shootBtn.addEventListener('touchend', endShoot, { passive: false });
-  shootBtn.addEventListener('touchcancel', endShoot, { passive: false });
 })();
 </script>
+
 
 </body>
 </html>
