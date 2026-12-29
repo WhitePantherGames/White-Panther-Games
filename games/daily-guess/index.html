@@ -9,10 +9,21 @@
 <body>
   <main class="card">
     <header>
-      <span class="badge" id="category-badge">MOVIE</span>
-      <h1>Daily Guess <span id="day-number">#1</span></h1>
-      <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
+      <div class="title-group">
+        <span class="badge" id="category-badge">MOVIE</span>
+        <h1>Daily Guess <span id="day-number">#1</span></h1>
+      </div>
+      <div class="header-actions">
+        <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
+        <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
+      </div>
     </header>
+
+    <nav class="mode-tabs" aria-label="Game modes">
+      <button class="tab active" data-mode="ALL">All</button>
+      <button class="tab" data-mode="MOVIE">🎬 Movies</button>
+      <button class="tab" data-mode="SONG">🎵 Songs</button>
+    </nav>
 
     <section id="clues-box" class="clues"></section>
 
@@ -36,6 +47,23 @@
       <button id="share-btn">Copy Result 📋</button>
     </section>
   </main>
+
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>How to Play</h2>
+        <button id="close-help" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li>Guess today's mystery <strong>Movie</strong> or <strong>Song</strong> in <strong>5 tries</strong>.</li>
+        <li>Start with <strong>Clue 1</strong>. Every wrong guess or skip unlocks the next clue.</li>
+        <li>Switch between <strong>All</strong>, <strong>Movies</strong>, and <strong>Songs</strong> tabs for 3 separate daily challenges!</li>
+        <li>A brand-new puzzle unlocks every day at midnight UTC.</li>
+      </ul>
+      <button id="start-playing-btn">Got It!</button>
+    </div>
+  </div>
+
   <script src="./game.js"></script>
 </body>
 </html>
