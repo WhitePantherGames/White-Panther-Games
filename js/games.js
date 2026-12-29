@@ -8,5 +8,13 @@ const GAMES = [
     url: "games/stickman-inferno/index.html",
     description: "Controls: A/D to move, Space to jump, W to fly, Left Click to shoot fireballs, Q for Rasengan, F for Laser."
   },
-
+  {
+    id: "daily-guess",
+    title: "Daily Movie & Song Guess",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-guess/favicon.png",
+    url: "games/daily-guess/index.html",
+    description: "Guess today's mystery movie or song in 5 tries! Each wrong guess or skip unlocks a new clue."
+  }
 ];
