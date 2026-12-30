@@ -185,7 +185,7 @@ function render() {
 
     const nextBtn = document.getElementById("next-practice-btn");
     const cdWrap = document.getElementById("countdown-wrap");
-    if (mode === "PRACTICE") {
+    if (mode.startsWith("UNLIM_")) {
       nextBtn.classList.remove("hidden");
       cdWrap.classList.add("hidden");
     } else {
@@ -242,7 +242,7 @@ function handleKey(key) {
   render();
 }
 
-document.getElementById("next-practice-btn").addEventListener("click", () => loadMode("PRACTICE"));
+document.getElementById("next-practice-btn").addEventListener("click", () => loadMode(mode));
 
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => loadMode(btn.dataset.mode));
@@ -264,7 +264,7 @@ document.addEventListener("keydown", (e) => {
 document.getElementById("share-btn").addEventListener("click", () => {
   const { dayIndex } = getTodayInfo();
   const targetWord = TARGET_OBJ.word;
-  const label = mode === "DAILY_4" ? `Daily 4 #${dayIndex + 1}` : mode === "DAILY_5" ? `Daily 5 #${dayIndex + 1}` : "Unlimited Word";
+  const label = mode === "DAILY_4" ? `Daily 4 #${dayIndex + 1}` : mode === "DAILY_5" ? `Daily 5 #${dayIndex + 1}` : `Unlimited ${COLS}-Letter`;
   const grid = state.guesses.map(g =>
     evaluateGuess(g, targetWord).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
   ).join("\n");
