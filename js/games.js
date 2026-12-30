@@ -31,7 +31,7 @@ const GAMES = [
     title: "Country & Flag Quiz",
     category: "Puzzle",
     featured: true,
-    thumbnail: "games/country-quiz/favicon.png",
+    thumbnail: "games/country-quiz/favicon.svg",
     url: "games/country-quiz/index.html",
     description: "Test your world geography with Flags, Capitals, and Landmarks in Endless Streak or Daily 10 mode!"
   }
