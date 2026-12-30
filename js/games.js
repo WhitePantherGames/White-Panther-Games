@@ -97,6 +97,16 @@ const GAMES = [
     thumbnail: "games/car-racing/favicon.svg",
     url: "games/car-racing/index.html",
     description: "Weave through 3 lanes of neon highway traffic, collect turbo coins & shields, and hit Gear 6!"
+  },
+    {
+    id: "cyber-arena-3d",
+    title: "Cyber Arena 3D",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/cyber-arena-3d/favicon.svg",
+    url: "games/cyber-arena-3d/index.html",
+    description: "Step into a 3D neon battle arena! Fight Cyber Bot or a friend in 2-Player mode with 3D movement, shields, and plasma blasts."
   }
+
 
 ];
