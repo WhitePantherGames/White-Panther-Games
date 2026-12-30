@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,8 +14,8 @@
     </div>
 
     <header>
-      <h1>Daily Math <span id="day-number">#1</span></h1>
-      <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
+      <h1>Day <span id="day-number">#1</span> • <span id="progress-badge">1/5</span></h1>
+      <p class="streak">Score: <strong id="score-count">0/5</strong> • 🔥 <strong id="streak-count">0</strong></p>
     </header>
 
     <nav class="mode-tabs" aria-label="Difficulty">
@@ -31,10 +30,16 @@
 
     <section id="keypad" class="keypad" aria-label="Math keypad"></section>
 
+    <section id="round-panel" class="end-panel hidden">
+      <h2 id="round-title"></h2>
+      <p id="round-answer"></p>
+      <button id="next-puzzle-btn" class="share-btn">Next Equation →</button>
+    </section>
+
     <section id="end-panel" class="end-panel hidden">
       <h2 id="result-title"></h2>
-      <p id="answer-reveal"></p>
-      <p class="timer">Next math puzzle in <span id="countdown">--:--:--</span></p>
+      <p id="final-summary"></p>
+      <p class="timer">Next 5-puzzle set in <span id="countdown">--:--:--</span></p>
       <button id="share-btn" class="share-btn">Copy Result 📋</button>
     </section>
   </main>
@@ -46,11 +51,10 @@
         <button id="close-help" class="icon-btn" aria-label="Close">✕</button>
       </div>
       <ul class="help-list">
-        <li>Guess the hidden <strong>6-character</strong> (Easy) or <strong>8-character</strong> (Hard) math equation in <strong>6 tries</strong>.</li>
-        <li>Every guess must be a valid equation with one <code>=</code> sign (for example: <code>12+34=46</code> or <code>8*7-6=50</code>).</li>
-        <li>Standard order of operations applies (<code>*</code> and <code>/</code> before <code>+</code> and <code>-</code>).</li>
+        <li>Solve <strong>5 daily math equations</strong> back-to-back in each difficulty mode.</li>
+        <li>You get <strong>6 tries per equation</strong> using numbers and operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>=</code>).</li>
         <li>🟩 = right spot • 🟨 = wrong spot • ⬛ = not in equation.</li>
-        <li>Resets every day at <strong>12:00 AM local midnight</strong>!</li>
+        <li>A brand-new 5-equation set unlocks every day at <strong>12:00 AM local midnight</strong>!</li>
       </ul>
       <button id="start-playing-btn" class="share-btn">Start Crunching!</button>
     </div>
@@ -60,4 +64,3 @@
   <script src="./game.js"></script>
 </body>
 </html>
-
