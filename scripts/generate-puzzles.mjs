@@ -3,14 +3,25 @@ import fs from "node:fs";
 const API_KEY = process.env.GEMINI_API_KEY;
 if (!API_KEY) throw new Error("Missing GEMINI_API_KEY");
 
-// Read existing answers so the AI avoids repeating recent movies/songs
 let usedAnswers = [];
 try {
   const existing = fs.readFileSync("games/daily-guess/puzzles.js", "utf8");
   usedAnswers = [...existing.matchAll(/"answer":\s*"([^"]+)"/g)].map(m => m[1]);
 } catch {}
 
-const prompt = `Generate 30 brand-new trivia puzzles for a daily movie and song guessing game.
+const REGIONS = [
+  "HOLLYWOOD (English / US & UK cinema and music)",
+  "BOLLYWOOD (Hindi cinema and music)",
+  "TOLLYWOOD (Telugu cinema and music)",
+  "KOLLYWOOD (Tamil cinema and music)",
+  "SANDALWOOD (Kannada cinema and music)",
+  "MOLLYWOOD (Malayalam cinema and music)",
+  "POLLYWOOD (Punjabi cinema and music)",
+  "NOLLYWOOD (Nigerian cinema and Afrobeats music)",
+  "GLOBAL (Korean, Japanese, European, or Latin hits)"
+];
+
+const prompt = `Generate 90 brand-new trivia puzzles for a daily movie and song guessing game.
 Return ONLY valid JSON matching this exact schema:
 {
   "puzzles": [
@@ -27,21 +38,22 @@ Return ONLY valid JSON matching this exact schema:
       ]
     }
   ],
-  "extraTitles": ["25 well-known decoy movie and song titles for autocomplete"]
+  "extraTitles": ["30 well-known decoy movie and song titles across all regions for autocomplete"]
 }
 
 Rules:
-- Include EXACTLY 5 items for each of these 6 combinations:
-  1. type: "MOVIE", region: "HOLLYWOOD"
-  2. type: "MOVIE", region: "BOLLYWOOD"
-  3. type: "MOVIE", region: "GLOBAL" (Korean, Japanese, Telugu/Tamil, European, or Latin hits)
-  4. type: "SONG", region: "HOLLYWOOD"
-  5. type: "SONG", region: "BOLLYWOOD"
-  6. type: "SONG", region: "GLOBAL" (K-Pop, Latin, Afrobeats, Pakistani, or South Indian hits)
-- Do NOT use any of these recently used answers: ${usedAnswers.join(", ") || "None"}.
-- Keep titles accurate and globally recognizable.`;
+- Include EXACTLY 5 items with type: "MOVIE" AND 5 items with type: "SONG" for EACH of these 9 region codes (use only the uppercase region code in the JSON "region" field):
+  ${REGIONS.join("\n  ")}
+- Total items in "puzzles" must be 90 (9 regions x 2 types x 5 puzzles).
+- Do NOT use any of these recently used answers: ${usedAnswers.slice(-90).join(", ") || "None"}.
+- Keep titles accurate, culturally authentic to each industry, and globally/regionally recognizable.`;
 
-const url = ["https://", "generativelanguage", ".googleapis.com", "/v1beta/models/gemini-3.5-flash-lite:generateContent"].join("");
+const url = [
+  "https://",
+  "generativelanguage",
+  ".googleapis.com",
+  "/v1beta/models/gemini-2.5-flash-lite:generateContent"
+].join("");
 
 const res = await fetch(url, {
   method: "POST",
@@ -63,12 +75,11 @@ const data = await res.json();
 const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text;
 const parsed = JSON.parse(rawJson);
 
-if (!Array.isArray(parsed.puzzles) || parsed.puzzles.length < 30) {
-  throw new Error("Invalid puzzle payload returned by Gemini");
+if (!Array.isArray(parsed.puzzles) || parsed.puzzles.length < 80) {
+  throw new Error(`Expected ~90 puzzles, received ${parsed.puzzles?.length || 0}`);
 }
 
 const output = `// Auto-generated on ${new Date().toISOString()}\nconst PUZZLES = ${JSON.stringify(parsed.puzzles, null, 2)};\n\nconst EXTRA_TITLES = ${JSON.stringify(parsed.extraTitles || [], null, 2)};\n`;
 
 fs.writeFileSync("games/daily-guess/puzzles.js", output, "utf8");
 console.log(`Updated games/daily-guess/puzzles.js with ${parsed.puzzles.length} puzzles.`);
-
