@@ -1,8 +1,9 @@
 const ROWS = 6;
+const DAILY_SIZE = 10;
 const LAUNCH_LOCAL = new Date(2026, 11, 30).getTime();
-const STORAGE_PREFIX = "wpg_daily_word_v1_";
+const STORAGE_PREFIX = "wpg_daily_word_quiz10_v1_";
 
-let mode = "DAILY_4"; // "DAILY_4" | "DAILY_5" | "PRACTICE"
+let mode = "DAILY_4";
 let COLS = 4;
 let TARGET_OBJ = null;
 let state = null;
@@ -23,48 +24,63 @@ function seededRandom(seed) {
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
-function pickWordForMode(m) {
-  const { dayIndex } = getTodayInfo();
-  if (m === "DAILY_4") {
-    const rand = seededRandom(dayIndex + 11);
-    return WORDS_4[Math.floor(rand() * WORDS_4.length)];
+function getDailyWordList(m, dayIndex) {
+  const bank = m === "DAILY_4" ? WORDS_4 : WORDS_5;
+  const rand = seededRandom((dayIndex + 1) * (m === "DAILY_4" ? 31 : 79));
+  const shuffled = [...bank];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  if (m === "DAILY_5") {
-    const rand = seededRandom(dayIndex + 73);
-    return WORDS_5[Math.floor(rand() * WORDS_5.length)];
-  }
-  if (m === "UNLIM_4") {
-    return WORDS_4[Math.floor(Math.random() * WORDS_4.length)];
-  }
-  return WORDS_5[Math.floor(Math.random() * WORDS_5.length)];
+  return shuffled.slice(0, DAILY_SIZE);
 }
 
 function loadMode(newMode) {
   mode = newMode;
-  const { dayKey } = getTodayInfo();
+  const { dayIndex, dayKey } = getTodayInfo();
   const isUnlimited = mode.startsWith("UNLIM_");
   COLS = mode.endsWith("_4") ? 4 : 5;
-  TARGET_OBJ = pickWordForMode(mode);
 
   if (isUnlimited) {
+    const bank = COLS === 4 ? WORDS_4 : WORDS_5;
+    TARGET_OBJ = bank[Math.floor(Math.random() * bank.length)];
     state = {
       dayKey,
+      qIndex: 0,
       guesses: [],
       current: "",
       hintsUsed: 0,
+      results: [],
+      roundDone: false,
+      roundWon: false,
       done: false,
       won: false,
+      score: 0,
       streak: Number(localStorage.getItem(`${STORAGE_PREFIX}${mode}_streak`) || 0)
     };
   } else {
+    const dailyList = getDailyWordList(mode, dayIndex);
     const key = `${STORAGE_PREFIX}${mode}`;
     let saved = JSON.parse(localStorage.getItem(key) || "null");
     if (!saved || saved.dayKey !== dayKey) {
-      const prevStreak = saved?.won ? saved.streak : 0;
-      saved = { dayKey, guesses: [], current: "", hintsUsed: 0, done: false, won: false, streak: prevStreak };
+      const prevStreak = saved?.done && saved?.score >= 5 ? saved.streak : 0;
+      saved = {
+        dayKey,
+        qIndex: 0,
+        guesses: [],
+        current: "",
+        hintsUsed: 0,
+        results: [],
+        roundDone: false,
+        roundWon: false,
+        done: false,
+        score: 0,
+        streak: prevStreak
+      };
       localStorage.setItem(key, JSON.stringify(saved));
     }
     state = saved;
+    TARGET_OBJ = dailyList[Math.min(state.qIndex, DAILY_SIZE - 1)];
   }
   render();
 }
@@ -76,7 +92,6 @@ function save() {
     localStorage.setItem(`${STORAGE_PREFIX}${mode}`, JSON.stringify(state));
   }
 }
-
 
 function evaluateGuess(guess, target) {
   const result = Array(COLS).fill("absent");
@@ -116,10 +131,23 @@ const KEY_ROWS = [
 
 function render() {
   const { dayIndex } = getTodayInfo();
+  const isUnlimited = mode.startsWith("UNLIM_");
+  if (!isUnlimited) {
+    const dailyList = getDailyWordList(mode, dayIndex);
+    TARGET_OBJ = dailyList[Math.min(state.qIndex, DAILY_SIZE - 1)];
+  }
   const targetWord = TARGET_OBJ.word;
 
-  document.getElementById("game-heading").innerHTML =
-    mode.startsWith("UNLIM_") ? `Unlimited ${COLS}-Letter` : `Daily Word <span id="day-number">#${dayIndex + 1}</span>`;
+  const heading = document.getElementById("game-heading");
+  const scoreWrap = document.getElementById("score-wrap");
+  if (isUnlimited) {
+    heading.textContent = `Unlimited ${COLS}-Letter`;
+    scoreWrap.classList.add("hidden");
+  } else {
+    heading.innerHTML = `Daily ${COLS} #${dayIndex + 1} • ${Math.min(state.qIndex + 1, DAILY_SIZE)}/${DAILY_SIZE}`;
+    scoreWrap.classList.remove("hidden");
+    document.getElementById("score-count").textContent = `${state.score}/${DAILY_SIZE}`;
+  }
   document.getElementById("streak-count").textContent = state.streak;
 
   document.querySelectorAll(".tab").forEach(btn => {
@@ -137,7 +165,7 @@ function render() {
   const left = hints.length - used;
 
   hintBtn.textContent = left > 0 ? `💡 Need a Clue? (${left} left)` : "💡 All Clues Revealed";
-  hintBtn.disabled = left <= 0 || state.done;
+  hintBtn.disabled = left <= 0 || state.done || state.roundDone;
   hintBox.classList.toggle("hidden", used === 0);
   hintBox.innerHTML = hints.slice(0, used).map(h => `<div>${h}</div>`).join("");
 
@@ -159,7 +187,7 @@ function render() {
         }
         html += `<div class="tile ${st}">${ch}</div>`;
       }
-    } else if (r === state.guesses.length && !state.done) {
+    } else if (r === state.guesses.length && !state.done && !state.roundDone) {
       for (let c = 0; c < COLS; c++) {
         const ch = state.current[c] || "";
         html += `<div class="tile ${ch ? "filled" : ""}">${ch}</div>`;
@@ -174,28 +202,40 @@ function render() {
   board.innerHTML = html;
 
   const keyboard = document.getElementById("keyboard");
+  const roundPanel = document.getElementById("round-panel");
   const endPanel = document.getElementById("end-panel");
 
-  if (state.done) {
-    keyboard.classList.add("hidden");
-    endPanel.classList.remove("hidden");
-    document.getElementById("result-title").textContent = state.won ? "🎉 Word Solved!" : "Out of Tries!";
-    document.getElementById("answer-reveal").textContent = `Word: ${targetWord} — ${TARGET_OBJ.clue}`;
-    document.getElementById("share-btn").textContent = "Copy Result 📋";
+  keyboard.classList.add("hidden");
+  roundPanel.classList.add("hidden");
+  endPanel.classList.add("hidden");
 
+  if (state.done) {
+    endPanel.classList.remove("hidden");
     const nextBtn = document.getElementById("next-practice-btn");
     const cdWrap = document.getElementById("countdown-wrap");
-    if (mode.startsWith("UNLIM_")) {
+    document.getElementById("share-btn").textContent = "Copy Result 📋";
+
+    if (isUnlimited) {
+      document.getElementById("result-title").textContent = state.won ? "🎉 Word Solved!" : "Out of Tries!";
+      document.getElementById("answer-reveal").textContent = `Word: ${targetWord} — ${TARGET_OBJ.clue}`;
       nextBtn.classList.remove("hidden");
       cdWrap.classList.add("hidden");
     } else {
+      const icons = state.results.map(r => (r ? "🟩" : "🟥")).join("");
+      document.getElementById("result-title").textContent = `🏆 Final Score: ${state.score}/${DAILY_SIZE}`;
+      document.getElementById("answer-reveal").textContent = icons;
       nextBtn.classList.add("hidden");
       cdWrap.classList.remove("hidden");
       startCountdown();
     }
+  } else if (state.roundDone) {
+    roundPanel.classList.remove("hidden");
+    document.getElementById("round-title").textContent = state.roundWon ? "🎉 Correct!" : "Out of Tries!";
+    document.getElementById("round-answer").textContent = `Word: ${targetWord} — ${TARGET_OBJ.clue}`;
+    document.getElementById("next-round-btn").textContent =
+      state.qIndex + 1 < DAILY_SIZE ? `Next Word (${state.qIndex + 2}/${DAILY_SIZE}) →` : "See Final Score 🏆";
   } else {
     keyboard.classList.remove("hidden");
-    endPanel.classList.add("hidden");
     keyboard.innerHTML = KEY_ROWS.map(row =>
       `<div class="key-row">${row.map(k => {
         const cls = k === "ENTER" ? "key wide" : k === "⌫" ? "key del" : `key ${keyStatus[k] || ""}`;
@@ -206,7 +246,7 @@ function render() {
 }
 
 document.getElementById("hint-btn").addEventListener("click", () => {
-  if (state.done) return;
+  if (state.done || state.roundDone) return;
   if ((state.hintsUsed || 0) < 2) {
     state.hintsUsed = (state.hintsUsed || 0) + 1;
     save();
@@ -215,8 +255,10 @@ document.getElementById("hint-btn").addEventListener("click", () => {
 });
 
 function handleKey(key) {
-  if (state.done) return;
+  if (state.done || state.roundDone) return;
   const targetWord = TARGET_OBJ.word;
+  const isUnlimited = mode.startsWith("UNLIM_");
+
   if (key === "⌫" || key === "Backspace") {
     state.current = state.current.slice(0, -1);
   } else if (key === "ENTER" || key === "Enter") {
@@ -226,70 +268,96 @@ function handleKey(key) {
     }
     state.guesses.push(state.current);
     if (state.current === targetWord) {
-      state.done = true;
-      state.won = true;
-      state.streak += 1;
+      if (isUnlimited) {
+        state.done = true;
+        state.won = true;
+        state.streak += 1;
+      } else {
+        state.roundDone = true;
+        state.roundWon = true;
+        state.score += 1;
+        state.results.push(true);
+      }
     } else if (state.guesses.length >= ROWS) {
-      state.done = true;
-      state.won = false;
-      state.streak = 0;
+      if (isUnlimited) {
+        state.done = true;
+        state.won = false;
+        state.streak = 0;
+      } else {
+        state.roundDone = true;
+        state.roundWon = false;
+        state.results.push(false);
+      }
     }
     state.current = "";
     save();
   } else if (/^[A-Za-z]$/.test(key) && state.current.length < COLS) {
-    state.current += key.toUpperCase();
-  }
-  render();
+state.current += key.toUpperCase();
 }
-
+render();
+}
+document.getElementById("next-round-btn").addEventListener("click", () => {
+if (state.qIndex + 1 < DAILY_SIZE) {
+state.qIndex += 1;
+state.guesses = [];
+state.current = "";
+state.hintsUsed = 0;
+state.roundDone = false;
+state.roundWon = false;
+} else {
+state.done = true;
+state.streak = state.score >= 5 ? state.streak + 1 : 0;
+}
+save();
+render();
+});
 document.getElementById("next-practice-btn").addEventListener("click", () => loadMode(mode));
-
 document.querySelectorAll(".tab").forEach(btn => {
-  btn.addEventListener("click", () => loadMode(btn.dataset.mode));
+btn.addEventListener("click", () => loadMode(btn.dataset.mode));
 });
-
 document.getElementById("keyboard").addEventListener("click", (e) => {
-  const btn = e.target.closest("button");
-  if (btn) handleKey(btn.dataset.key);
+const btn = e.target.closest("button");
+if (btn) handleKey(btn.dataset.key);
 });
-
 document.addEventListener("keydown", (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^[A-Za-z]$/.test(e.key) || e.key === "Backspace" || e.key === "Enter") {
-    e.preventDefault();
-    handleKey(e.key);
-  }
+if (e.ctrlKey || e.metaKey || e.altKey) return;
+if (/^[A-Za-z]$/.test(e.key) || e.key === "Backspace" || e.key === "Enter") {
+e.preventDefault();
+handleKey(e.key);
+}
 });
-
 document.getElementById("share-btn").addEventListener("click", () => {
-  const { dayIndex } = getTodayInfo();
-  const targetWord = TARGET_OBJ.word;
-  const label = mode === "DAILY_4" ? `Daily 4 #${dayIndex + 1}` : mode === "DAILY_5" ? `Daily 5 #${dayIndex + 1}` : `Unlimited ${COLS}-Letter`;
-  const grid = state.guesses.map(g =>
-    evaluateGuess(g, targetWord).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
-  ).join("\n");
-  const score = state.won ? `${state.guesses.length}/${ROWS}` : `X/${ROWS}`;
-  const text = `White Panther Games Word Grid (${label}) ${score}\n${grid}\n${window.location.origin}`;
-  navigator.clipboard.writeText(text);
-  document.getElementById("share-btn").textContent = "Copied! ✅";
+const { dayIndex } = getTodayInfo();
+const targetWord = TARGET_OBJ.word;
+const isUnlimited = mode.startsWith("UNLIM_");
+let text = "";
+if (isUnlimited) {
+const grid = state.guesses.map(g =>
+evaluateGuess(g, targetWord).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
+).join("\n");
+const score = state.won ? ${state.guesses.length}/${ROWS} : X/${ROWS};
+text = White Panther Games Word Grid (Unlimited ${COLS}-Letter) ${score}\n${grid}\n${window.location.origin};
+} else {
+const boxes = state.results.map(r => (r ? "🟩" : "🟥")).join("");
+text = White Panther Games Daily ${COLS} #${dayIndex + 1} (${state.score}/${DAILY_SIZE})\n${boxes}\n${window.location.origin};
+}
+navigator.clipboard.writeText(text);
+document.getElementById("share-btn").textContent = "Copied! ✅";
 });
-
 const helpModal = document.getElementById("help-modal");
 const toggleHelp = (show) => helpModal.classList.toggle("hidden", !show);
 document.getElementById("help-btn").addEventListener("click", () => toggleHelp(true));
 document.getElementById("close-help").addEventListener("click", () => toggleHelp(false));
 document.getElementById("start-playing-btn").addEventListener("click", () => toggleHelp(false));
-
 if (!localStorage.getItem("wpg_word_seen_help")) {
-  toggleHelp(true);
-  localStorage.setItem("wpg_word_seen_help", "1");
+toggleHelp(true);
+localStorage.setItem("wpg_word_seen_help", "1");
 }
-
 function startCountdown() {
-  if (countdownTimer) clearInterval(countdownTimer);
-  const update = () => {
-    const now = new Date();
-    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+if (countdownTimer) clearInterval(countdownTimer);
+const update = () => {
+const now = new Date();
+const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
 const diff = Math.max(0, next - now.getTime());
 const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
 const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
