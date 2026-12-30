@@ -25,5 +25,14 @@ const GAMES = [
     thumbnail: "games/daily-math/favicon.png",
     url: "games/daily-math/index.html",
     description: "Solve today's hidden 8-character math equation in 6 tries! Resets daily at midnight."
+  },
+  {
+    id: "country-quiz",
+    title: "Country & Flag Quiz",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/country-quiz/favicon.png",
+    url: "games/country-quiz/index.html",
+    description: "Test your world geography with Flags, Capitals, and Landmarks in Endless Streak or Daily 10 mode!"
   }
 ];
