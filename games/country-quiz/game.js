@@ -5,7 +5,7 @@ const DAILY_PREFIX = "wpg_country_daily_v1_";
 
 let mode = "ENDLESS";
 let region = "ALL";
-let region = "MIX";
+let topic = "MIX";
 let lives = 3;
 let score = 0;
 let streak = 0;
