@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country & Flag Quiz — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
+    </div>
+
+    <header>
+      <div class="title-group">
+        <h1>Country & Flag Quiz</h1>
+        <span class="badge" id="status-badge">STREAK: 0 🔥</span>
+      </div>
+      <p class="best" id="best-label">Best: <strong>0</strong> 🏆</p>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Game mode">
+      <button class="tab active" data-mode="ENDLESS">⚡ Endless Mode</button>
+      <button class="tab" data-mode="DAILY">📅 Daily 10</button>
+    </nav>
+
+    <nav class="sub-tabs" aria-label="Continent filter">
+      <button class="sub-tab active" data-region="ALL">🌍 World</button>
+      <button class="sub-tab" data-region="ASIA">Asia</button>
+      <button class="sub-tab" data-region="EUROPE">Europe</button>
+      <button class="sub-tab" data-region="AMERICAS">Americas</button>
+      <button class="sub-tab" data-region="AFRICA">Africa</button>
+    </nav>
+
+    <section id="quiz-area">
+      <div class="question-box">
+        <span class="q-type" id="q-type">IDENTIFY THE FLAG</span>
+        <div class="prompt-visual" id="prompt-visual">🇮🇳</div>
+        <p class="prompt-text" id="prompt-text">Which country does this flag belong to?</p>
+      </div>
+
+      <div id="options-grid" class="options-grid"></div>
+      <p id="feedback-bar" class="feedback hidden"></p>
+    </section>
+
+    <section id="end-panel" class="end-panel hidden">
+      <h2 id="end-title"></h2>
+      <p id="end-summary"></p>
+      <p id="countdown-wrap" class="timer hidden">Next Daily 10 in <span id="countdown">--:--:--</span></p>
+      <div class="btn-row">
+        <button id="play-again-btn" class="primary-btn">Play Again 🔄</button>
+        <button id="share-btn" class="share-btn">Copy Score 📋</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>How to Play</h2>
+        <button id="close-help" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><strong>⚡ Endless Mode:</strong> Answer non-stop Flag, Capital, and Landmark questions. 3 lives (❤️❤️❤️) — beat your personal high score!</li>
+        <li><strong>📅 Daily 10:</strong> Everyone gets the exact same 10 questions each day, resetting at <strong>12:00 AM local midnight</strong>.</li>
+        <li>Filter by <strong>World</strong>, <strong>Asia</strong>, <strong>Europe</strong>, <strong>Americas</strong>, or <strong>Africa</strong> anytime!</li>
+      </ul>
+      <button id="start-playing-btn" class="share-btn">Let's Go!</button>
+    </div>
+  </div>
+
+  <script src="./countries.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
 
