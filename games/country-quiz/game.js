@@ -5,6 +5,7 @@ const DAILY_PREFIX = "wpg_country_daily_v1_";
 
 let mode = "ENDLESS";
 let region = "ALL";
+let region = "MIX";
 let lives = 3;
 let score = 0;
 let streak = 0;
@@ -42,7 +43,7 @@ function getPool() {
 function buildQuestion(rand) {
   const pool = getPool();
   const target = pool[Math.floor(rand() * pool.length)];
-  const qKind = Math.floor(rand() * 3);
+  const qKind = topic === "FLAG" ? 0 : topic === "CAPITAL" ? 1 : topic === "LANDMARK" ? 2 : Math.floor(rand() * 3);
 
   const distractors = [...pool]
     .filter(c => c.name !== target.name)
@@ -248,6 +249,13 @@ document.querySelectorAll(".tab").forEach(btn => {
 document.querySelectorAll(".sub-tab").forEach(btn => {
   btn.addEventListener("click", () => {
     region = btn.dataset.region;
+    startSession();
+  });
+});
+
+document.querySelectorAll(".topic-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    topic = btn.dataset.topic;
     startSession();
   });
 });
