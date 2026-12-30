@@ -1,7 +1,7 @@
 const ROWS = 6;
 const ROUND_SIZE = 5;
 const LAUNCH_LOCAL = new Date(2026, 11, 30).getTime();
-const STORAGE_PREFIX = "wpg_daily_math_quiz5_v1_";
+const STORAGE_PREFIX = "wpg_daily_math_quiz5_v2_";
 
 let COLS = 5;
 let TARGET = "";
@@ -30,6 +30,17 @@ function getDailySet(dayIndex, cols) {
   return set;
 }
 
+function getHintsForEquation(eq) {
+  const [lhs, rhs] = eq.split("=");
+  const opNames = { "+": "Addition (+)", "-": "Subtraction (-)", "*": "Multiplication (*)", "/": "Division (/)" };
+  const opsFound = [...new Set(lhs.match(/[+\-*/]/g) || [])].map(o => opNames[o]);
+  return [
+    `Clue 1: The equation equals <strong>${rhs}</strong> (ends with <code>=${rhs}</code>).`,
+    `Clue 2: Uses <strong>${opsFound.join(" & ")}</strong>.`,
+    `Clue 3: Starts with the digit <strong>${eq[0]}</strong>.`
+  ];
+}
+
 function getStorageKey() {
   return `${STORAGE_PREFIX}${COLS}`;
 }
@@ -46,6 +57,7 @@ function loadMode(cols) {
       qIndex: 0,
       guesses: [],
       current: "",
+      hintsUsed: 0,
       results: [],
       roundDone: false,
       roundWon: false,
@@ -128,6 +140,17 @@ function render() {
     btn.classList.toggle("active", Number(btn.dataset.cols) === COLS);
   });
 
+  const hints = getHintsForEquation(TARGET);
+  const used = state.hintsUsed || 0;
+  const hintBtn = document.getElementById("hint-btn");
+  const hintBox = document.getElementById("hint-box");
+  const left = hints.length - used;
+
+  hintBtn.textContent = left > 0 ? `💡 Need a Clue? (${left} left)` : "💡 All 3 Clues Revealed";
+  hintBtn.disabled = left <= 0 || state.roundDone || state.seriesDone;
+  hintBox.classList.toggle("hidden", used === 0);
+  hintBox.innerHTML = hints.slice(0, used).map(h => `<div>${h}</div>`).join("");
+
   const board = document.getElementById("board");
   const keyStatus = {};
   let html = "";
@@ -191,6 +214,15 @@ function render() {
   }
 }
 
+document.getElementById("hint-btn").addEventListener("click", () => {
+  if (state.roundDone || state.seriesDone) return;
+  if ((state.hintsUsed || 0) < 3) {
+    state.hintsUsed = (state.hintsUsed || 0) + 1;
+    save();
+    render();
+  }
+});
+
 function handleKey(key) {
   if (state.roundDone || state.seriesDone) return;
   if (key === "⌫" || key === "Backspace") {
@@ -228,6 +260,7 @@ document.getElementById("next-puzzle-btn").addEventListener("click", () => {
     state.qIndex += 1;
     state.guesses = [];
     state.current = "";
+    state.hintsUsed = 0;
     state.roundDone = false;
     state.roundWon = false;
   } else {
@@ -259,35 +292,31 @@ document.getElementById("share-btn").addEventListener("click", () => {
   const { dayIndex } = getTodayInfo();
   const modeLabel = COLS === 5 ? "Very Easy" : COLS === 6 ? "Easy" : "Hard";
   const boxes = state.results.map(r => (r ? "🟩" : "🟥")).join("");
-  const text = `White Panther Games Daily Math #${dayIndex + 1} (${modeLabel}) ${state.score}/${ROUND_SIZE}\n${boxes}\nhttps://whitepanthergames.com`;
-  navigator.clipboard.writeText(text);
-  document.getElementById("share-btn").textContent = "Copied! ✅";
+  const text = `White Panther Games Daily Math #${dayIndex + 1} (${modeLabel}) ${state.score}/${ROUND_SIZE}\n${boxes}\n${window.location.origin}`;
+navigator.clipboard.writeText(text);
+document.getElementById("share-btn").textContent = "Copied! ✅";
 });
-
 const helpModal = document.getElementById("help-modal");
 const toggleHelp = (show) => helpModal.classList.toggle("hidden", !show);
 document.getElementById("help-btn").addEventListener("click", () => toggleHelp(true));
 document.getElementById("close-help").addEventListener("click", () => toggleHelp(false));
 document.getElementById("start-playing-btn").addEventListener("click", () => toggleHelp(false));
-
 if (!localStorage.getItem("wpg_math_seen_help")) {
-  toggleHelp(true);
-  localStorage.setItem("wpg_math_seen_help", "1");
+toggleHelp(true);
+localStorage.setItem("wpg_math_seen_help", "1");
 }
-
 function startCountdown() {
-  if (countdownTimer) clearInterval(countdownTimer);
-  const update = () => {
-    const now = new Date();
-    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
-    const diff = Math.max(0, next - now.getTime());
-    const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
-    const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-    const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-    document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
-  };
-  update();
-  countdownTimer = setInterval(update, 1000);
+if (countdownTimer) clearInterval(countdownTimer);
+const update = () => {
+const now = new Date();
+const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+const diff = Math.max(0, next - now.getTime());
+const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+document.getElementById("countdown").textContent = ${h}:${m}:${s};
+};
+update();
+countdownTimer = setInterval(update, 1000);
 }
-
 loadMode(5);
