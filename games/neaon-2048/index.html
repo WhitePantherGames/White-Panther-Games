@@ -1,1 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Neon 2048 — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <div class="btn-group">
+        <button id="undo-btn" class="pill-btn" disabled>↩ Undo</button>
+        <button id="new-btn" class="pill-btn accent">New 🔄</button>
+      </div>
+    </div>
+
+    <header>
+      <h1>Neon 2048</h1>
+      <div class="scores">
+        <div class="score-box"><span>SCORE</span><strong id="score-val">0</strong></div>
+        <div class="score-box"><span>BEST</span><strong id="best-val">0</strong></div>
+      </div>
+    </header>
+
+    <div class="board-wrap" id="swipe-area">
+      <div id="grid" class="grid" aria-label="2048 Board"></div>
+      <div id="overlay" class="overlay hidden">
+        <h2 id="ov-title">Game Over!</h2>
+        <p id="ov-sub">No more moves left.</p>
+        <button id="retry-btn" class="play-btn">Play Again 🔄</button>
+      </div>
+    </div>
+
+    <p class="hint-text">Swipe on board or use Arrow / WASD keys to merge matching tiles to <strong>2048</strong>!</p>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
 
