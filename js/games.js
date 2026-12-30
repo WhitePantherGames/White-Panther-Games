@@ -115,7 +115,17 @@ const GAMES = [
     thumbnail: "games/slope-dash/favicon.svg",
     url: "games/slope-dash/index.html",
     description: "Steer a high-speed neon orb down an endless 3D ramp! Dodge red barriers and hit cyan boost pads."
+  },
+    {
+    id: "cube-dash",
+    title: "Cyber Cube Dash",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cube-dash/favicon.svg",
+    url: "games/cube-dash/index.html",
+    description: "One-button neon rhythm jumper! Leap over spikes and platforms across 5 color-shifting stages."
   }
+
 
 
 
