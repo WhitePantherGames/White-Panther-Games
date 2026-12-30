@@ -335,11 +335,11 @@ if (isUnlimited) {
 const grid = state.guesses.map(g =>
 evaluateGuess(g, targetWord).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
 ).join("\n");
-const score = state.won ? ${state.guesses.length}/${ROWS} : X/${ROWS};
-text = White Panther Games Word Grid (Unlimited ${COLS}-Letter) ${score}\n${grid}\n${window.location.origin};
-} else {
-const boxes = state.results.map(r => (r ? "🟩" : "🟥")).join("");
-text = White Panther Games Daily ${COLS} #${dayIndex + 1} (${state.score}/${DAILY_SIZE})\n${boxes}\n${window.location.origin};
+    const score = state.won ? `${state.guesses.length}/${ROWS}` : `X/${ROWS}`;
+    text = `White Panther Games Word Grid (Unlimited ${COLS}-Letter) ${score}\n${grid}\n${window.location.origin}`;
+  } else {
+    const boxes = state.results.map(r => (r ? "🟩" : "🟥")).join("");
+    text = `White Panther Games Daily ${COLS} #${dayIndex + 1} (${state.score}/${DAILY_SIZE})\n${boxes}\n${window.location.origin}`;
 }
 navigator.clipboard.writeText(text);
 document.getElementById("share-btn").textContent = "Copied! ✅";
