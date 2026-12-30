@@ -29,7 +29,7 @@ jobs:
       - name: Commit and push updated puzzles.js
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git config user.email "41898282+github-actions[bot]@github.com"
           git add games/daily-guess/puzzles.js
           git diff --staged --quiet || git commit -m "chore: auto-update daily puzzles"
           git push
