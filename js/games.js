@@ -34,5 +34,14 @@ const GAMES = [
     thumbnail: "games/country-quiz/favicon.png",
     url: "games/country-quiz/index.html",
     description: "Test your world geography with Flags, Capitals, and Landmarks in Endless Streak or Daily 10 mode!"
+  },
+  {
+    id: "daily-word",
+    title: "Daily Word Grid",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-word/favicon.png",
+    url: "games/daily-word/index.html",
+    description: "Crack today's 4-letter or 5-letter mystery word in 6 tries—or play non-stop in Unlimited mode!"
   }
 ];
