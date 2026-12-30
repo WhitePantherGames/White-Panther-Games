@@ -1,8 +1,9 @@
 const ROWS = 6;
+const ROUND_SIZE = 5;
 const LAUNCH_LOCAL = new Date(2026, 11, 30).getTime();
-const STORAGE_PREFIX = "wpg_daily_math_v2_";
+const STORAGE_PREFIX = "wpg_daily_math_quiz5_v1_";
 
-let COLS = 6;
+let COLS = 5;
 let TARGET = "";
 let state = null;
 let countdownTimer = null;
@@ -15,19 +16,43 @@ function getTodayInfo() {
   return { dayIndex, dayKey };
 }
 
+function getDailySet(dayIndex, cols) {
+  const set = [];
+  for (let i = 0; i < ROUND_SIZE; i++) {
+    let eq = generateDailyEquation(dayIndex * ROUND_SIZE + i, cols);
+    let offset = 1;
+    while (set.includes(eq) && offset < 20) {
+      eq = generateDailyEquation(dayIndex * ROUND_SIZE + i + offset * 97, cols);
+      offset++;
+    }
+    set.push(eq);
+  }
+  return set;
+}
+
 function getStorageKey() {
   return `${STORAGE_PREFIX}${COLS}`;
 }
 
 function loadMode(cols) {
   COLS = cols;
-  const { dayIndex, dayKey } = getTodayInfo();
-  TARGET = generateDailyEquation(dayIndex, COLS);
+  const { dayKey } = getTodayInfo();
 
   let saved = JSON.parse(localStorage.getItem(getStorageKey()) || "null");
   if (!saved || saved.dayKey !== dayKey) {
-    const prevStreak = saved?.won ? saved.streak : 0;
-    saved = { dayKey, guesses: [], current: "", done: false, won: false, streak: prevStreak };
+    const prevStreak = saved?.seriesDone && saved?.score >= 3 ? saved.streak : 0;
+    saved = {
+      dayKey,
+      qIndex: 0,
+      guesses: [],
+      current: "",
+      results: [],
+      roundDone: false,
+      roundWon: false,
+      seriesDone: false,
+      score: 0,
+      streak: prevStreak
+    };
     localStorage.setItem(getStorageKey(), JSON.stringify(saved));
   }
   state = saved;
@@ -91,7 +116,12 @@ const KEY_ROWS = [
 
 function render() {
   const { dayIndex } = getTodayInfo();
+  const dailySet = getDailySet(dayIndex, COLS);
+  TARGET = dailySet[Math.min(state.qIndex, ROUND_SIZE - 1)];
+
   document.getElementById("day-number").textContent = `#${dayIndex + 1}`;
+  document.getElementById("progress-badge").textContent = `${Math.min(state.qIndex + 1, ROUND_SIZE)}/${ROUND_SIZE}`;
+  document.getElementById("score-count").textContent = `${state.score}/${ROUND_SIZE}`;
   document.getElementById("streak-count").textContent = state.streak;
 
   document.querySelectorAll(".tab").forEach(btn => {
@@ -115,7 +145,7 @@ function render() {
         }
         html += `<div class="tile ${st}">${ch}</div>`;
       }
-    } else if (r === state.guesses.length && !state.done) {
+    } else if (r === state.guesses.length && !state.roundDone && !state.seriesDone) {
       for (let c = 0; c < COLS; c++) {
         const ch = state.current[c] || "";
         html += `<div class="tile ${ch ? "filled" : ""}">${ch}</div>`;
@@ -130,18 +160,28 @@ function render() {
   board.innerHTML = html;
 
   const keypad = document.getElementById("keypad");
+  const roundPanel = document.getElementById("round-panel");
   const endPanel = document.getElementById("end-panel");
 
-  if (state.done) {
-    keypad.classList.add("hidden");
+  keypad.classList.add("hidden");
+  roundPanel.classList.add("hidden");
+  endPanel.classList.add("hidden");
+
+  if (state.seriesDone) {
     endPanel.classList.remove("hidden");
-    document.getElementById("result-title").textContent = state.won ? "🎉 Equation Solved!" : "Out of Tries!";
-    document.getElementById("answer-reveal").textContent = `Today's Equation: ${TARGET}`;
+    const icons = state.results.map(r => (r ? "🟩" : "🟥")).join(" ");
+    document.getElementById("result-title").textContent = `🏆 Final Score: ${state.score}/${ROUND_SIZE}`;
+    document.getElementById("final-summary").textContent = icons;
     document.getElementById("share-btn").textContent = "Copy Result 📋";
     startCountdown();
+  } else if (state.roundDone) {
+    roundPanel.classList.remove("hidden");
+    document.getElementById("round-title").textContent = state.roundWon ? "🎉 Correct!" : "Out of Tries!";
+    document.getElementById("round-answer").textContent = `Equation: ${TARGET}`;
+    document.getElementById("next-puzzle-btn").textContent =
+      state.qIndex + 1 < ROUND_SIZE ? `Next Equation (${state.qIndex + 2}/${ROUND_SIZE}) →` : "See Final Score 🏆";
   } else {
     keypad.classList.remove("hidden");
-    endPanel.classList.add("hidden");
     keypad.innerHTML = KEY_ROWS.map(row =>
       `<div class="key-row">${row.map(k => {
         const cls = k === "ENTER" ? "key wide" : k === "⌫" ? "key del" : `key ${keyStatus[k] || ""}`;
@@ -152,7 +192,7 @@ function render() {
 }
 
 function handleKey(key) {
-  if (state.done) return;
+  if (state.roundDone || state.seriesDone) return;
   if (key === "⌫" || key === "Backspace") {
     state.current = state.current.slice(0, -1);
   } else if (key === "ENTER" || key === "Enter") {
@@ -166,13 +206,14 @@ function handleKey(key) {
     }
     state.guesses.push(state.current);
     if (state.current === TARGET) {
-      state.done = true;
-      state.won = true;
-      state.streak += 1;
+      state.roundDone = true;
+      state.roundWon = true;
+      state.score += 1;
+      state.results.push(true);
     } else if (state.guesses.length >= ROWS) {
-      state.done = true;
-      state.won = false;
-      state.streak = 0;
+      state.roundDone = true;
+      state.roundWon = false;
+      state.results.push(false);
     }
     state.current = "";
     save();
@@ -181,6 +222,21 @@ function handleKey(key) {
   }
   render();
 }
+
+document.getElementById("next-puzzle-btn").addEventListener("click", () => {
+  if (state.qIndex + 1 < ROUND_SIZE) {
+    state.qIndex += 1;
+    state.guesses = [];
+    state.current = "";
+    state.roundDone = false;
+    state.roundWon = false;
+  } else {
+    state.seriesDone = true;
+    state.streak = state.score >= 3 ? state.streak + 1 : 0;
+  }
+  save();
+  render();
+});
 
 document.querySelectorAll(".tab").forEach(btn => {
   btn.addEventListener("click", () => loadMode(Number(btn.dataset.cols)));
@@ -202,11 +258,8 @@ document.addEventListener("keydown", (e) => {
 document.getElementById("share-btn").addEventListener("click", () => {
   const { dayIndex } = getTodayInfo();
   const modeLabel = COLS === 5 ? "Very Easy" : COLS === 6 ? "Easy" : "Hard";
-  const grid = state.guesses.map(g =>
-    evaluateGuess(g, TARGET).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
-  ).join("\n");
-  const score = state.won ? `${state.guesses.length}/${ROWS}` : `X/${ROWS}`;
-  const text = `White Panther Games Daily Math #${dayIndex + 1} (${modeLabel}) ${score}\n${grid}\nhttps://whitepanthergames.com`;
+  const boxes = state.results.map(r => (r ? "🟩" : "🟥")).join("");
+  const text = `White Panther Games Daily Math #${dayIndex + 1} (${modeLabel}) ${state.score}/${ROUND_SIZE}\n${boxes}\nhttps://whitepanthergames.com`;
   navigator.clipboard.writeText(text);
   document.getElementById("share-btn").textContent = "Copied! ✅";
 });
@@ -237,4 +290,4 @@ function startCountdown() {
   countdownTimer = setInterval(update, 1000);
 }
 
-loadMode(6);
+loadMode(5);
