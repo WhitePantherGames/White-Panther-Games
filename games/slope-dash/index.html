@@ -1,1 +1,39 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Slope Dash 3D — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <span class="badge" id="speed-badge">SPEED 1.0x</span>
+    </div>
+
+    <header>
+      <div class="stat">Score: <strong id="score-val">0</strong></div>
+      <div class="stat">Best: <strong id="best-val">0</strong> 🏆</div>
+    </header>
+
+    <div class="canvas-wrap" id="touch-area">
+      <canvas id="slopeCanvas" width="480" height="520"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="ov-title">⚡ Slope Dash 3D</h2>
+        <p id="ov-sub">Hold <strong>A / D</strong> or <strong>◀ / ▶</strong> to steer the neon orb down the endless 3D ramp and dodge red blocks!</p>
+        <button id="start-btn" class="play-btn">Drop In ▶</button>
+      </div>
+    </div>
+
+    <div class="touch-bar">
+      <button class="steer-btn" id="btn-left">◀ STEER LEFT (A)</button>
+      <button class="steer-btn" id="btn-right">STEER RIGHT (D) ▶</button>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
