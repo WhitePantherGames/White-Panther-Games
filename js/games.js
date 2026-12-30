@@ -17,4 +17,13 @@ const GAMES = [
     url: "games/daily-guess/index.html",
     description: "Guess today's mystery movie or song in 5 tries! Each wrong guess or skip unlocks a new clue."
   }
+    {
+    id: "daily-math",
+    title: "Daily Number Crunch",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-math/favicon.png",
+    url: "games/daily-math/index.html",
+    description: "Solve today's hidden 8-character math equation in 6 tries! Resets daily at midnight."
+  }
 ];
