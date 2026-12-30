@@ -79,6 +79,14 @@ const GAMES = [
     thumbnail: "games/neon-snake/favicon.svg",
     url: "games/neon-snake/index.html",
     description: "Slither across the neon grid, eat golden bonus orbs, and test your reflexes in Normal or Turbo mode!"
+  },
+    {
+    id: "neon-2048",
+    title: "Neon 2048",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/neon-2048/favicon.svg",
+    url: "games/neon-2048/index.html",
+    description: "Slide and merge glowing number tiles to reach 2048! Includes Undo move and auto-save."
   }
-
 ];
