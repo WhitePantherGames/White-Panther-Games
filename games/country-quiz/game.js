@@ -89,6 +89,7 @@ function startSession() {
 
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
   document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b.dataset.region === region));
+  document.querySelectorAll(".topic-tab").forEach(b => b.classList.toggle("active", b.dataset.topic === topic));
 
   if (mode === "ENDLESS") {
     lives = 3;
@@ -97,7 +98,7 @@ function startSession() {
     nextEndlessQuestion();
   } else {
     const { dayKey } = getTodayInfo();
-    const key = `${DAILY_PREFIX}${region}`;
+    const key = `${DAILY_PREFIX}${region}_${topic}`;
     let saved = JSON.parse(localStorage.getItem(key) || "null");
     if (!saved || saved.dayKey !== dayKey) {
       saved = { dayKey, qIndex: 0, score: 0, results: [], done: false };
