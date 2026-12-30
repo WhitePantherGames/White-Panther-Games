@@ -13,10 +13,11 @@
       <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
     </div>
 
-    <header>
-      <h1 id="game-heading">Daily Word <span id="day-number">#1</span></h1>
-      <p class="streak" id="streak-wrap">Streak: <strong id="streak-count">0</strong> 🔥</p>
+      <header>
+      <h1 id="game-heading">Daily 4 <span id="day-number">#1</span> • <span id="progress-badge">1/10</span></h1>
+      <p class="streak"><span id="score-wrap">Score: <strong id="score-count">0/10</strong> • </span>🔥 <strong id="streak-count">0</strong></p>
     </header>
+
 
     <nav class="mode-tabs" aria-label="Word mode">
       <button class="tab active" data-mode="DAILY_4">🌱 Daily 4</button>
@@ -37,15 +38,22 @@
 
     <section id="keyboard" class="keyboard" aria-label="On-screen keyboard"></section>
 
+        <section id="round-panel" class="end-panel hidden">
+      <h2 id="round-title"></h2>
+      <p id="round-answer"></p>
+      <button id="next-round-btn" class="share-btn">Next Word (2/10) →</button>
+    </section>
+
     <section id="end-panel" class="end-panel hidden">
       <h2 id="result-title"></h2>
       <p id="answer-reveal"></p>
-      <p id="countdown-wrap" class="timer">Next daily word in <span id="countdown">--:--:--</span></p>
+      <p id="countdown-wrap" class="timer">Next 10-word set in <span id="countdown">--:--:--</span></p>
       <div class="btn-row">
         <button id="next-practice-btn" class="primary-btn hidden">Next Word 🔄</button>
         <button id="share-btn" class="share-btn">Copy Result 📋</button>
       </div>
     </section>
+
   </main>
 
   <div id="help-modal" class="modal hidden">
