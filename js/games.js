@@ -52,6 +52,16 @@ const GAMES = [
     thumbnail: "games/brick-breaker/favicon.svg",
     url: "games/brick-breaker/index.html",
     description: "Smash glowing neon bricks, catch power-ups, and clear endless levels! Drag or use Mouse / Arrow keys."
+  },
+    {
+    id: "panther-brawl",
+    title: "Panther Brawl",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/panther-brawl/favicon.svg",
+    url: "games/panther-brawl/index.html",
+    description: "Battle Shadow Bot or a friend in 2-Player mode with punches, kicks, shields, and energy blasts!"
   }
+
 
 ];
