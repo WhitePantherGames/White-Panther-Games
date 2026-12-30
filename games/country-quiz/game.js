@@ -1,7 +1,7 @@
 const DAILY_COUNT = 10;
 const LAUNCH_LOCAL = new Date(2026, 11, 30).getTime();
 const BEST_KEY = "wpg_country_best_v1";
-const DAILY_PREFIX = "wpg_country_daily_v1_";
+const DAILY_PREFIX = "wpg_country_daily_v2_";
 
 let mode = "ENDLESS";
 let region = "ALL";
@@ -24,8 +24,9 @@ function getTodayInfo() {
 }
 
 function seededRandom(seed) {
-  let s = seed % 2147483647;
+  let s = (seed * 7919 + 104729) % 2147483647;
   if (s <= 0) s += 2147483646;
+  for (let i = 0; i < 6; i++) s = (s * 16807) % 2147483647;
   return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
@@ -40,9 +41,9 @@ function getPool() {
   return region === "ALL" ? COUNTRIES : COUNTRIES.filter(c => c.region === region);
 }
 
-function buildQuestion(rand) {
+function buildQuestion(rand, forcedTarget = null) {
   const pool = getPool();
-  const target = pool[Math.floor(rand() * pool.length)];
+  const target = forcedTarget || pool[Math.floor(rand() * pool.length)];
   const qKind = topic === "FLAG" ? 0 : topic === "CAPITAL" ? 1 : topic === "LANDMARK" ? 2 : Math.floor(rand() * 3);
 
   const distractors = [...pool]
@@ -128,11 +129,21 @@ function nextDailyQuestion() {
   document.getElementById("feedback-bar").classList.add("hidden");
   document.getElementById("status-badge").textContent = `DAY #${dayIndex + 1} • ${dailyState.qIndex + 1}/${DAILY_COUNT}`;
   document.getElementById("best-label").innerHTML = `Score: <strong>${dailyState.score}/${DAILY_COUNT}</strong>`;
-  const regionOffset = region.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-  const rand = seededRandom(dayIndex * 1009 + dailyState.qIndex * 37 + regionOffset);
-  currentQuestion = buildQuestion(rand);
+
+  const seedBase = (dayIndex + 1) * 1009 + (region + topic).split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+  const dayRand = seededRandom(seedBase);
+  const shuffled = [...getPool()];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(dayRand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  const target = shuffled[dailyState.qIndex % shuffled.length];
+  const qRand = seededRandom(seedBase + dailyState.qIndex * 37);
+  currentQuestion = buildQuestion(qRand, target);
   renderQuestion();
 }
+
 
 function renderQuestion() {
   document.getElementById("q-type").textContent = currentQuestion.typeLabel;
