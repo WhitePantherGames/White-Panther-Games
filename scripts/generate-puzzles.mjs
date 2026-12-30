@@ -32,7 +32,7 @@ Return ONLY valid JSON matching this exact schema:
       "clues": [
         "Year • Genre",
         "Theme or Vibe: 4 relevant emojis",
-        "Quote or Lyric hint: short recognizable line (use single quotes inside, never double quotes)",
+        "One-sentence plot premise or song theme summary written in original words (do not use direct movie quotes or song lyrics)",
         "Director, Lead Cast, or Artist hint",
         "Starts with: masked title hint"
       ]
