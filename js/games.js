@@ -43,5 +43,15 @@ const GAMES = [
     thumbnail: "games/daily-word/favicon.png",
     url: "games/daily-word/index.html",
     description: "Crack today's 4-letter or 5-letter mystery word in 6 tries—or play non-stop in Unlimited mode!"
+  },
+    {
+    id: "brick-breaker",
+    title: "Neon Brick Breaker",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/brick-breaker/favicon.svg",
+    url: "games/brick-breaker/index.html",
+    description: "Smash glowing neon bricks, catch power-ups, and clear endless levels! Drag or use Mouse / Arrow keys."
   }
+
 ];
