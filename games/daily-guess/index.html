@@ -27,16 +27,14 @@
       <button class="tab" data-type="SONG">🎵 Songs</button>
     </nav>
 
-    <nav class="sub-tabs" aria-label="Subcategory">
+     <nav class="sub-tabs" aria-label="Subcategory">
       <button class="sub-tab active" data-region="ALL">All</button>
       <button class="sub-tab" data-region="HOLLYWOOD">Hollywood</button>
       <button class="sub-tab" data-region="BOLLYWOOD">Bollywood</button>
       <button class="sub-tab" data-region="GLOBAL">Global</button>
     </nav>
 
-    <section id="clues-box" class="clues"></section>
-
-    <section id="controls">
+    <section id="controls" style="margin-top: 16px;">
       <div class="input-wrap">
         <input type="text" id="guess-input" placeholder="Type a movie title..." autocomplete="off" />
         <ul id="suggestions" class="suggestions hidden"></ul>
@@ -46,6 +44,8 @@
         <button id="skip-btn" class="secondary">Skip (+1 Clue)</button>
       </div>
     </section>
+
+    <section id="clues-box" class="clues"></section>
 
     <ul id="history" class="history"></ul>
 
