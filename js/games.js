@@ -85,8 +85,8 @@ const GAMES = [
     title: "Neon 2048",
     category: "Puzzle",
     featured: true,
-    thumbnail: "games/neon-2048/favicon.svg",
-    url: "games/neon-2048/index.html",
+    thumbnail: "games/neaon-2048/favicon.svg",
+    url: "games/neaon-2048/index.html",
     description: "Slide and merge glowing number tiles to reach 2048! Includes Undo move and auto-save."
   }
 ];
