@@ -16,7 +16,7 @@ const GAMES = [
     thumbnail: "games/daily-guess/favicon.png",
     url: "games/daily-guess/index.html",
     description: "Guess today's mystery movie or song in 5 tries! Each wrong guess or skip unlocks a new clue."
-  }
+  },
     {
     id: "daily-math",
     title: "Daily Number Crunch",
