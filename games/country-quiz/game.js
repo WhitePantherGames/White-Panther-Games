@@ -203,8 +203,7 @@ document.getElementById("options-grid").addEventListener("click", (e) => {
     if (isRight) dailyState.score += 1;
     dailyState.qIndex += 1;
     if (dailyState.qIndex >= DAILY_COUNT) dailyState.done = true;
-    localStorage.setItem(`${DAILY_PREFIX}${region}`, JSON.stringify(dailyState));
-
+    localStorage.setItem(`${DAILY_PREFIX}${region}_${topic}`, JSON.stringify(dailyState));
     feedback.textContent = isRight ? "✅ Correct!" : `❌ Answer: ${currentQuestion.correct}`;
     setTimeout(() => (dailyState.done ? showEndScreen() : nextDailyQuestion()), 1100);
   }
