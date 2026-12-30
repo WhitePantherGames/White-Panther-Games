@@ -1,1 +1,34 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Panther Glide — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <span class="badge" id="speed-badge">SPEED 1x</span>
+    </div>
+
+    <header>
+      <div class="stat">Score: <strong id="score-val">0</strong></div>
+      <div class="stat">Best: <strong id="best-val">0</strong> 🏆</div>
+    </header>
+
+    <div class="canvas-wrap" id="tap-area">
+      <canvas id="glideCanvas" width="400" height="520"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="ov-title">🐾 Panther Glide</h2>
+        <p id="ov-sub">Tap screen, Click, or press Space / Up Arrow to boost through the neon gates and grab golden orbs!</p>
+        <button id="start-btn" class="play-btn">Fly Now ▶</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
