@@ -75,4 +75,12 @@ h1 { font-size: 1.15rem; margin: 0; }
 .modal-header h2 { margin: 0; font-size: 1.15rem; }
 .help-list { padding-left: 18px; line-height: 1.6; color: #cbd5e1; margin: 14px 0 18px; }
 .hidden { display: none !important; }
+.flag-img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
 
