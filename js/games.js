@@ -106,7 +106,17 @@ const GAMES = [
     thumbnail: "games/cyber-arena-3d/favicon.svg",
     url: "games/cyber-arena-3d/index.html",
     description: "Step into a 3D neon battle arena! Fight Cyber Bot or a friend in 2-Player mode with 3D movement, shields, and plasma blasts."
+  },
+    {
+    id: "slope-dash",
+    title: "Slope Dash 3D",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/slope-dash/favicon.svg",
+    url: "games/slope-dash/index.html",
+    description: "Steer a high-speed neon orb down an endless 3D ramp! Dodge red barriers and hit cyan boost pads."
   }
+
 
 
 ];
