@@ -201,7 +201,7 @@ document.addEventListener("keydown", (e) => {
 
 document.getElementById("share-btn").addEventListener("click", () => {
   const { dayIndex } = getTodayInfo();
-  const modeLabel = COLS === 6 ? "Easy" : "Hard";
+  const modeLabel = COLS === 5 ? "Very Easy" : COLS === 6 ? "Easy" : "Hard";
   const grid = state.guesses.map(g =>
     evaluateGuess(g, TARGET).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
   ).join("\n");
