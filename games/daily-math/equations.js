@@ -11,8 +11,31 @@ function generateDailyEquation(dayIndex, cols) {
   for (let attempt = 0; attempt < 5000; attempt++) {
     let expr = "";
     let val = NaN;
-
-    if (cols === 6) {
+    if (cols === 5) {
+      // Single-digit equations (e.g., 4+5=9, 9-3=6, 2*4=8, 8/2=4)
+      const op = ops[Math.floor(rand() * 4)];
+      if (op === "+") {
+        const a = Math.floor(rand() * 8) + 1;
+        const b = Math.floor(rand() * (9 - a)) + 1;
+        expr = `${a}+${b}`;
+        val = a + b;
+      } else if (op === "-") {
+        const a = Math.floor(rand() * 8) + 2;
+        const b = Math.floor(rand() * (a - 1)) + 1;
+        expr = `${a}-${b}`;
+        val = a - b;
+      } else if (op === "*") {
+        const a = Math.floor(rand() * 4) + 2;
+        const b = Math.floor(rand() * 4) + 2;
+        expr = `${a}*${b}`;
+        val = a * b;
+      } else {
+        const b = Math.floor(rand() * 4) + 2;
+        const res = Math.floor(rand() * 4) + 2;
+        expr = `${b * res}/${b}`;
+        val = res;
+      }
+    } else if (cols === 6) {
       const op = ops[Math.floor(rand() * 4)];
       if (op === "+") {
         const a = Math.floor(rand() * 79) + 10;
@@ -64,6 +87,6 @@ function generateDailyEquation(dayIndex, cols) {
       if (full.length === cols) return full;
     }
   }
-  return cols === 6 ? "15+27=42" : "12+34=46";
+  return cols === 5 ? "4+5=9" : cols === 6 ? "15+27=42" : "12+34=46";
 }
 
