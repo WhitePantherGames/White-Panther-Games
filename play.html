@@ -4,7 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Play — White Panther Games</title>
+  <link rel="icon" type="image/png" href="games/daily-guess/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .player-wrapper.is-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      z-index: 9999 !important;
+      background: #0f172a;
+      display: flex;
+      flex-direction: column;
+    }
+    .player-wrapper.is-fullscreen #gameFrame {
+      flex: 1;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .player-wrapper.is-fullscreen .player-controls {
+      display: none !important;
+    }
+    .exit-fs-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 10000;
+      padding: 8px 14px;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .exit-fs-btn.hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -49,6 +90,8 @@
     <section class="bento-grid" id="relatedGrid"></section>
   </main>
 
+  <button id="exitFsBtn" class="exit-fs-btn hidden">✕ Exit Fullscreen</button>
+
   <script src="js/games.js"></script>
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -62,16 +105,46 @@
     document.getElementById("gameCategory").textContent = currentGame.category;
     document.getElementById("gameDesc").textContent = currentGame.description;
 
+    const playerWrapper = document.getElementById("playerWrapper");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const exitFsBtn = document.getElementById("exitFsBtn");
     const gameFrame = document.getElementById("gameFrame");
 
-    fullscreenBtn.addEventListener("click", () => {
-      if (gameFrame.requestFullscreen) {
-        gameFrame.requestFullscreen();
-      } else if (gameFrame.webkitRequestFullscreen) {
-        gameFrame.webkitRequestFullscreen();
+    function setMobileFullscreen(enable) {
+      playerWrapper.classList.toggle("is-fullscreen", enable);
+      exitFsBtn.classList.toggle("hidden", !enable);
+      document.body.style.overflow = enable ? "hidden" : "";
+    }
+
+    fullscreenBtn.addEventListener("click", async () => {
+      const isNativeFs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (isNativeFs || playerWrapper.classList.contains("is-fullscreen")) {
+        if (document.exitFullscreen) await document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        setMobileFullscreen(false);
+        return;
+      }
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobile) {
+        setMobileFullscreen(true);
+        return;
+      }
+
+      try {
+        if (gameFrame.requestFullscreen) {
+          await gameFrame.requestFullscreen();
+        } else if (gameFrame.webkitRequestFullscreen) {
+          await gameFrame.webkitRequestFullscreen();
+        } else {
+          setMobileFullscreen(true);
+        }
+      } catch {
+        setMobileFullscreen(true);
       }
     });
+
+    exitFsBtn.addEventListener("click", () => setMobileFullscreen(false));
 
     const related = GAMES.filter((g) => g.id !== currentGame.id).slice(0, 8);
     document.getElementById("relatedGrid").innerHTML = related
