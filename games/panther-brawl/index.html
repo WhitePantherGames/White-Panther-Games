@@ -1,1 +1,62 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Panther Brawl — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <div class="mode-pills">
+        <button class="pill active" id="mode-cpu">🤖 vs CPU</button>
+        <button class="pill" id="mode-pvp">👥 2 Player</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div class="fighter-hud">
+        <div class="name-row"><span>🐾 WHITE PANTHER</span><span id="p1-wins">W: 0</span></div>
+        <div class="bar-bg"><div class="bar-fill p1" id="p1-hp"></div></div>
+        <div class="energy-bg"><div class="energy-fill" id="p1-en"></div></div>
+      </div>
+
+      <div class="timer-box" id="round-timer">60</div>
+
+      <div class="fighter-hud right">
+        <div class="name-row"><span id="p2-wins">W: 0</span><span id="p2-name">SHADOW BOT 🤖</span></div>
+        <div class="bar-bg"><div class="bar-fill p2" id="p2-hp"></div></div>
+        <div class="energy-bg"><div class="energy-fill" id="p2-en"></div></div>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="fightCanvas" width="640" height="340"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="ov-title">🐾 Panther Brawl</h2>
+        <p id="ov-sub">P1: A/D Move • W Jump • S Block • J Punch • K Kick • L Energy Blast<br/>(2P: Arrow Keys + 1/2/3)</p>
+        <button id="start-btn" class="play-btn">Fight! ⚔️</button>
+      </div>
+    </div>
+
+    <div class="touch-controls" id="touch-controls">
+      <div class="dpad">
+        <button class="t-btn" data-act="left">◀</button>
+        <button class="t-btn" data-act="right">▶</button>
+        <button class="t-btn" data-act="jump">▲</button>
+        <button class="t-btn" data-act="block">🛡️</button>
+      </div>
+      <div class="actions">
+        <button class="t-btn atk" data-act="punch">👊</button>
+        <button class="t-btn atk" data-act="kick">🦵</button>
+        <button class="t-btn blast" data-act="blast">⚡</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
