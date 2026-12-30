@@ -1,1 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Word Grid — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <button id="help-btn" class="icon-btn" aria-label="How to Play">?</button>
+    </div>
+
+    <header>
+      <h1 id="game-heading">Daily Word <span id="day-number">#1</span></h1>
+      <p class="streak" id="streak-wrap">Streak: <strong id="streak-count">0</strong> 🔥</p>
+    </header>
+
+    <nav class="mode-tabs" aria-label="Word mode">
+      <button class="tab active" data-mode="DAILY_4">🌱 Daily 4</button>
+      <button class="tab" data-mode="DAILY_5">🔥 Daily 5</button>
+      <button class="tab" data-mode="PRACTICE">⚡ Unlimited</button>
+    </nav>
+
+    <div class="hint-bar">
+      <button id="hint-btn" class="hint-btn">💡 Need a Clue? (2 left)</button>
+      <div id="hint-box" class="hint-box hidden"></div>
+    </div>
+
+    <p id="toast" class="toast hidden"></p>
+
+    <section id="board" class="board" aria-label="Word grid"></section>
+
+    <section id="keyboard" class="keyboard" aria-label="On-screen keyboard"></section>
+
+    <section id="end-panel" class="end-panel hidden">
+      <h2 id="result-title"></h2>
+      <p id="answer-reveal"></p>
+      <p id="countdown-wrap" class="timer">Next daily word in <span id="countdown">--:--:--</span></p>
+      <div class="btn-row">
+        <button id="next-practice-btn" class="primary-btn hidden">Next Word 🔄</button>
+        <button id="share-btn" class="share-btn">Copy Result 📋</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>How to Play</h2>
+        <button id="close-help" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ul class="help-list">
+        <li>Guess the hidden word in <strong>6 tries</strong>.</li>
+        <li>🟩 = right letter in the right spot • 🟨 = right letter in the wrong spot • ⬛ = not in the word.</li>
+        <li>Tap <strong>💡 Need a Clue?</strong> anytime for a topic hint or a free starting letter.</li>
+        <li><strong>Daily 4</strong> & <strong>Daily 5</strong> reset at <strong>12:00 AM local midnight</strong>, or play non-stop in <strong>⚡ Unlimited</strong> mode!</li>
+      </ul>
+      <button id="start-playing-btn" class="share-btn">Start Playing!</button>
+    </div>
+  </div>
+
+  <script src="./words.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
 
