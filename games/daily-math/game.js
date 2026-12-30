@@ -314,7 +314,7 @@ const diff = Math.max(0, next - now.getTime());
 const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
 const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
 const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-document.getElementById("countdown").textContent = ${h}:${m}:${s};
+document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
 };
 update();
 countdownTimer = setInterval(update, 1000);
