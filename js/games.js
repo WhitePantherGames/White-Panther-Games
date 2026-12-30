@@ -70,6 +70,15 @@ const GAMES = [
     thumbnail: "games/panther-glide/favicon.svg",
     url: "games/panther-glide/index.html",
     description: "Tap or press Space to boost through glowing laser gates and collect bonus energy orbs!"
+  },
+    {
+    id: "neon-snake",
+    title: "Neon Snake",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-snake/favicon.svg",
+    url: "games/neon-snake/index.html",
+    description: "Slither across the neon grid, eat golden bonus orbs, and test your reflexes in Normal or Turbo mode!"
   }
 
 ];
