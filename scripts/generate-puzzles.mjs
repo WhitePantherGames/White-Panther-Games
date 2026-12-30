@@ -41,7 +41,7 @@ Rules:
 - Do NOT use any of these recently used answers: ${usedAnswers.join(", ") || "None"}.
 - Keep titles accurate and globally recognizable.`;
 
-const url = ["https://", "generativelanguage", ".googleapis.com", "/v1beta/models/gemini-2.5-flash:generateContent"].join("");
+const url = ["https://", "generativelanguage", ".googleapis.com", "/v1beta/models/gemini-2.5-flash-lite:generateContent"].join("");
 
 const res = await fetch(url, {
   method: "POST",
