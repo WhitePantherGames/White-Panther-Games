@@ -1,7 +1,11 @@
-const COLS = 8;
 const ROWS = 6;
 const LAUNCH_LOCAL = new Date(2026, 11, 30).getTime();
-const STORAGE_KEY = "wpg_daily_math_v1";
+const STORAGE_PREFIX = "wpg_daily_math_v2_";
+
+let COLS = 6;
+let TARGET = "";
+let state = null;
+let countdownTimer = null;
 
 function getTodayInfo() {
   const now = new Date();
@@ -11,67 +15,27 @@ function getTodayInfo() {
   return { dayIndex, dayKey };
 }
 
-// Deterministic seeded generator so all players get the exact same valid 8-char equation each day
-function seededRandom(seed) {
-  let s = seed % 2147483647;
-  if (s <= 0) s += 2147483646;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+function getStorageKey() {
+  return `${STORAGE_PREFIX}${COLS}`;
 }
 
-function generateDailyEquation(dayIndex) {
-  const rand = seededRandom(dayIndex * 7919 + 104729);
-  const ops = ["+", "-", "*", "/"];
+function loadMode(cols) {
+  COLS = cols;
+  const { dayIndex, dayKey } = getTodayInfo();
+  TARGET = generateDailyEquation(dayIndex, COLS);
 
-  for (let attempt = 0; attempt < 5000; attempt++) {
-    const pattern = Math.floor(rand() * 3);
-    let expr = "";
-    let val = NaN;
-
-    if (pattern === 0) {
-      // Two-digit op Two-digit = Two/Three-digit (e.g., 24+38=62)
-      const a = Math.floor(rand() * 89) + 10;
-      const b = Math.floor(rand() * 89) + 10;
-      const op = ops[Math.floor(rand() * 3)];
-      expr = `${a}${op}${b}`;
-      val = op === "+" ? a + b : op === "-" ? a - b : a * b;
-    } else if (pattern === 1) {
-      // Three-digit / Two-digit = Single/Two-digit (e.g., 144/12=12)
-      const b = Math.floor(rand() * 20) + 4;
-      const res = Math.floor(rand() * 25) + 4;
-      const a = b * res;
-      expr = `${a}/${b}`;
-      val = res;
-    } else {
-      // Two-op equation: a op1 b op2 c = val (e.g., 9*6-12=42)
-      const a = Math.floor(rand() * 19) + 2;
-      const b = Math.floor(rand() * 19) + 2;
-      const c = Math.floor(rand() * 19) + 1;
-      const op1 = ops[Math.floor(rand() * 3)];
-      const op2 = ops[Math.floor(rand() * 2)];
-      expr = `${a}${op1}${b}${op2}${c}`;
-      val = Function(`"use strict"; return (${expr})`)();
-    }
-
-    if (Number.isInteger(val) && val >= 0) {
-      const full = `${expr}=${val}`;
-      if (full.length === COLS) return full;
-    }
+  let saved = JSON.parse(localStorage.getItem(getStorageKey()) || "null");
+  if (!saved || saved.dayKey !== dayKey) {
+    const prevStreak = saved?.won ? saved.streak : 0;
+    saved = { dayKey, guesses: [], current: "", done: false, won: false, streak: prevStreak };
+    localStorage.setItem(getStorageKey(), JSON.stringify(saved));
   }
-  return "12+34=46";
-}
-
-const { dayIndex, dayKey } = getTodayInfo();
-const TARGET = generateDailyEquation(dayIndex);
-
-let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-if (!state || state.dayKey !== dayKey) {
-  const prevStreak = state?.won ? state.streak : 0;
-  state = { dayKey, guesses: [], current: "", done: false, won: false, streak: prevStreak };
-  save();
+  state = saved;
+  render();
 }
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(getStorageKey(), JSON.stringify(state));
 }
 
 function evaluateGuess(guess, target) {
@@ -102,7 +66,7 @@ function isValidEquation(eq) {
   if (parts.length !== 2 || !parts[0] || !parts[1]) return false;
   if (/^[*/]|[-+*/]{2,}|[-+*/]$/.test(parts[0])) return false;
   if (!/^[0-9]+$/.test(parts[1])) return false;
-  if (/(^|[-+*/])0[0-9]/.test(eq)) return false; // no leading zeros like 05
+  if (/(^|[-+*/])0[0-9]/.test(eq)) return false;
   try {
     const lhs = Function(`"use strict"; return (${parts[0]})`)();
     const rhs = Number(parts[1]);
@@ -126,15 +90,20 @@ const KEY_ROWS = [
 ];
 
 function render() {
+  const { dayIndex } = getTodayInfo();
   document.getElementById("day-number").textContent = `#${dayIndex + 1}`;
   document.getElementById("streak-count").textContent = state.streak;
+
+  document.querySelectorAll(".tab").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.cols) === COLS);
+  });
 
   const board = document.getElementById("board");
   const keyStatus = {};
   let html = "";
 
   for (let r = 0; r < ROWS; r++) {
-    html += `<div class="row">`;
+    html += `<div class="row" style="grid-template-columns: repeat(${COLS}, 1fr);">`;
     if (r < state.guesses.length) {
       const g = state.guesses[r];
       const evals = evaluateGuess(g, TARGET);
@@ -161,20 +130,24 @@ function render() {
   board.innerHTML = html;
 
   const keypad = document.getElementById("keypad");
-  keypad.innerHTML = KEY_ROWS.map(row =>
-    `<div class="key-row">${row.map(k => {
-      const cls = k === "ENTER" ? "key wide" : k === "⌫" ? "key del" : `key ${keyStatus[k] || ""}`;
-      return `<button class="${cls}" data-key="${k}">${k}</button>`;
-    }).join("")}</div>`
-  ).join("");
+  const endPanel = document.getElementById("end-panel");
 
   if (state.done) {
     keypad.classList.add("hidden");
-    const endPanel = document.getElementById("end-panel");
     endPanel.classList.remove("hidden");
     document.getElementById("result-title").textContent = state.won ? "🎉 Equation Solved!" : "Out of Tries!";
     document.getElementById("answer-reveal").textContent = `Today's Equation: ${TARGET}`;
+    document.getElementById("share-btn").textContent = "Copy Result 📋";
     startCountdown();
+  } else {
+    keypad.classList.remove("hidden");
+    endPanel.classList.add("hidden");
+    keypad.innerHTML = KEY_ROWS.map(row =>
+      `<div class="key-row">${row.map(k => {
+        const cls = k === "ENTER" ? "key wide" : k === "⌫" ? "key del" : `key ${keyStatus[k] || ""}`;
+        return `<button class="${cls}" data-key="${k}">${k}</button>`;
+      }).join("")}</div>`
+    ).join("");
   }
 }
 
@@ -184,7 +157,7 @@ function handleKey(key) {
     state.current = state.current.slice(0, -1);
   } else if (key === "ENTER" || key === "Enter") {
     if (state.current.length < COLS) {
-      showToast("Fill all 8 tiles first!");
+      showToast(`Fill all ${COLS} tiles first!`);
       return;
     }
     if (!isValidEquation(state.current)) {
@@ -209,6 +182,10 @@ function handleKey(key) {
   render();
 }
 
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => loadMode(Number(btn.dataset.cols)));
+});
+
 document.getElementById("keypad").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (btn) handleKey(btn.dataset.key);
@@ -223,11 +200,13 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.getElementById("share-btn").addEventListener("click", () => {
+  const { dayIndex } = getTodayInfo();
+  const modeLabel = COLS === 6 ? "Easy" : "Hard";
   const grid = state.guesses.map(g =>
     evaluateGuess(g, TARGET).map(s => (s === "correct" ? "🟩" : s === "present" ? "🟨" : "⬛")).join("")
   ).join("\n");
   const score = state.won ? `${state.guesses.length}/${ROWS}` : `X/${ROWS}`;
-  const text = `White Panther Games Daily Math #${dayIndex + 1} ${score}\n${grid}\nhttps://whitepanthergames.com`;
+  const text = `White Panther Games Daily Math #${dayIndex + 1} (${modeLabel}) ${score}\n${grid}\nhttps://whitepanthergames.com`;
   navigator.clipboard.writeText(text);
   document.getElementById("share-btn").textContent = "Copied! ✅";
 });
@@ -244,6 +223,7 @@ if (!localStorage.getItem("wpg_math_seen_help")) {
 }
 
 function startCountdown() {
+  if (countdownTimer) clearInterval(countdownTimer);
   const update = () => {
     const now = new Date();
     const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
@@ -254,8 +234,7 @@ function startCountdown() {
     document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
   };
   update();
-  setInterval(update, 1000);
+  countdownTimer = setInterval(update, 1000);
 }
 
-render();
-
+loadMode(6);
