@@ -19,6 +19,11 @@
       <p class="streak">Streak: <strong id="streak-count">0</strong> 🔥</p>
     </header>
 
+    <nav class="mode-tabs" aria-label="Difficulty">
+      <button class="tab active" data-cols="6">⚡ Easy (6 Tiles)</button>
+      <button class="tab" data-cols="8">🔥 Hard (8 Tiles)</button>
+    </nav>
+
     <p id="toast" class="toast hidden"></p>
 
     <section id="board" class="board" aria-label="Equation grid"></section>
@@ -40,7 +45,7 @@
         <button id="close-help" class="icon-btn" aria-label="Close">✕</button>
       </div>
       <ul class="help-list">
-        <li>Guess the hidden <strong>8-character math equation</strong> in <strong>6 tries</strong>.</li>
+        <li>Guess the hidden <strong>6-character</strong> (Easy) or <strong>8-character</strong> (Hard) math equation in <strong>6 tries</strong>.</li>
         <li>Every guess must be a valid equation with one <code>=</code> sign (for example: <code>12+34=46</code> or <code>8*7-6=50</code>).</li>
         <li>Standard order of operations applies (<code>*</code> and <code>/</code> before <code>+</code> and <code>-</code>).</li>
         <li>🟩 = right spot • 🟨 = wrong spot • ⬛ = not in equation.</li>
