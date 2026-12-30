@@ -1,1 +1,65 @@
 
+* { box-sizing: border-box; font-family: system-ui, sans-serif; user-select: none; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  background: #0f172a; color: #f8fafc; padding: 10px; touch-action: manipulation;
+}
+.card {
+  width: 100%; max-width: 680px; background: #1e293b;
+  border-radius: 16px; padding: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #334155;
+}
+.home-link { color: #38bdf8; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+.mode-pills { display: flex; gap: 6px; }
+.pill {
+  padding: 5px 10px; border: 1px solid #334155; border-radius: 999px;
+  background: #0f172a; color: #94a3b8; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+}
+.pill.active { background: #38bdf8; border-color: #38bdf8; color: #0f172a; }
+.hud {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px;
+  align-items: center; margin-bottom: 10px;
+}
+.fighter-hud { display: flex; flex-direction: column; gap: 4px; }
+.name-row { display: flex; justify-content: space-between; font-size: 0.76rem; font-weight: 800; color: #e2e8f0; }
+.bar-bg { height: 14px; background: #0f172a; border-radius: 7px; overflow: hidden; border: 1px solid #334155; }
+.bar-fill { height: 100%; width: 100%; transition: width 0.12s; }
+.bar-fill.p1 { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.bar-fill.p2 { background: linear-gradient(90deg, #f43f5e, #fb7185); float: right; }
+.energy-bg { height: 6px; background: #0f172a; border-radius: 4px; overflow: hidden; }
+.energy-fill { height: 100%; width: 100%; background: #38bdf8; transition: width 0.1s; }
+.timer-box {
+  background: #0f172a; border: 2px solid #facc15; color: #facc15;
+  font-weight: 900; font-size: 1.15rem; padding: 6px 12px; border-radius: 10px;
+}
+.canvas-wrap {
+  position: relative; width: 100%; aspect-ratio: 640 / 340;
+  background: #090d16; border: 2px solid #334155; border-radius: 12px; overflow: hidden;
+}
+canvas { display: block; width: 100%; height: 100%; }
+.overlay {
+  position: absolute; inset: 0; background: rgba(9, 13, 22, 0.86);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 20px;
+}
+.overlay h2 { margin: 0 0 8px; font-size: 1.5rem; color: #38bdf8; }
+.overlay p { margin: 0 0 16px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+.play-btn {
+  padding: 11px 28px; border: none; border-radius: 10px; background: #22c55e;
+  color: #052e16; font-weight: 800; font-size: 1rem; cursor: pointer;
+}
+.touch-controls {
+  display: flex; justify-content: space-between; gap: 10px; margin-top: 10px;
+}
+.dpad, .actions { display: flex; gap: 6px; }
+.t-btn {
+  width: 44px; height: 44px; border: 1px solid #334155; border-radius: 10px;
+  background: #0f172a; color: #f8fafc; font-size: 1.1rem; font-weight: 800; cursor: pointer;
+}
+.t-btn:active { background: #334155; }
+.t-btn.atk { border-color: #f97316; }
+.t-btn.blast { border-color: #38bdf8; color: #38bdf8; }
+.hidden { display: none !important; }
