@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>White Panther Games — Free Online Browser Games</title>
+  <link rel="icon" type="image/png" href="games/daily-guess/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -25,11 +26,11 @@
 
   <nav class="category-bar" id="categoryBar">
     <button class="pill active" data-category="All">All Games</button>
-    <button class="pill" data-category="Action">Action</button>
-    <button class="pill" data-category="Car">Car</button>
+    <button class="pill" data-category="Daily">📅 Daily</button>
     <button class="pill" data-category="Puzzle">Puzzle</button>
     <button class="pill" data-category="Arcade">Arcade</button>
-    <button class="pill" data-category="2 Player">2 Player</button>
+    <button class="pill" data-category="Action">Action</button>
+    <button class="pill" data-category="2 Player">👥 2 Player</button>
   </nav>
 
   <main class="container">
@@ -56,14 +57,25 @@
 
     let activeCategory = "All";
 
+    function matchesSelectedCategory(game, cat) {
+      if (cat === "All") return true;
+      if (cat === "Daily") {
+        return /daily/i.test(game.title) || /daily/i.test(game.description || "");
+      }
+      if (cat === "2 Player") {
+        return game.category === "2 Player" || /2-player|2 player/i.test(game.description || "");
+      }
+      return game.category === cat;
+    }
+
     function renderGames() {
       const query = searchInput.value.trim().toLowerCase();
       const filtered = GAMES.filter((game) => {
-        const matchesCategory =
-          activeCategory === "All" || game.category === activeCategory;
+        const matchesCategory = matchesSelectedCategory(game, activeCategory);
         const matchesSearch =
           game.title.toLowerCase().includes(query) ||
-          game.category.toLowerCase().includes(query);
+          game.category.toLowerCase().includes(query) ||
+          (game.description || "").toLowerCase().includes(query);
         return matchesCategory && matchesSearch;
       });
 
