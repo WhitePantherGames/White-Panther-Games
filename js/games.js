@@ -61,7 +61,15 @@ const GAMES = [
     thumbnail: "games/panther-brawl/favicon.svg",
     url: "games/panther-brawl/index.html",
     description: "Battle Shadow Bot or a friend in 2-Player mode with punches, kicks, shields, and energy blasts!"
+  },
+    {
+    id: "panther-glide",
+    title: "Panther Glide",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/panther-glide/favicon.svg",
+    url: "games/panther-glide/index.html",
+    description: "Tap or press Space to boost through glowing laser gates and collect bonus energy orbs!"
   }
-
 
 ];
