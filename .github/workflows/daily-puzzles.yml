@@ -1,1 +1,36 @@
+name: Daily Puzzle Generator
+
+on:
+  schedule:
+    # Runs every day at 18:15 UTC (11:45 PM IST)
+    - cron: "15 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-puzzles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate fresh puzzles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate-puzzles.mjs
+
+      - name: Commit and push updated puzzles.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add games/daily-guess/puzzles.js
+          git diff --staged --quiet || git commit -m "chore: auto-update daily puzzles"
+          git push
 
