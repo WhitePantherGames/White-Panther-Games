@@ -33,17 +33,20 @@ function pickWordForMode(m) {
     const rand = seededRandom(dayIndex + 73);
     return WORDS_5[Math.floor(rand() * WORDS_5.length)];
   }
-  const all = [...WORDS_4, ...WORDS_5];
-  return all[Math.floor(Math.random() * all.length)];
+  if (m === "UNLIM_4") {
+    return WORDS_4[Math.floor(Math.random() * WORDS_4.length)];
+  }
+  return WORDS_5[Math.floor(Math.random() * WORDS_5.length)];
 }
 
 function loadMode(newMode) {
   mode = newMode;
   const { dayKey } = getTodayInfo();
+  const isUnlimited = mode.startsWith("UNLIM_");
+  COLS = mode.endsWith("_4") ? 4 : 5;
+  TARGET_OBJ = pickWordForMode(mode);
 
-  if (mode === "PRACTICE") {
-    TARGET_OBJ = pickWordForMode("PRACTICE");
-    COLS = TARGET_OBJ.word.length;
+  if (isUnlimited) {
     state = {
       dayKey,
       guesses: [],
@@ -51,11 +54,9 @@ function loadMode(newMode) {
       hintsUsed: 0,
       done: false,
       won: false,
-      streak: Number(localStorage.getItem(`${STORAGE_PREFIX}prac_streak`) || 0)
+      streak: Number(localStorage.getItem(`${STORAGE_PREFIX}${mode}_streak`) || 0)
     };
   } else {
-    COLS = mode === "DAILY_4" ? 4 : 5;
-    TARGET_OBJ = pickWordForMode(mode);
     const key = `${STORAGE_PREFIX}${mode}`;
     let saved = JSON.parse(localStorage.getItem(key) || "null");
     if (!saved || saved.dayKey !== dayKey) {
@@ -69,12 +70,13 @@ function loadMode(newMode) {
 }
 
 function save() {
-  if (mode === "PRACTICE") {
-    localStorage.setItem(`${STORAGE_PREFIX}prac_streak`, String(state.streak));
+  if (mode.startsWith("UNLIM_")) {
+    localStorage.setItem(`${STORAGE_PREFIX}${mode}_streak`, String(state.streak));
   } else {
     localStorage.setItem(`${STORAGE_PREFIX}${mode}`, JSON.stringify(state));
   }
 }
+
 
 function evaluateGuess(guess, target) {
   const result = Array(COLS).fill("absent");
@@ -117,7 +119,7 @@ function render() {
   const targetWord = TARGET_OBJ.word;
 
   document.getElementById("game-heading").innerHTML =
-    mode === "PRACTICE" ? `Unlimited Word (${COLS}-Letter)` : `Daily Word <span id="day-number">#${dayIndex + 1}</span>`;
+    mode.startsWith("UNLIM_") ? `Unlimited ${COLS}-Letter` : `Daily Word <span id="day-number">#${dayIndex + 1}</span>`;
   document.getElementById("streak-count").textContent = state.streak;
 
   document.querySelectorAll(".tab").forEach(btn => {
