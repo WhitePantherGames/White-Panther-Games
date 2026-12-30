@@ -88,5 +88,15 @@ const GAMES = [
     thumbnail: "games/neaon-2048/favicon.svg",
     url: "games/neaon-2048/index.html",
     description: "Slide and merge glowing number tiles to reach 2048! Includes Undo move and auto-save."
+  },
+    {
+    id: "car-racing",
+    title: "Neon Turbo Drift",
+    category: "Car",
+    featured: true,
+    thumbnail: "games/car-racing/favicon.svg",
+    url: "games/car-racing/index.html",
+    description: "Weave through 3 lanes of neon highway traffic, collect turbo coins & shields, and hit Gear 6!"
   }
+
 ];
