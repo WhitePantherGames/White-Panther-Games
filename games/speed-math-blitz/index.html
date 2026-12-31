@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Speed Math Blitz - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+    </header>
+
+    <main>
+      <div id="hud">
+        <div class="hud-item">Score: <span id="score-val">0</span></div>
+        <div class="hud-item">Best: <span id="best-val">0</span></div>
+      </div>
+
+      <div id="game-board">
+        <div id="timer-bar-container">
+          <div id="timer-bar"></div>
+        </div>
+
+        <div id="question-container">
+          <div id="question-text">12 + 15 = ?</div>
+        </div>
+
+        <div id="numpad">
+          <button class="num-btn" data-val="1">1</button>
+          <button class="num-btn" data-val="2">2</button>
+          <button class="num-btn" data-val="3">3</button>
+          <button class="num-btn" data-val="4">4</button>
+          <button class="num-btn" data-val="5">5</button>
+          <button class="num-btn" data-val="6">6</button>
+          <button class="num-btn" data-val="7">7</button>
+          <button class="num-btn" data-val="8">8</button>
+          <button class="num-btn" data-val="9">9</button>
+          <button class="num-btn" data-val="-">-</button>
+          <button class="num-btn" data-val="0">0</button>
+          <button class="num-btn" id="btn-del">⌫</button>
+        </div>
+
+        <div id="input-display">
+          Answer: <span id="user-answer"></span>
+          <button id="btn-submit">ENTER</button>
+        </div>
+      </div>
+
+      <div id="overlay" class="active">
+        <h1 id="overlay-title">Speed Math Blitz</h1>
+        <p id="overlay-desc">Solve as many equations as you can before time runs out! Use number pad or keyboard.</p>
+        <button id="start-btn">START GAME</button>
+      </div>
+    </main>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

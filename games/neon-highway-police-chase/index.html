@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <title>Neon Highway Police Chase - White Panther Games</title>
+    <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+    <div id=""game-container"">
+        <header id=""game-header"">
+            <a href=""../../index.html"" id=""back-link"">&larr; White Panther Games</a>
+            <div id=""hud">
+                <div class=""hud-item"">SCORE: <span id=""score-val"">0</span></div>
+                <div class=""hud-item"">BEST: <span id=""best-val"">0</span></div>
+                <button id=""mute-btn"" title=""Toggle Mute"">&#128266;</button>
+            </div>
+        </header>
+        <div id=""canvas-wrapper"">
+            <canvas id=""gameCanvas""></canvas>
+            <div id=""overlay"" class=""overlay"">
+                <div id=""overlay-content"">
+                    <h1 id=""overlay-title"">NEON HIGHWAY</h1>
+                    <p id=""overlay-desc"">Police Chase</p>
+                    <p id=""instructions"">Use A/D, Left/Right Arrows, or Touch Buttons to steer. Avoid obstacles and police cruisers!</p>
+                    <button id=""start-btn"">START ENGINE</button>
+                </div>
+            </div>
+        </div>
+        <div id=""touch-controls"">
+            <button class=""touch-btn"" id=""btn-left"">&larr;</button>
+            <button class=""touch-btn"" id=""btn-right"">&rarr;</button>
+        </div>
+    </div>
+    <script src=""./game.js""></script>
+</body>
+</html>

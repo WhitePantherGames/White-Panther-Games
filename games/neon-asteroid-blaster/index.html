@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Asteroid Blaster - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <div id="score-display">SCORE: <span id="score">0</span></div>
+                <div id="best-display">BEST: <span id="best">0</span></div>
+                <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                <div id="overlay" class="overlay">
+                    <h1 id="overlay-title">NEON ASTEROID BLASTER</h1>
+                    <p id="overlay-desc">Use ARROWS/WASD or On-Screen Controls to move and shoot.</p>
+                    <button id="start-btn" class="neon-btn">START MISSION</button>
+                </div>
+            </div>
+        </main>
+
+        <div id="touch-controls">
+            <div class="touch-group">
+                <button id="btn-left" class="touch-btn">◀</button>
+                <button id="btn-right" class="touch-btn">▶</button>
+            </div>
+            <div class="touch-group">
+                <button id="btn-shoot" class="touch-btn fire-btn">FIRE</button>
+            </div>
+        </div>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

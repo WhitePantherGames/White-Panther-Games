@@ -1,0 +1,252 @@
+:root {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --accent-cyan: #38bdf8;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --text-color: #f8fafc;
+  --text-muted: #94a3b8;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#game-container {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  max-height: 850px;
+  background-color: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+@media (min-width: 500px) {
+  #game-container {
+    border: 2px solid #334155;
+  }
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+#back-link {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+
+#back-link:hover {
+  opacity: 0.8;
+}
+
+#mute-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  position: relative;
+}
+
+#hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+#hud span {
+  color: var(--accent-cyan);
+}
+
+#game-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#timer-bar-container {
+  width: 100%;
+  height: 8px;
+  background-color: #334155;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#timer-bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--accent-green);
+  transition: width 0.1s linear, background-color 0.3s;
+}
+
+#question-container {
+  background-color: #0f172a;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #334155;
+}
+
+#question-text {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--text-color);
+}
+
+#numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75s;
+  gap: 0.75rem;
+}
+
+.num-btn {
+  background-color: #334155;
+  color: var(--text-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: background-color 0.1s, transform 0.1s;
+}
+
+.num-btn:active {
+  background-color: var(--accent-cyan);
+  color: #0f172a;
+  transform: scale(0.95);
+}
+
+#input-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #0f172a;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: 2px solid #334155;
+}
+
+#user-answer {
+  color: var(--accent-cyan);
+  flex: 1;
+  margin-left: 0.5rem;
+  letter-spacing: 1px;
+  min-height: 1.5rem;
+}
+
+#btn-submit {
+  background-color: var(--accent-green);
+  color: #0f172a;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-weight: 800;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: opacity 0.2s;
+}
+
+#btn-submit:active {
+  opacity: 0.8;
+}
+
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#overlay h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: var(--accent-cyan);
+}
+
+#overlay p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+#start-btn {
+  background-color: var(--accent-green);
+  color: #0f172a;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+  transition: transform 0.1s;
+}
+
+#start-btn:active {
+  transform: scale(0.95);
+}

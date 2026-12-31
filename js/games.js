@@ -165,4 +165,49 @@ const GAMES = [
     url: "games/neon-penalty-shootout/index.html",
     description: "Score neon goals past an agile cyber-goalkeeper using arrow keys, mouse, or touch controls!"
   }
+  ,{
+    id: "neon-asteroid-blaster",
+    title: "Neon Asteroid Blaster",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-asteroid-blaster/favicon.svg",
+    url: "games/neon-asteroid-blaster/index.html",
+    description: "Blast incoming neon asteroids, collect power-ups, and survive using keyboard or touch controls."
+  }
+  ,{
+    id: "speed-math-blitz",
+    title: "Speed Math Blitz",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/speed-math-blitz/favicon.svg",
+    url: "games/speed-math-blitz/index.html",
+    description: "Solve rapid-fire math equations before the timer runs out using keyboard or touch controls."
+  }
+  ,{
+    id: "neon-highway-police-chase",
+    title: "Neon Highway Police Chase",
+    category: "Car",
+    featured: true,
+    thumbnail: "games/neon-highway-police-chase/favicon.svg",
+    url: "games/neon-highway-police-chase/index.html",
+    description: "Evade the neon police cruisers, dodge oncoming cyber-traffic, and collect energy cells to survive the futuristic highway."
+  }
+  ,{
+    id: "reaction-speed-reflex-test",
+    title: "Reaction Speed Reflex Test",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/reaction-speed-reflex-test/favicon.svg",
+    url: "games/reaction-speed-reflex-test/index.html",
+    description: "Test your reflexes by clicking or tapping as soon as the screen turns green!"
+  }
+  ,{
+    id: "cyber-ninja-rooftop-runner",
+    title: "Cyber Ninja Rooftop Runner",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/cyber-ninja-rooftop-runner/favicon.svg",
+    url: "games/cyber-ninja-rooftop-runner/index.html",
+    description: "Dash across futuristic neon rooftops, jump gaps, slice drones with your katana, and dodge obstacles using keyboard or touch controls."
+  }
 ];

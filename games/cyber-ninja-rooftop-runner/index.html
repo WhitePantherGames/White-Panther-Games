@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cyber Ninja Rooftop Runner - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="game-header">
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <span id="score-display">SCORE: 0</span>
+        <span id="best-display">BEST: 0</span>
+        <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+      </div>
+    </header>
+
+    <div id="canvas-wrapper">
+      <canvas id="gameCanvas" width="800" height="450"></canvas>
+      
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">CYBER NINJA</h1>
+        <p id="overlay-subtitle">Rooftop Runner</p>
+        <p id="instructions">[SPACE / TAP] to Jump | [DOWN / SWIPE DOWN] to Slide | [X / TAP ATTACK] to Slash</p>
+        <button id="start-btn" class="primary-btn">START MISSION</button>
+      </div>
+    </div>
+
+    <div id="mobile-controls">
+      <div class="control-row">
+        <button id="btn-jump" class="touch-btn">JUMP (▲)</button>
+        <button id="btn-attack" class="touch-btn">SLASH (⚔️)</button>
+      </div>
+      <div class="control-row">
+        <button id="btn-slide" class="touch-btn">SLIDE (▼)</button>
+      </div>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

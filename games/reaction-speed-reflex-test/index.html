@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reaction Speed Reflex Test - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <a href="../../index.html" id="back-link">← White Panther Games</a>
+    <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+  </header>
+
+  <main>
+    <div id="game-container">
+      <div id="hud">
+        <div>Best: <span id="best-score">--</span> ms</div>
+        <div>Last: <span id="last-score">--</span> ms</div>
+      </div>
+
+      <div id="test-screen" class="state-waiting">
+        <div id="screen-content">
+          <h1 id="screen-title">Reaction Speed Test</h1>
+          <p id="screen-instruction">Click or tap anywhere to start</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>
