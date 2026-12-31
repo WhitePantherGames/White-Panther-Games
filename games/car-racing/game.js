@@ -81,6 +81,39 @@ function spawnWave() {
     pickups.push({ x: LANE_CENTERS[pLane], y: -50, r: 12, type });
   }
 }
+let engineCtx = null;
+let engineOsc = null;
+let engineGain = null;
+
+function startEngineSound() {
+  if (localStorage.getItem("wpg_sfx_muted_v1") === "1") return;
+  try {
+    engineCtx = engineCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (engineCtx.state === "suspended") engineCtx.resume();
+    if (engineOsc) return;
+    engineOsc = engineCtx.createOscillator();
+    engineGain = engineCtx.createGain();
+    engineOsc.type = "sawtooth";
+    engineOsc.frequency.setValueAtTime(58, engineCtx.currentTime);
+    engineGain.gain.setValueAtTime(0.025, engineCtx.currentTime);
+    engineOsc.connect(engineGain);
+    engineGain.connect(engineCtx.destination);
+    engineOsc.start();
+  } catch {}
+}
+
+function updateEnginePitch(gear) {
+  if (!engineOsc || !engineCtx || !engineGain) return;
+  const isMuted = localStorage.getItem("wpg_sfx_muted_v1") === "1";
+  engineGain.gain.setTargetAtTime(isMuted ? 0 : 0.025, engineCtx.currentTime, 0.05);
+  engineOsc.frequency.setTargetAtTime(52 + gear * 14, engineCtx.currentTime, 0.1);
+}
+
+function stopEngineSound() {
+  try {
+    if (engineOsc) { engineOsc.stop(); engineOsc.disconnect(); engineOsc = null; }
+  } catch {}
+}
 
 function startGame() {
   score = 0;
@@ -94,10 +127,13 @@ function startGame() {
   updateHud();
   document.getElementById("overlay").classList.add("hidden");
   running = true;
+  startEngineSound();
 }
 
 function endGame() {
   running = false;
+  stopEngineSound();
+  window.WPG_SFX?.over();
   addParticles(player.x, player.y, "#f43f5e", 24);
   document.getElementById("ov-title").textContent = "💥 Wrecked!";
   document.getElementById("ov-sub").textContent = `Final Score: ${Math.floor(score)} • Personal Best: ${best}`;
@@ -125,6 +161,9 @@ function update() {
     localStorage.setItem(BEST_KEY, String(best));
   }
   if (frame % 4 === 0) updateHud();
+  const currentGear = Math.min(6, 1 + Math.floor(score / 150));
+updateEnginePitch(currentGear);
+
 
   const spawnRate = Math.max(36, Math.floor(68 - score * 0.03));
   if (frame % spawnRate === 0) spawnWave();
@@ -155,6 +194,7 @@ function update() {
     const p = pickups[i];
     p.y += baseSpeed;
     if (Math.hypot(player.x - p.x, player.y - p.y) < 34) {
+      window.WPG_SFX?.win();
       if (p.type === "SHIELD") {
         player.shield = true;
         addParticles(p.x, p.y, "#38bdf8", 14);
