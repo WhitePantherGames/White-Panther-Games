@@ -156,4 +156,13 @@ const GAMES = [
     url: "games/cyber-tower-defense/index.html",
     description: "Defend the core from waves of corrupting glitches by placing defensive turrets and fighting directly using keyboard and touch controls."
   }
+  ,{
+    id: "neon-penalty-shootout",
+    title: "Neon Penalty Shootout",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-penalty-shootout/favicon.svg",
+    url: "games/neon-penalty-shootout/index.html",
+    description: "Score neon goals past an agile cyber-goalkeeper using arrow keys, mouse, or touch controls!"
+  }
 ];

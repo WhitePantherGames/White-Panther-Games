@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Penalty Shootout | White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+                <div class="hud-item">BEST: <span id="best-val">0</span></div>
+                <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+                
+                <div id="overlay" class="overlay">
+                    <h1 id="overlay-title">NEON PENALTY</h1>
+                    <p id="overlay-desc">Swipe or use Arrow Keys + Space to aim and shoot past the cyber-keeper!</p>
+                    <button id="start-btn" class="neon-btn">PLAY NOW</button>
+                </div>
+            </div>
+        </main>
+
+        <div id="mobile-controls">
+            <div class="dpad-row">
+                <button class="touch-btn" id="btn-up">⬆️</button>
+            </div>
+            <div class="dpad-row">
+                <button class="touch-btn" id="btn-left">⬅️</button>
+                <button class="touch-btn" id="btn-shoot">⚡ SHOOT</button>
+                <button class="touch-btn" id="btn-right">➡️</button>
+            </div>
+            <div class="dpad-row">
+                <button class="touch-btn" id="btn-down">⬇️</button>
+            </div>
+        </div>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>
