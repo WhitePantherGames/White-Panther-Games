@@ -15,15 +15,16 @@ Return ONLY valid JSON matching this exact schema:
   "id": "kebab-case-folder-name",
   "title": "Clean Game Title",
   "description": "One-sentence description of gameplay and controls",
-  "indexHtml": "Complete valid index.html linking ./style.css and ./game.js, including a back link <a href=\\"../../index.html\\">← White Panther Games</a>, score/best HUD, start/game-over overlay, and mobile touch controls",
+  "indexHtml": "Complete valid index.html linking ./style.css and ./game.js, including a back link <a href=\\"../../index.html\\">← White Panther Games</a>, a sound mute toggle button <button id=\\"mute-btn\\">🔊</button>, score/best HUD, start/game-over overlay, and mobile touch controls",
   "styleCss": "Complete dark-mode CSS (#0f172a background, #1e293b card, #38bdf8 / #22c55e neon accents, responsive mobile-first layout)",
-  "gameJs": "Complete bug-free vanilla JavaScript game logic with localStorage high score, keyboard + mobile touch controls, and smooth 60fps gameplay (no external CDN dependencies)",
+  "gameJs": "Complete bug-free vanilla JavaScript game logic with Web Audio API (AudioContext) synthesized retro sound effects (shoot, jump, score, hit, gameOver) unlocked on first click/keydown, a working mute toggle, localStorage high score, keyboard + mobile touch controls, and smooth 60fps gameplay (no external CDN dependencies or audio files)",
   "faviconSvg": "Complete valid SVG string with xmlns=\\"http://w3.org\\" and viewBox=\\"0 0 256 256\\" depicting a vibrant minimalist icon for this game"
 }
 
 Rules:
-- Zero external libraries or image URLs—draw everything with HTML5 Canvas or DOM elements.
+- Zero external libraries, audio files, or image URLs—draw everything with HTML5 Canvas/DOM and synthesize all sound effects using window.AudioContext oscillators.
 - Ensure every variable is declared before use and all controls work on both Chromebook keyboards and mobile touchscreens.`;
+
 
 const url = [
   "https://",
