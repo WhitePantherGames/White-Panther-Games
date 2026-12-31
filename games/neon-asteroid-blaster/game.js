@@ -23,19 +23,32 @@ bestEl.textContent = bestScore;
 let gameRunning = false;
 let lastTime = 0;
 
-const canvasWidth = 600;
-const canvasHeight = 700;
-canvas.width = canvasWidth;
-canvas.height = canvasHeight;
+let canvasWidth = 600;
+let canvasHeight = 520;
 
 let player = {
     x: canvasWidth / 2,
-    y: canvasHeight - 60,
-    width: 30,
-    height: 30,
+    y: canvasHeight - 48,
+    width: 32,
+    height: 32,
     speed: 6,
     dx: 0
 };
+
+function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+        canvasWidth = Math.round(rect.width);
+        canvasHeight = Math.round(rect.height);
+    }
+    canvas.width = canvasWidth;
+    canvas.height = canvasHeight;
+    player.y = canvasHeight - 48;
+    player.x = Math.min(Math.max(player.x, player.width / 2), canvasWidth - player.width / 2);
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
 
 let bullets = [];
 let asteroids = [];
@@ -151,6 +164,7 @@ function startGame() {
     particles = [];
     spawnTimer = 0;
     spawnInterval = 60;
+    resizeCanvas();
     player.x = canvasWidth / 2;
     gameRunning = true;
     overlay.style.display = 'none';
@@ -307,6 +321,7 @@ function draw() {
     }
 
     // Draw Player Ship
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
     ctx.strokeStyle = '#38bdf8';
     ctx.shadowBlur = 15;
     ctx.shadowColor = '#38bdf8';
@@ -317,6 +332,7 @@ function draw() {
     ctx.lineTo(player.x, player.y + player.height / 4);
     ctx.lineTo(player.x + player.width / 2, player.y + player.height / 2);
     ctx.closePath();
+    ctx.fill();
     ctx.stroke();
 
     ctx.shadowBlur = 0;
