@@ -64,10 +64,10 @@ muteBtn.addEventListener('click', () => {
 
 function setScreenState(state, title, instruction) {
   testScreen.className = '';
-  testScreen.classList.add(`state-${state}`);
+  testScreen.classList.add(`state-${state.toLowerCase()}`);
   screenTitle.textContent = title;
   screenInstruction.textContent = instruction;
-  gameState = state;
+  gameState = state.toUpperCase();
 }
 
 function startTest() {
@@ -124,3 +124,4 @@ window.addEventListener('keydown', (e) => {
     handleInteraction(e);
   }
 });
+setScreenState('IDLE', '⚡ Reaction Speed Test', 'Click, tap, or press Space to start');
