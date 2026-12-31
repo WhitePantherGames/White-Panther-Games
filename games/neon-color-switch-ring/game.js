@@ -10,8 +10,9 @@ let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
 let running = false;
 let cameraY = 0;
+let graceFrames = 0;
 
-const ball = { x: W / 2, y: H - 110, r: 11, vy: 0, colorIdx: 0 };
+const ball = { x: W / 2, y: H - 95, r: 11, vy: 0, colorIdx: 0 };
 let rings = [];
 let switchers = [];
 let stars = [];
@@ -35,19 +36,20 @@ function addParticles(x, y, color, count = 14) {
 
 function spawnStage(yPos, idx) {
   const dir = idx % 2 === 0 ? 1 : -1;
-  const rotSpeed = dir * Math.min(0.048, 0.022 + idx * 0.002);
-  rings.push({ x: W / 2, y: yPos, radius: 74, thick: 14, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
+  const rotSpeed = dir * Math.min(0.042, 0.015 + idx * 0.0018);
+  rings.push({ x: W / 2, y: yPos, radius: 78, thick: 13, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
   stars.push({ x: W / 2, y: yPos, r: 10, collected: false });
   if (idx > 0) {
-    switchers.push({ x: W / 2, y: yPos + 135, r: 12, used: false });
+    switchers.push({ x: W / 2, y: yPos + 155, r: 12, used: false });
   }
 }
 
 function startGame() {
   score = 0;
   cameraY = 0;
-  ball.y = H - 110;
-  ball.vy = -5.5;
+  graceFrames = 25;
+  ball.y = H - 95;
+  ball.vy = -5.8;
   ball.colorIdx = Math.floor(Math.random() * 4);
   rings = [];
   switchers = [];
@@ -55,7 +57,7 @@ function startGame() {
   particles = [];
 
   for (let i = 0; i < 6; i++) {
-    spawnStage(H - 270 - i * 270, i);
+    spawnStage(H - 360 - i * 310, i);
   }
 
   updateHud();
@@ -84,6 +86,7 @@ function update() {
   particles = particles.filter(pt => pt.life > 0);
 
   if (!running) return;
+  if (graceFrames > 0) graceFrames--;
 
   ball.vy += 0.36;
   ball.y += ball.vy;
@@ -95,8 +98,8 @@ function update() {
 
   // Spawn endless rings above
   const topRing = rings[rings.length - 1];
-  if (topRing && topRing.y > cameraY - 300) {
-    spawnStage(topRing.y - 270, rings.length);
+  if (topRing && topRing.y > cameraY - 320) {
+    spawnStage(topRing.y - 310, rings.length);
   }
 
   // Fell below screen
@@ -135,15 +138,13 @@ function update() {
     const dy = ball.y - r.y;
     const dist = Math.abs(dy);
 
-    // Check top or bottom arc of the ring
     if (dist + ball.r > r.radius - r.thick / 2 && dist - ball.r < r.radius + r.thick / 2) {
-      // Top of ring = -PI/2 (3*PI/2), Bottom of ring = PI/2
       const contactWorldAngle = dy < 0 ? Math.PI * 1.5 : Math.PI * 0.5;
       let relAngle = (contactWorldAngle - r.angle) % (Math.PI * 2);
       if (relAngle < 0) relAngle += Math.PI * 2;
       const segIdx = Math.floor(relAngle / (Math.PI / 2)) % 4;
 
-      if (segIdx !== ball.colorIdx) {
+      if (graceFrames === 0 && segIdx !== ball.colorIdx) {
         endGame();
         return;
       }
