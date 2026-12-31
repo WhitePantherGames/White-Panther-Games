@@ -85,7 +85,7 @@ for (const idea of ideas) {
   if (!game.styleCss || game.styleCss.length < 150 || !game.gameJs || game.gameJs.length < 300) {
   throw new Error(`Incomplete code generated for "${idea}"`);
 }
-game.faviconSvg = (game.faviconSvg || "").replace(/xmlns=["'][^"']*["']/i, 'xmlns="http://www.w3.org"');
+game.faviconSvg = (game.faviconSvg || "").replace(/xmlns=["'][^"']*["']/i, 'xmlns="http://www.w3.org/2000/svg"');
 
   fs.mkdirSync(gameDir, { recursive: true });
 
