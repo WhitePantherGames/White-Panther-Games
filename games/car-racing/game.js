@@ -47,8 +47,13 @@ function addParticles(x, y, color, count = 12) {
 
 function steer(dir) {
   if (!running) return;
-  player.lane = Math.max(0, Math.min(2, player.lane + dir));
+  const nextLane = Math.max(0, Math.min(2, player.lane + dir));
+  if (nextLane !== player.lane) {
+    player.lane = nextLane;
+    window.WPG_SFX?.move();
+  }
 }
+
 
 function spawnWave() {
   const occupied = new Set();
