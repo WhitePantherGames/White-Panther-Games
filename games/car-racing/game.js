@@ -342,3 +342,88 @@ function draw() {
   }
 
   // Asphalt Highway
+ctx.fillStyle = "#111827";
+ctx.fillRect(ROAD_LEFT, 0, ROAD_W, H);
+// Neon Guardrails
+ctx.fillStyle = "#38bdf8";
+ctx.fillRect(ROAD_LEFT - 4, 0, 4, H);
+ctx.fillRect(ROAD_LEFT + ROAD_W, 0, 4, H);
+// Dashed Lane Dividers
+ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+ctx.lineWidth = 3;
+ctx.setLineDash([22, 22]);
+ctx.lineDashOffset = -roadOffset;
+for (let i = 1; i <= 2; i++) {
+const lx = ROAD_LEFT + LANE_W * i;
+ctx.beginPath();
+ctx.moveTo(lx, 0);
+ctx.lineTo(lx, H);
+ctx.stroke();
+}
+ctx.setLineDash([]);
+// High-Speed Wind Streaks (Gears 4+)
+const gear = Math.min(10, 1 + Math.floor(score / 120));
+if (running && gear >= 4) {
+ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+ctx.lineWidth = 2;
+for (let s = 0; s < gear; s++) {
+const sx = ROAD_LEFT + ((s * 67 + frame * 3) % ROAD_W);
+const sy = (s * 113 + frame * 18) % H;
+ctx.beginPath();
+ctx.moveTo(sx, sy);
+ctx.lineTo(sx, sy + 28);
+ctx.stroke();
+}
+}
+// Pickups
+for (const p of pickups) {
+ctx.fillStyle = p.type === "SHIELD" ? "#38bdf8" : "#facc15";
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = "#090d16";
+ctx.font = "900 11px system-ui";
+ctx.textAlign = "center";
+ctx.fillText(p.type === "SHIELD" ? "S" : "$", p.x, p.y + 4);
+}
+// Traffic & Player
+for (const c of traffic) drawCar(c.x, c.y, c.w, c.h, c.color, false);
+drawCar(player.x, player.y, player.w, player.h, "#f8fafc", true);
+for (const pt of particles) {
+ctx.fillStyle = pt.color;
+ctx.fillRect(pt.x, pt.y, 4, 4);
+}
+}
+function loop() {
+update();
+draw();
+requestAnimationFrame(loop);
+}
+document.addEventListener("keydown", (e) => {
+if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") steer(-1);
+if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") steer(1);
+if (e.code === "Space" && !running) startGame();
+});
+document.getElementById("btn-left").addEventListener("click", () => steer(-1));
+document.getElementById("btn-right").addEventListener("click", () => steer(1));
+let touchStartX = 0;
+const touchArea = document.getElementById("touch-area");
+touchArea.addEventListener("touchstart", (e) => {
+if (e.target.id === "start-btn") return;
+if (e.touches[0]) touchStartX = e.touches[0].clientX;
+}, { passive: true });
+touchArea.addEventListener("touchend", (e) => {
+if (e.target.id === "start-btn" || !e.changedTouches[0]) return;
+const endX = e.changedTouches[0].clientX;
+const dx = endX - touchStartX;
+if (Math.abs(dx) > 22) {
+steer(dx > 0 ? 1 : -1);
+} else {
+const rect = canvas.getBoundingClientRect();
+steer(endX - rect.left < rect.width / 2 ? -1 : 1);
+}
+}, { passive: true });
+document.getElementById("start-btn").addEventListener("click", startGame);
+resizeCanvas();
+updateHud();
+loop();
