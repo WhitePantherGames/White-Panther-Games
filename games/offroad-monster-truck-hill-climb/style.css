@@ -1,0 +1,235 @@
+/* Reset and base styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    background: #1e293b;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#back-link {
+    color: #38bdf8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+#back-link:hover {
+    color: #7dd3fc;
+}
+
+#hud {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+#score-display { color: #38bdf8; }
+#fuel-display { color: #22c55e; }
+#best-display { color: #eab308; }
+
+#mute-btn {
+    background: #334155;
+    border: none;
+    color: #f8fafc;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+#mute-btn:hover {
+    background: #475569;
+}
+
+main {
+    position: relative;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: linear-gradient(to bottom, #1e3a8a, #93c5fd);
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay h1 {
+    font-size: 2rem;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.overlay p {
+    font-size: 1rem;
+    color: #94a3b8;
+    max-width: 450px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.btn {
+    background: #22c55e;
+    color: #0f172a;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.4);
+    transition: transform 0.1s, background 0.2s;
+}
+
+.btn:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#touch-controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: #0f172a;
+    border-top: 1px solid #334155;
+    gap: 15px;
+}
+
+#tilt-controls, #drive-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.touch-btn {
+    background: #334155;
+    border: 1px solid #475569;
+    color: #f8fafc;
+    padding: 12px 18px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: background 0.1s, transform 0.1s;
+}
+
+.touch-btn:active,
+.touch-btn.active {
+    background: #64748b;
+    transform: scale(0.95);
+}
+
+.touch-btn.green {
+    background: #166534;
+    border-color: #22c55e;
+    color: #bbf7d0;
+}
+.touch-btn.green:active,
+.touch-btn.green.active {
+    background: #15803d;
+}
+
+.touch-btn.red {
+    background: #991b1b;
+    border-color: #ef4444;
+    color: #fecaca;
+}
+.touch-btn.red:active,
+.touch-btn.red.active {
+    background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    .overlay h1 {
+        font-size: 1.5rem;
+    }
+    .overlay p {
+        font-size: 0.85rem;
+    }
+    .touch-btn {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+}

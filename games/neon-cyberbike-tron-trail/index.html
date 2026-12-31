@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <title>Neon Cyberbike Tron Trail - White Panther Games</title>
+    <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+    <div id=""game-container"">
+        <header>
+            <a href=""../../index.html"" id=""back-link"">← White Panther Games</a>
+            <div id=""hud">
+                <div class=""stat"">SCORE: <span id=""score-val"">0</span></div>
+                <div class=""stat"">BEST: <span id=""best-val"">0</span></div>
+                <button id=""mute-btn"" title=""Toggle Mute"">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id=""canvas-wrapper"">
+                <canvas id=""gameCanvas"" width=""800"" height=""600""></canvas>
+                <div id=""overlay"" class=""screen"">
+                    <h1 id=""overlay-title"">NEON CYBERBIKE</h1>
+                    <p id=""overlay-desc"">Survive the grid. Don't hit walls or trails!</p>
+                    <button id=""start-btn"" class=""neon-btn"">START ENGINE</button>
+                </div>
+            </div>
+        </main>
+
+        <div id=""touch-controls"">
+            <div class=""touch-row"">
+                <button class=""touch-btn"" id=""btn-up"">⬆️</button>
+            </div>
+            <div class=""touch-row"">
+                <button class=""touch-btn"" id=""btn-left"">⬅️</button>
+                <button class=""touch-btn"" id=""btn-down"">⬇️</button>
+                <button class=""touch-btn"" id=""btn-right"">➡️</button>
+            </div>
+        </div>
+    </div>
+    <script src=""./game.js""></script>
+</body>
+</html>

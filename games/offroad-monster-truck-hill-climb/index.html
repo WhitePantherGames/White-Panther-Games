@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+    <title>Offroad Monster Truck Hill Climb - White Panther Games</title>
+    <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+    <div id=""game-container"">
+        <header>
+            <a href=""../../index.html"" id=""back-link"">&larr; White Panther Games</a>
+            <div id=""hud"">
+                <span id=""score-display"">DIST: 0m</span>
+                <span id=""fuel-display"">FUEL: 100%</span>
+                <span id=""best-display"">BEST: 0m</span>
+                <button id=""mute-btn"">🔊</button>
+            </div>
+        </header>
+        <main>
+            <div id=""canvas-wrapper"">
+                <canvas id=""gameCanvas"" width=""800"" height=""450""></canvas>
+                <div id=""overlay"" class=""overlay"">
+                    <h1 id=""overlay-title"">MONSTER TRUCK HILL CLIMB</h1>
+                    <p id=""overlay-desc"">Use Arrow Left/Right or On-Screen pedals to tilt and drive. Keep your fuel up and don't flip!</p>
+                    <button id=""start-btn"" class=""btn"">START ENGINE</button>
+                </div>
+            </div>
+        </main>
+        <div id=""touch-controls"">
+            <div id=""tilt-controls"">
+                <button id=""btn-tilt-left"" class=""touch-btn"">&#8678; TILT</button>
+                <button id=""btn-tilt-right"" class=""touch-btn"">TILT &#8680;</button>
+            </div>
+            <div id=""drive-controls"">
+                <button id=""btn-brake"" class=""touch-btn red"">&#9632; BRAKE</button>
+                <button id=""btn-gas"" class=""touch-btn green"">&#9654; GAS</button>
+            </div>
+        </div>
+    </div>
+    <script src=""./game.js""></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Parking Precision Challenge - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header id="game-header">
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <span id="score-display">SCORE: 0</span>
+                <span id="best-display">BEST: 0</span>
+                <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+            </div>
+        </header>
+        
+        <main id="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <div id="overlay" class="screen">
+                <div class="card">
+                    <h1 id="overlay-title">NEON PARKING</h1>
+                    <p id="overlay-desc">Use WASD / Arrow Keys or Touch controls to park precisely in the glowing target zone!</p>
+                    <button id="start-btn" class="neon-btn">START ENGINE</button>
+                </div>
+            </div>
+        </main>
+
+        <footer id="touch-controls">
+            <div class="touch-group">
+                <button id="btn-left" class="touch-btn">◀</button>
+                <button id="btn-right" class="touch-btn">▶</button>
+            </div>
+            <div class="touch-group">
+                <button id="btn-up" class="touch-btn">▲</button>
+                <button id="btn-down" class="touch-btn">▼</button>
+            </div>
+        </footer>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

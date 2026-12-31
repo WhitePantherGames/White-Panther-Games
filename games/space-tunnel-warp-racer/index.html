@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Tunnel Warp Racer - White Panther Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header id="game-header">
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <span id="score-display">SCORE: 0</span>
+                <span id="best-display">BEST: 0</span>
+                <button id="mute-btn" aria-label="Mute Toggle">🔊</button>
+            </div>
+        </header>
+        
+        <main id="canvas-wrap">
+            <canvas id="game-canvas"></canvas>
+            
+            <div id="overlay" class="overlay">
+                <div id="overlay-card">
+                    <h1 id="overlay-title">SPACE TUNNEL</h1>
+                    <h2 id="overlay-subtitle">WARP RACER</h2>
+                    <p id="overlay-desc">Steer left/right to dodge red barriers and grab green energy cores!</p>
+                    <button id="start-btn" class="primary-btn">START WARP</button>
+                </div>
+            </div>
+        </main>
+
+        <footer id="touch-controls">
+            <button id="btn-left" class="touch-btn">◀</button>
+            <button id="btn-right" class="touch-btn">▶</button>
+        </footer>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

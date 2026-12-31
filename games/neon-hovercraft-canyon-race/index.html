@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Neon Hovercraft Canyon Race - White Panther Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <h1>Neon Hovercraft Canyon Race</h1>
+            <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+        </header>
+        <div id="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="score-display">0</span></div>
+                <div class="hud-item">BEST: <span id="best-display">0</span></div>
+            </div>
+            <div id="overlay" class="overlay">
+                <div class="card">
+                    <h2 id="overlay-title">NEON HOVERCRAFT</h2>
+                    <p id="overlay-desc">Steer left/right or use touch buttons to avoid canyon walls and obstacles. Collect energy cells!</p>
+                    <button id="start-btn">START RACE</button>
+                </div>
+            </div>
+        </div>
+        <div id="touch-controls">
+            <button id="btn-left" class="touch-btn">◀</button>
+            <button id="btn-right" class="touch-btn">▶</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent-cyan: #38bdf8;
+    --accent-green: #22c55e;
+    --accent-pink: #ec4899;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 860px;
+    height: 100vh;
+    max-height: 900px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    margin-bottom: 10px;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+}
+
+#back-link {
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+#back-link:hover {
+    opacity: 0.8;
+}
+
+#hud {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.stat {
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.stat span {
+    color: var(--accent-green);
+}
+
+#mute-btn {
+    background: transparent;
+    border: 1px solid var(--muted);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+#mute-btn:hover {
+    border-color: var(--accent-cyan);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 0;
+}
+
+#canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 800px;
+    max-height: 600px;
+    background: #020617;
+    border-radius: 12px;
+    border: 2px solid var(--accent-cyan);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+    transition: opacity 0.3s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#overlay-title {
+    font-size: 2.2rem;
+    color: var(--accent-cyan);
+    text-shadow: 0 0 15px var(--accent-cyan);
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+#overlay-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    text-align: center;
+    max-width: 80%;
+}
+
+.neon-btn {
+    background: transparent;
+    color: var(--accent-green);
+    border: 2px solid var(--accent-green);
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    text-shadow: 0 0 8px var(--accent-green);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+}
+
+.neon-btn:hover {
+    background: var(--accent-green);
+    color: var(--bg);
+    box-shadow: 0 0 25px var(--accent-green);
+}
+
+#touch-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.touch-row {
+    display: flex;
+    gap: 16px;
+}
+
+.touch-btn {
+    background: var(--card);
+    border: 2px solid var(--accent-cyan);
+    color: var(--text);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2);
+    cursor: pointer;
+    active: scale(0.95);
+}
+
+.touch-btn:active {
+    background: var(--accent-cyan);
+    color: var(--bg);
+}
+
+@media (max-width: 800px), (max-height: 750px) {
+    #touch-controls {
+        display: flex;
+    }
+    #game-container {
+        max-height: 100vh;
+        height: 100vh;
+        justify-content: space-between;
+    }
+    #canvas-wrapper {
+        max-height: 50vh;
+    }
+}

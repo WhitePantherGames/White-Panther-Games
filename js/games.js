@@ -372,4 +372,49 @@ const GAMES = [
     url: "games/hexa-number-merge/index.html",
     description: "Merge matching hexagonal numbered tiles on a grid to create higher numbers before running out of space."
   }
+  ,{
+    id: "neon-cyberbike-tron-trail",
+    title: "Neon Cyberbike Tron Trail",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-cyberbike-tron-trail/favicon.svg",
+    url: "games/neon-cyberbike-tron-trail/index.html",
+    description: "Navigate a high-speed cyberbike, lay down lethal neon trails, and outmaneuver the AI opponent using arrow keys or touch controls."
+  }
+  ,{
+    id: "offroad-monster-truck-hill-climb",
+    title: "Offroad Monster Truck Hill Climb",
+    category: "Car",
+    featured: true,
+    thumbnail: "games/offroad-monster-truck-hill-climb/favicon.svg",
+    url: "games/offroad-monster-truck-hill-climb/index.html",
+    description: "Drive a heavy-duty monster truck over treacherous hills, collect fuel canisters, and survive as long as possible using arrow keys or on-screen touch controls."
+  }
+  ,{
+    id: "neon-hovercraft-canyon-race",
+    title: "Neon Hovercraft Canyon Race",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/neon-hovercraft-canyon-race/favicon.svg",
+    url: "games/neon-hovercraft-canyon-race/index.html",
+    description: "Navigate a futuristic neon hovercraft through a hazardous canyon, dodging obstacles and collecting power cells."
+  }
+  ,{
+    id: "space-tunnel-warp-racer",
+    title: "Space Tunnel Warp Racer",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/space-tunnel-warp-racer/favicon.svg",
+    url: "games/space-tunnel-warp-racer/index.html",
+    description: "Navigate your warp ship through an endless neon hyperspace tunnel, dodging obstacles and collecting energy cores using arrow keys, A/D, or touch controls."
+  }
+  ,{
+    id: "neon-parking-precision",
+    title: "Neon Parking Precision Challenge",
+    category: "Car",
+    featured: true,
+    thumbnail: "games/neon-parking-precision/favicon.svg",
+    url: "games/neon-parking-precision/index.html",
+    description: "Maneuver your neon vehicle into glowing parking slots using keyboard or touch controls before time runs out!"
+  }
 ];
