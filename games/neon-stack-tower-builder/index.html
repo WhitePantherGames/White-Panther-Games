@@ -1,44 +1,34 @@
 <!DOCTYPE html>
-<html lang=""en"">
+<html lang="en">
 <head>
-    <meta charset=""UTF-8"">
-    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
-    <title>Neon Stack Tower Builder - White Panther Games</title>
-    <link rel=""stylesheet"" href=""./style.css"">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Neon Stack Tower Builder — White Panther Games</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-    <div id=""game-container"">
-        <header>
-            <a href=""../../index.html"" id=""back-link"">← White Panther Games</a>
-            <button id=""mute-btn"" aria-label=""Toggle Sound"">🔊</button>
-        </header>
-        
-        <div id=""hud"">
-            <div class=""score-box"">
-                <span class=""label"">Score</span>
-                <span id=""current-score"">0</span>
-            </div>
-            <div class=""score-box"">
-                <span class=""label"">Best</span>
-                <span id=""best-score"">0</span>
-            </div>
-        </div>
-
-        <div id=""canvas-wrapper"">
-            <canvas id=""gameCanvas""></canvas>
-            <div id=""overlay"" class=""screen"">
-                <div id=""overlay-content"">
-                    <h1 id=""game-title"">NEON STACK</h1>
-                    <p id=""instructions"">Tap or press Space to drop the block!</p>
-                    <button id=""start-btn"" class=""neon-btn"">PLAY</button>
-                </div>
-            </div>
-        </div>
-
-        <div id=""controls-hint"">
-            <span>Tap screen or Press Space to Drop</span>
-        </div>
+  <main class="card">
+    <div class="top-bar">
+      <a href="../../index.html" class="home-link">← White Panther Games</a>
+      <span class="badge" id="combo-badge">COMBO x0</span>
     </div>
-    <script src=""./game.js""></script>
+
+    <header>
+      <div class="stat">Height: <strong id="score-val">0</strong></div>
+      <div class="stat">Best: <strong id="best-val">0</strong> 🏆</div>
+    </header>
+
+    <div class="canvas-wrap" id="tap-area">
+      <canvas id="stackCanvas" width="380" height="520"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="ov-title">🏗️ Neon Stack Tower</h2>
+        <p id="ov-sub">Tap, Click, or press <strong>Space</strong> to drop each sliding block cleanly onto the tower!</p>
+        <button id="start-btn" class="play-btn">Start Building ▶</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/sfx.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>
