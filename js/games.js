@@ -6,7 +6,7 @@ const GAMES = [
     featured: true,
     thumbnail: "assets/thumbnails/image_de26858a.jpg",
     url: "games/stickman-inferno/index.html",
-    description: "Controls: A/D to move, Space to jump, W to fly, Left Click to shoot fireballs, Q for Rasengan, F for Laser."
+    description: "Controls: A/D to move, Space to jump, W to fly, Left Click to shoot fireballs, Q for Plasma Orb, F for Laser."
   },
   {
     id: "daily-guess",
