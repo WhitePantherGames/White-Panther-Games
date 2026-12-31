@@ -12,7 +12,7 @@ const TRACK_HALF_W = 190;
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
 let running = false;
-let speed = 8;
+let speed = 5.2;
 let gridScroll = 0;
 let spawnTimer = 0;
 
@@ -34,7 +34,7 @@ function project(x3d, y3d, z3d) {
 function updateHud() {
   document.getElementById("score-val").textContent = Math.floor(score);
   document.getElementById("best-val").textContent = best;
-  const mult = (speed / 8).toFixed(1);
+  const mult = (speed / 5.2).toFixed(1);
   document.getElementById("speed-badge").textContent = `SPEED ${mult}x`;
 }
 
@@ -73,7 +73,7 @@ function spawnRow() {
 
 function startGame() {
   score = 0;
-  speed = 8.2;
+  speed = 5.2;
   spawnTimer = 0;
   ball.x = 0;
   ball.vx = 0;
@@ -102,7 +102,7 @@ function update() {
 
   if (!running) return;
 
-  speed = Math.min(21, 8.2 + score * 0.015);
+  speed = Math.min(18, 5.2 + score * 0.0055);
   gridScroll = (gridScroll + speed) % 80;
   score += speed * 0.03;
 
