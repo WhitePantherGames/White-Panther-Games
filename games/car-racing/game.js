@@ -15,6 +15,11 @@ let LANE_CENTERS = [
 
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
+let level = 1;
+let nextLevelScore = 1000;
+let finishLineY = null;
+let levelBannerTimer = 0;
+
 let running = false;
 let frame = 0;
 let roadOffset = 0;
@@ -103,7 +108,7 @@ function updateHud() {
   document.getElementById("score-val").textContent = Math.floor(score);
   document.getElementById("best-val").textContent = best;
   const gear = Math.min(10, 1 + Math.floor(score / 120));
-  document.getElementById("gear-badge").textContent = `GEAR ${gear}`;
+  document.getElementById("gear-badge").textContent = `LVL ${level} • GEAR ${gear}`;
   document.getElementById("shield-val").textContent = player.shield ? "🛡️ ON" : "🛡️ OFF";
 }
 
@@ -157,6 +162,10 @@ function spawnWave() {
 function startGame() {
   resizeCanvas();
   score = 0;
+  level = 1;
+  nextLevelScore = 1000;
+  finishLineY = null;
+  levelBannerTimer = 0;
   frame = 0;
   player.lane = 1;
   player.x = LANE_CENTERS[1];
@@ -176,7 +185,7 @@ function endGame() {
   window.WPG_SFX?.over();
   addParticles(player.x, player.y, "#f43f5e", 24);
   document.getElementById("ov-title").textContent = "💥 Wrecked!";
-  document.getElementById("ov-sub").textContent = `Final Score: ${Math.floor(score)} • Personal Best: ${best}`;
+  document.getElementById("ov-sub").textContent = `Reached Level ${level} • Score: ${Math.floor(score)} • Best: ${best}`;
   document.getElementById("start-btn").textContent = "Race Again 🔄";
   document.getElementById("overlay").classList.remove("hidden");
 }
@@ -206,6 +215,28 @@ function update() {
   player.x += (targetX - player.x) * 0.24;
 
   score += 0.25;
+
+  // Trigger checkered finish line every 1000 points
+  if (finishLineY === null && score >= nextLevelScore - 120) {
+    finishLineY = -28;
+  }
+
+  if (finishLineY !== null) {
+    finishLineY += baseSpeed * 1.4;
+    if (finishLineY >= player.y) {
+      finishLineY = null;
+      level += 1;
+      nextLevelScore += 1000;
+      score += 100;
+      levelBannerTimer = 110;
+      window.WPG_SFX?.win();
+      addParticles(player.x, player.y - 20, "#facc15", 22);
+      updateHud();
+    }
+  }
+
+  if (levelBannerTimer > 0) levelBannerTimer--;
+
   if (Math.floor(score) > best) {
     best = Math.floor(score);
     localStorage.setItem(BEST_KEY, String(best));
@@ -312,25 +343,24 @@ function draw() {
   ctx.fillRect(0, 0, W, H);
 
   // Cyber-City Rooftops, Helipads & Roadside Trees
-  const sideSpace = ROAD_LEFT - 18;
-  if (sideSpace > 24) {
-    const bWidth = Math.min(138, sideSpace - 10);
-    for (const b of sideBuildings) {
-      const drawBuilding = (bx, by, bw, bh, neonColor, bType) => {
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(bx, by, bw, bh);
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(bx + 8, by + 8, bw - 16, bh - 16);
-        ctx.strokeStyle = neonColor;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(bx, by, bw, bh);
-
-        if (bType === "HELIPAD" && bw >= 70) {
-          ctx.strokeStyle = "#facc15";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(bx + bw / 2, by + bh / 2, 22, 0, Math.PI * 2);
-          ctx.stroke();
+const sideSpace = ROAD_LEFT - 18;
+if (sideSpace > 24) {
+const bWidth = Math.min(138, sideSpace - 10);
+for (const b of sideBuildings) {
+const drawBuilding = (bx, by, bw, bh, neonColor, bType) => {
+ctx.fillStyle = "#0f172a";
+ctx.fillRect(bx, by, bw, bh);
+ctx.fillStyle = "#1e293b";
+ctx.fillRect(bx + 8, by + 8, bw - 16, bh - 16);
+ctx.strokeStyle = neonColor;
+ctx.lineWidth = 2;
+ctx.strokeRect(bx, by, bw, bh);
+if (bType === "HELIPAD" && bw >= 70) {
+ctx.strokeStyle = "#facc15";
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.arc(bx + bw / 2, by + bh / 2, 22, 0, Math.PI * 2);
+ctx.stroke();
 ctx.fillStyle = "#facc15";
 ctx.font = "900 18px system-ui";
 ctx.textAlign = "center";
@@ -380,6 +410,17 @@ ctx.lineTo(lx, H);
 ctx.stroke();
 }
 ctx.setLineDash([]);
+// Checkered Finish Line Banner Across Highway
+if (finishLineY !== null) {
+const sqSize = 14;
+const cols = Math.floor(ROAD_W / sqSize);
+for (let r = 0; r < 2; r++) {
+for (let c = 0; c < cols; c++) {
+ctx.fillStyle = (r + c) % 2 === 0 ? "#f8fafc" : "#090d16";
+ctx.fillRect(ROAD_LEFT + c * sqSize, finishLineY + r * sqSize, sqSize, sqSize);
+}
+}
+}
 // Pickups
 for (const p of pickups) {
 ctx.fillStyle = p.type === "SHIELD" ? "#38bdf8" : "#facc15";
@@ -397,6 +438,22 @@ drawCar(player.x, player.y, player.w, player.h, "#f8fafc", true);
 for (const pt of particles) {
 ctx.fillStyle = pt.color;
 ctx.fillRect(pt.x, pt.y, 4, 4);
+}
+// Level Up Celebration Banner
+if (levelBannerTimer > 0) {
+ctx.save();
+ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+ctx.strokeStyle = "#facc15";
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.roundRect(W / 2 - 125, 42, 250, 44, 12);
+ctx.fill();
+ctx.stroke();
+ctx.fillStyle = "#facc15";
+ctx.font = "900 18px system-ui";
+ctx.textAlign = "center";
+ctx.fillText(🏁 LEVEL ${level}! +100 BONUS, W / 2, 70);
+ctx.restore();
 }
 }
 function loop() {
