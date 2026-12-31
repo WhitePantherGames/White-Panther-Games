@@ -29,7 +29,7 @@ const CAR_COLORS = ["#f43f5e", "#f97316", "#eab308", "#a855f7", "#14b8a6"];
 function updateHud() {
   document.getElementById("score-val").textContent = Math.floor(score);
   document.getElementById("best-val").textContent = best;
-  const gear = Math.min(6, 1 + Math.floor(score / 150));
+  const gear = Math.min(10, 1 + Math.floor(score / 120));
   document.getElementById("gear-badge").textContent = `GEAR ${gear}`;
   document.getElementById("shield-val").textContent = player.shield ? "🛡️ ON" : "🛡️ OFF";
 }
@@ -106,7 +106,7 @@ function updateEnginePitch(gear) {
   if (!engineOsc || !engineCtx || !engineGain) return;
   const isMuted = localStorage.getItem("wpg_sfx_muted_v1") === "1";
   engineGain.gain.setTargetAtTime(isMuted ? 0 : 0.025, engineCtx.currentTime, 0.05);
-  engineOsc.frequency.setTargetAtTime(52 + gear * 14, engineCtx.currentTime, 0.1);
+  engineOsc.frequency.setTargetAtTime(52 + gear * 11, engineCtx.currentTime, 0.1);
 }
 
 function stopEngineSound() {
@@ -148,7 +148,7 @@ function update() {
   if (!running) return;
 
   frame++;
-  const baseSpeed = 4.5 + Math.min(score * 0.008, 5.2);
+  const baseSpeed = 4.5 + Math.min(score * 0.008, 7.8);
   roadOffset = (roadOffset + baseSpeed * 1.4) % 44;
 
   // Smooth lane interpolation
@@ -161,7 +161,7 @@ function update() {
     localStorage.setItem(BEST_KEY, String(best));
   }
   if (frame % 4 === 0) updateHud();
-  const currentGear = Math.min(6, 1 + Math.floor(score / 150));
+  const currentGear = Math.min(10, 1 + Math.floor(score / 120));
 updateEnginePitch(currentGear);
 
 
