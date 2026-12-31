@@ -1,37 +1,55 @@
-const canvas = document.querySelector("canvas");
+const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 const BEST_KEY = "wpg_cyber_golf_best_v1";
 
 canvas.width = 400;
-canvas.height = 540;
+canvas.height = 460;
 canvas.style.touchAction = "none";
 
 const W = canvas.width;
 const H = canvas.height;
 
 const HOLES = [
-  { ball: { x: 200, y: 450 }, cup: { x: 200, y: 110, r: 15 }, par: 2, walls: [] },
-  { ball: { x: 100, y: 450 }, cup: { x: 300, y: 110, r: 15 }, par: 3, walls: [{ x: 160, y: 240, w: 180, h: 22 }] },
-  { ball: { x: 200, y: 460 }, cup: { x: 200, y: 100, r: 15 }, par: 3, walls: [{ x: 60, y: 260, w: 120, h: 22 }, { x: 220, y: 260, w: 120, h: 22 }] },
-  { ball: { x: 90, y: 460 }, cup: { x: 90, y: 100, r: 15 }, par: 3, walls: [{ x: 40, y: 270, w: 230, h: 24 }] },
-  { ball: { x: 310, y: 460 }, cup: { x: 90, y: 100, r: 15 }, par: 4, walls: [{ x: 140, y: 320, w: 220, h: 20 }, { x: 40, y: 180, w: 220, h: 20 }] },
-  { ball: { x: 200, y: 470 }, cup: { x: 200, y: 95, r: 14 }, par: 3, walls: [{ x: 140, y: 270, w: 120, h: 24 }] },
-  { ball: { x: 95, y: 460 }, cup: { x: 305, y: 460, r: 15 }, par: 4, walls: [{ x: 188, y: 170, w: 24, h: 330 }] },
-  { ball: { x: 200, y: 470 }, cup: { x: 200, y: 90, r: 14 }, par: 4, walls: [{ x: 40, y: 330, w: 130, h: 20 }, { x: 230, y: 330, w: 130, h: 20 }, { x: 120, y: 190, w: 160, h: 20 }] },
-  { ball: { x: 200, y: 475 }, cup: { x: 200, y: 85, r: 14 }, par: 4, walls: [{ x: 90, y: 350, w: 220, h: 18 }, { x: 40, y: 220, w: 110, h: 18 }, { x: 250, y: 220, w: 110, h: 18 }] }
+  { ball: { x: 200, y: 390 }, cup: { x: 200, y: 95, r: 15 }, par: 2, walls: [] },
+  { ball: { x: 100, y: 390 }, cup: { x: 300, y: 95, r: 15 }, par: 3, walls: [{ x: 160, y: 215, w: 180, h: 20 }] },
+  { ball: { x: 200, y: 395 }, cup: { x: 200, y: 90, r: 15 }, par: 3, walls: [{ x: 60, y: 225, w: 115, h: 20 }, { x: 225, y: 225, w: 115, h: 20 }] },
+  { ball: { x: 90, y: 395 }, cup: { x: 90, y: 90, r: 15 }, par: 3, walls: [{ x: 36, y: 235, w: 230, h: 22 }] },
+  { ball: { x: 310, y: 395 }, cup: { x: 90, y: 90, r: 15 }, par: 4, walls: [{ x: 140, y: 280, w: 220, h: 18 }, { x: 36, y: 160, w: 220, h: 18 }] },
+  { ball: { x: 200, y: 400 }, cup: { x: 200, y: 85, r: 14 }, par: 3, walls: [{ x: 140, y: 235, w: 120, h: 22 }] },
+  { ball: { x: 95, y: 395 }, cup: { x: 305, y: 395, r: 15 }, par: 4, walls: [{ x: 188, y: 150, w: 24, h: 280 }] },
+  { ball: { x: 200, y: 400 }, cup: { x: 200, y: 85, r: 14 }, par: 4, walls: [{ x: 36, y: 285, w: 130, h: 18 }, { x: 234, y: 285, w: 130, h: 18 }, { x: 120, y: 165, w: 160, h: 18 }] },
+  { ball: { x: 200, y: 405 }, cup: { x: 200, y: 80, r: 14 }, par: 4, walls: [{ x: 90, y: 300, w: 220, h: 16 }, { x: 36, y: 190, w: 110, h: 16 }, { x: 254, y: 190, w: 110, h: 16 }] }
 ];
 
 let holeIdx = 0;
 let strokes = 0;
 let totalStrokes = 0;
 let bestTotal = Number(localStorage.getItem(BEST_KEY) || 0);
-let ball = { x: 200, y: 450, vx: 0, vy: 0, r: 10 };
-let cup = { x: 200, y: 110, r: 15 };
+let ball = { x: 200, y: 390, vx: 0, vy: 0, r: 10 };
+let cup = { x: 200, y: 95, r: 15 };
 let walls = [];
 let dragging = false;
 let dragStart = { x: 0, y: 0 };
 let dragCurr = { x: 0, y: 0 };
 let courseDone = false;
+let muted = false;
+
+function beep(freq, endFreq, dur) {
+  if (muted) return;
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.frequency.setValueAtTime(freq, ac.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, ac.currentTime + dur);
+    g.gain.setValueAtTime(0.07, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    osc.connect(g);
+    g.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + dur);
+  } catch {}
+}
 
 function loadHole(idx) {
   holeIdx = idx;
@@ -46,10 +64,12 @@ function loadHole(idx) {
 }
 
 function syncHud() {
-  const scoreEl = document.getElementById("score-val") || document.getElementById("score");
-  const bestEl = document.getElementById("best-val") || document.getElementById("best");
-  if (scoreEl) scoreEl.textContent = `Hole ${holeIdx + 1}/9 • Strokes: ${totalStrokes}`;
-  if (bestEl) bestEl.textContent = bestTotal ? `${bestTotal} strokes` : "--";
+  const holeEl = document.getElementById("hole-val");
+  const strokesEl = document.getElementById("strokes-val");
+  const parEl = document.getElementById("par-val");
+  if (holeEl) holeEl.textContent = `${holeIdx + 1}/9`;
+  if (strokesEl) strokesEl.textContent = `${strokes} (${totalStrokes})`;
+  if (parEl) parEl.textContent = String(HOLES[holeIdx].par);
 }
 
 function isBallStopped() {
@@ -89,7 +109,7 @@ function onPointerUp() {
   const dx = dragStart.x - dragCurr.x;
   const dy = dragStart.y - dragCurr.y;
   const pull = Math.hypot(dx, dy);
-  if (pull < 10) return;
+  if (pull < 8) return;
 
   const power = Math.min(pull * 0.11, 14.5);
   const angle = Math.atan2(dy, dx);
@@ -98,7 +118,7 @@ function onPointerUp() {
   strokes += 1;
   totalStrokes += 1;
   syncHud();
-  window.WPG_SFX?.click();
+  beep(420, 640, 0.08);
 }
 
 canvas.addEventListener("mousedown", (e) => onPointerDown(e.clientX, e.clientY));
@@ -127,22 +147,20 @@ function update() {
 
   ball.x += ball.vx;
   ball.y += ball.vy;
-  ball.vx *= 0.975;
-  ball.vy *= 0.975;
+  ball.vx *= 0.974;
+  ball.vy *= 0.974;
 
   if (isBallStopped()) {
     ball.vx = 0;
     ball.vy = 0;
   }
 
-  // Arena borders
-  const pad = 28;
+  const pad = 24;
   if (ball.x - ball.r < pad) { ball.x = pad + ball.r; ball.vx *= -0.82; }
   if (ball.x + ball.r > W - pad) { ball.x = W - pad - ball.r; ball.vx *= -0.82; }
   if (ball.y - ball.r < pad) { ball.y = pad + ball.r; ball.vy *= -0.82; }
   if (ball.y + ball.r > H - pad) { ball.y = H - pad - ball.r; ball.vy *= -0.82; }
 
-  // Neon wall collisions
   for (const w of walls) {
     const closestX = Math.max(w.x, Math.min(ball.x, w.x + w.w));
     const closestY = Math.max(w.y, Math.min(ball.y, w.y + w.h));
@@ -157,14 +175,13 @@ function update() {
         ball.y += dy > 0 ? ball.r - dist : -(ball.r - dist);
         ball.vy *= -0.82;
       }
-      window.WPG_SFX?.hit();
+      beep(220, 110, 0.08);
     }
   }
 
-  // Cup check
   const cupDist = Math.hypot(ball.x - cup.x, ball.y - cup.y);
   if (cupDist < cup.r && Math.hypot(ball.vx, ball.vy) < 9.5) {
-    window.WPG_SFX?.win();
+    beep(520, 880, 0.18);
     if (holeIdx + 1 < HOLES.length) {
       loadHole(holeIdx + 1);
     } else {
@@ -182,20 +199,11 @@ function draw() {
   ctx.fillStyle = "#070b14";
   ctx.fillRect(0, 0, W, H);
 
-  // Cyber Turf
   ctx.fillStyle = "#0d1b2a";
   ctx.strokeStyle = "#22c55e";
   ctx.lineWidth = 3;
-  ctx.fillRect(28, 28, W - 56, H - 56);
-  ctx.strokeRect(28, 28, W - 56, H - 56);
-
-  // Header Info on Canvas
-  ctx.fillStyle = "#94a3b8";
-  ctx.font = "bold 13px system-ui";
-  ctx.textAlign = "left";
-  ctx.fillText(`HOLE ${holeIdx + 1} / 9  (PAR ${HOLES[holeIdx].par})`, 40, 52);
-  ctx.textAlign = "right";
-  ctx.fillText(`TOTAL: ${totalStrokes}`, W - 40, 52);
+  ctx.fillRect(24, 24, W - 48, H - 48);
+  ctx.strokeRect(24, 24, W - 48, H - 48);
 
   // Cup
   ctx.fillStyle = "#020617";
@@ -215,7 +223,7 @@ function draw() {
     ctx.strokeRect(w.x, w.y, w.w, w.h);
   }
 
-  // Aim Line (Touch or Mouse Drag Anywhere)
+  // Aim Line
   if (dragging && isBallStopped()) {
     const dx = dragStart.x - dragCurr.x;
     const dy = dragStart.y - dragCurr.y;
@@ -231,7 +239,7 @@ function draw() {
     ctx.setLineDash([]);
   }
 
-  // Golf Ball
+  // Ball
   ctx.fillStyle = "#f8fafc";
   ctx.beginPath();
   ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
@@ -239,14 +247,14 @@ function draw() {
 
   if (courseDone) {
     ctx.fillStyle = "rgba(7, 11, 20, 0.88)";
-    ctx.fillRect(28, 28, W - 56, H - 56);
+    ctx.fillRect(24, 24, W - 48, H - 48);
     ctx.fillStyle = "#22c55e";
-    ctx.font = "900 24px system-ui";
+    ctx.font = "900 22px system-ui";
     ctx.textAlign = "center";
-    ctx.fillText("🏆 9-Hole Course Complete!", W / 2, H / 2 - 24);
+    ctx.fillText("🏆 9-Hole Course Complete!", W / 2, H / 2 - 20);
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "bold 16px system-ui";
-    ctx.fillText(`Total Strokes: ${totalStrokes}  •  Best: ${bestTotal}`, W / 2, H / 2 + 12);
+    ctx.font = "bold 15px system-ui";
+    ctx.fillText(`Total Strokes: ${totalStrokes}  •  Best: ${bestTotal}`, W / 2, H / 2 + 14);
     ctx.fillStyle = "#38bdf8";
     ctx.font = "bold 14px system-ui";
     ctx.fillText("Tap anywhere to play again", W / 2, H / 2 + 48);
@@ -259,10 +267,23 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
+const muteBtn = document.getElementById("mute-btn");
+if (muteBtn) {
+  muteBtn.addEventListener("click", () => {
+    muted = !muted;
+    muteBtn.textContent = muted ? "🔇" : "🔊";
+  });
+}
+
 const startBtn = document.getElementById("start-btn");
-if (startBtn) startBtn.addEventListener("click", () => { totalStrokes = 0; loadHole(0); });
 const overlay = document.getElementById("overlay");
-if (overlay) overlay.classList.add("hidden");
+if (startBtn) {
+  startBtn.addEventListener("click", () => {
+    if (overlay) overlay.style.display = "none";
+    totalStrokes = 0;
+    loadHole(0);
+  });
+}
 
 loadHole(0);
 loop();
