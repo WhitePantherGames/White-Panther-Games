@@ -2,11 +2,23 @@ const canvas = document.getElementById("ringCanvas");
 const ctx = canvas.getContext("2d");
 const BEST_KEY = "wpg_color_switch_best_v1";
 
-canvas.width = 420;
-canvas.height = 640;
+let W = 600;
+let H = 720;
 
-const W = canvas.width;
-const H = canvas.height;
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (rect.width > 0 && rect.height > 0) {
+    W = Math.round(rect.width);
+    H = Math.round(rect.height);
+    canvas.width = W;
+    canvas.height = H;
+    ball.x = W / 2;
+    rings.forEach(r => (r.x = W / 2));
+    switchers.forEach(sw => (sw.x = W / 2));
+    stars.forEach(st => (st.x = W / 2));
+  }
+}
+
 const COLORS = ["#38bdf8", "#f43f5e", "#facc15", "#22c55e"];
 
 let score = 0;
@@ -15,11 +27,13 @@ let running = false;
 let cameraY = 0;
 let graceFrames = 0;
 
-const ball = { x: W / 2, y: H - 90, r: 12, vy: 0, colorIdx: 0 };
+const ball = { x: W / 2, y: H - 95, r: 13, vy: 0, colorIdx: 0 };
 let rings = [];
 let switchers = [];
 let stars = [];
 let particles = [];
+
+window.addEventListener("resize", resizeCanvas);
 
 function updateHud() {
   document.getElementById("score-val").textContent = score;
@@ -39,20 +53,22 @@ function addParticles(x, y, color, count = 14) {
 
 function spawnStage(yPos, idx) {
   const dir = idx % 2 === 0 ? 1 : -1;
-  const rotSpeed = dir * Math.min(0.036, 0.012 + idx * 0.0014);
-  rings.push({ x: W / 2, y: yPos, radius: 112, thick: 12, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
-  stars.push({ x: W / 2, y: yPos, r: 12, collected: false });
+  const rotSpeed = dir * Math.min(0.034, 0.011 + idx * 0.0013);
+  rings.push({ x: W / 2, y: yPos, radius: 125, thick: 13, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
+  stars.push({ x: W / 2, y: yPos, r: 13, collected: false });
   if (idx > 0) {
-    switchers.push({ x: W / 2, y: yPos + 230, r: 13, used: false });
+    switchers.push({ x: W / 2, y: yPos + 310, r: 14, used: false });
   }
 }
 
 function startGame() {
+  resizeCanvas();
   score = 0;
   cameraY = 0;
   graceFrames = 25;
-  ball.y = H - 90;
-  ball.vy = -6.0;
+  ball.x = W / 2;
+  ball.y = H - 95;
+  ball.vy = -6.2;
   ball.colorIdx = Math.floor(Math.random() * 4);
   rings = [];
   switchers = [];
@@ -60,7 +76,7 @@ function startGame() {
   particles = [];
 
   for (let i = 0; i < 6; i++) {
-    spawnStage(H - 440 - i * 460, i);
+    spawnStage(H - 480 - i * 620, i);
   }
 
   updateHud();
@@ -80,7 +96,7 @@ function endGame() {
 
 function jump() {
   if (!running) return;
-  ball.vy = -7.8;
+  ball.vy = -8.0;
   window.WPG_SFX?.jump();
 }
 
@@ -94,13 +110,13 @@ function update() {
   ball.vy += 0.36;
   ball.y += ball.vy;
 
-  if (ball.y < cameraY + H * 0.48) {
-    cameraY = ball.y - H * 0.48;
+  if (ball.y < cameraY + H * 0.5) {
+    cameraY = ball.y - H * 0.5;
   }
 
   const topRing = rings[rings.length - 1];
-  if (topRing && topRing.y > cameraY - 480) {
-    spawnStage(topRing.y - 460, rings.length);
+  if (topRing && topRing.y > cameraY - 650) {
+    spawnStage(topRing.y - 620, rings.length);
   }
 
   if (ball.y - ball.r > cameraY + H) {
@@ -157,7 +173,7 @@ function draw() {
   ctx.translate(0, -cameraY);
 
   for (const r of rings) {
-    if (r.y - cameraY > H + 160 || r.y - cameraY < -160) continue;
+    if (r.y - cameraY > H + 180 || r.y - cameraY < -180) continue;
     for (let i = 0; i < 4; i++) {
       ctx.strokeStyle = COLORS[i];
       ctx.lineWidth = r.thick;
@@ -221,5 +237,6 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.getElementById("start-btn").addEventListener("click", startGame);
+resizeCanvas();
 updateHud();
 loop();
