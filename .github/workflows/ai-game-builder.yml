@@ -1,1 +1,51 @@
+name: AI Game Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      game_idea:
+        description: "Game idea (e.g., Neon Space Invaders, 2-Player Air Hockey)"
+        required: true
+        type: string
+      category:
+        description: "Game category"
+        required: true
+        default: "Arcade"
+        type: choice
+        options:
+          - Arcade
+          - Action
+          - Puzzle
+          - Car
+          - 2 Player
+
+permissions:
+  contents: write
+
+jobs:
+  build-game:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate new game with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GAME_IDEA: ${{ github.event.inputs.game_idea }}
+          GAME_CATEGORY: ${{ github.event.inputs.category }}
+        run: node scripts/build-game.mjs
+
+      - name: Commit and push new game
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add games/ js/games.js
+          git commit -m "Add AI-generated game: ${{ github.event.inputs.game_idea }}"
+          git push
 
