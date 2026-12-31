@@ -114,6 +114,7 @@ function startGame() {
   scoreValEl.textContent = score;
   gameActive = true;
   overlayEl.classList.remove('active');
+  startBtnEl.blur();
   timeLeft = 100;
   generateQuestion();
   startTimer();
@@ -207,6 +208,7 @@ document.getElementById('btn-submit').addEventListener('click', () => {
 window.addEventListener('keydown', (e) => {
   if (!gameActive) {
     if (e.key === 'Enter' || e.key === ' ') {
+       e.preventDefault();
       startGame();
     }
     return;
@@ -220,7 +222,8 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'Backspace') {
     userInput = userInput.slice(0, -1);
     userAnswerEl.textContent = userInput;
-  } else if (e.key === 'Enter') {
+  } else if (e.key === 'Enter' || e.key === 'NumpadEnter') {
+    e.preventDefault();
     submitAnswer();
   }
 });
