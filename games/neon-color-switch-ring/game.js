@@ -37,10 +37,10 @@ function addParticles(x, y, color, count = 14) {
 function spawnStage(yPos, idx) {
   const dir = idx % 2 === 0 ? 1 : -1;
   const rotSpeed = dir * Math.min(0.042, 0.015 + idx * 0.0018);
-  rings.push({ x: W / 2, y: yPos, radius: 78, thick: 13, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
+  rings.push({ x: W / 2, y: yPos, radius: 104, thick: 12, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
   stars.push({ x: W / 2, y: yPos, r: 10, collected: false });
   if (idx > 0) {
-    switchers.push({ x: W / 2, y: yPos + 155, r: 12, used: false });
+    switchers.push({ x: W / 2, y: yPos + 190, r: 12, used: false });
   }
 }
 
@@ -57,7 +57,7 @@ function startGame() {
   particles = [];
 
   for (let i = 0; i < 6; i++) {
-    spawnStage(H - 360 - i * 310, i);
+    spawnStage(H - 360 - i * 380, i);
   }
 
   updateHud();
