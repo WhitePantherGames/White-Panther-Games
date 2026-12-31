@@ -3,11 +3,11 @@ const canvas = document.getElementById("slopeCanvas");
 const ctx = canvas.getContext("2d");
 const BEST_KEY = "wpg_slope_dash_best_v1";
 
-const W = canvas.width;
-const H = canvas.height;
-const HORIZON_Y = 125;
+let W = canvas.width;
+let H = canvas.height;
+let HORIZON_Y = Math.round(H * 0.31);
 const CAM_Z = 180;
-const TRACK_HALF_W = 190;
+let TRACK_HALF_W = Math.round(W * 0.3);
 
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
@@ -30,6 +30,26 @@ function project(x3d, y3d, z3d) {
     scale
   };
 }
+function resizeCanvas() {
+  const isFull = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (isFull) {
+    W = window.innerWidth;
+    H = window.innerHeight;
+  } else if (rect.width > 0 && rect.height > 0) {
+    W = Math.round(rect.width);
+    H = Math.round(rect.height);
+  }
+  canvas.width = W;
+  canvas.height = H;
+  HORIZON_Y = Math.round(H * 0.31);
+  TRACK_HALF_W = Math.min(340, Math.round(W * 0.3));
+}
+
+window.addEventListener("resize", resizeCanvas);
+document.addEventListener("fullscreenchange", resizeCanvas);
+document.addEventListener("webkitfullscreenchange", resizeCanvas);
+resizeCanvas();
 
 function updateHud() {
   document.getElementById("score-val").textContent = Math.floor(score);
