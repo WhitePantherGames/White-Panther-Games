@@ -1,15 +1,22 @@
 * { box-sizing: border-box; font-family: system-ui, sans-serif; user-select: none; }
+html, body {
+  margin: 0; width: 100%; height: 100%;
+  background: #0f172a; color: #f8fafc;
+}
 body {
-  margin: 0; min-height: 100vh; display: grid; place-items: center;
-  background: #0f172a; color: #f8fafc; padding: 12px; touch-action: manipulation;
+  display: flex; justify-content: center; align-items: center;
+  padding: 10px; touch-action: manipulation; overflow: hidden;
 }
 .card {
-  width: 100%; max-width: 420px; background: #1e293b;
-  border-radius: 16px; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  width: 100%; max-width: 640px; height: 94vh; max-height: 860px;
+  display: flex; flex-direction: column;
+  background: #1e293b; border-radius: 16px; padding: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
 }
 .top-bar {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #334155;
+  margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #334155;
+  flex-shrink: 0;
 }
 .home-link { color: #38bdf8; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
 .home-link:hover { text-decoration: underline; }
@@ -19,22 +26,23 @@ body {
 }
 header {
   display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 10px; font-size: 0.95rem;
+  margin-bottom: 8px; font-size: 0.95rem; flex-shrink: 0;
 }
 .canvas-wrap {
-  position: relative; width: 100%; aspect-ratio: 380 / 520;
-  background: #070b14; border: 2px solid #334155; border-radius: 12px; overflow: hidden; cursor: pointer;
+  position: relative; flex: 1; width: 100%; min-height: 0;
+  background: #070b14; border: 2px solid #334155; border-radius: 12px;
+  overflow: hidden; cursor: pointer;
 }
-canvas { display: block; width: 100%; height: 100%; }
+canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 .overlay {
   position: absolute; inset: 0; background: rgba(7, 11, 20, 0.86);
   display: flex; flex-direction: column; justify-content: center; align-items: center;
   text-align: center; padding: 24px;
 }
-.overlay h2 { margin: 0 0 8px; font-size: 1.45rem; color: #38bdf8; }
-.overlay p { margin: 0 0 18px; font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
+.overlay h2 { margin: 0 0 8px; font-size: 1.5rem; color: #38bdf8; }
+.overlay p { margin: 0 0 18px; font-size: 0.92rem; color: #cbd5e1; line-height: 1.5; max-width: 340px; }
 .play-btn {
-  padding: 12px 28px; border: none; border-radius: 10px; background: #22c55e;
+  padding: 12px 30px; border: none; border-radius: 10px; background: #22c55e;
   color: #052e16; font-weight: 800; font-size: 1rem; cursor: pointer;
 }
 .hidden { display: none !important; }
