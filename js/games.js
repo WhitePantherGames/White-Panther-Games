@@ -147,4 +147,13 @@ const GAMES = [
     url: "games/neon-air-hockey/index.html",
     description: "Fast-paced retro 2-player arcade air hockey with glowing neon physics and synthetic audio."
   }
+  ,{
+    id: "cyber-tower-defense",
+    title: "Cyber Tower Defense",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/cyber-tower-defense/favicon.svg",
+    url: "games/cyber-tower-defense/index.html",
+    description: "Defend the core from waves of corrupting glitches by placing defensive turrets and fighting directly using keyboard and touch controls."
+  }
 ];

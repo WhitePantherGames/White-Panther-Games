@@ -1,0 +1,230 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #38bdf8;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 10px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+#back-link:hover {
+    opacity: 0.8;
+}
+
+#hud {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.hud-item {
+    background: var(--card);
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+#mute-btn {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+main {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(56, 189, 248, 0.3);
+}
+
+canvas {
+    display: block;
+    background: #090d16;
+    width: 100%;
+    height: 100%;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 2px solid var(--accent);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.card p {
+    color: var(--text-dim);
+    margin-bottom: 25px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.btn {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 12px 24px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+#mobile-controls {
+    display: none;
+    justify-content: space-between;
+    padding: 10px 0;
+    gap: 10px;
+    height: 140px;
+}
+
+.dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    position: relative;
+}
+
+.dpad-row {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.action-pad {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    flex: 1;
+    max-width: 240px;
+}
+
+.control-btn {
+    background: var(--card);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    font-weight: bold;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.control-btn:active {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+#btn-up { width: 45px; height: 40px; margin-bottom: 2px; }
+#btn-down { width: 45px; height: 40px; margin-top: 2px; }
+#btn-left { width: 55px; height: 40px; }
+#btn-right { width: 55px; height: 40px; }
+
+.control-btn.action {
+    grid-column: span 2;
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+}
+.control-btn.build {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: var(--success);
+}
+
+@media (max-width: 768px) {
+    #mobile-controls {
+        display: flex;
+    }
+}
