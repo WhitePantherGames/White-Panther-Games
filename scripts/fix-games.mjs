@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const FULL_XMLNS = 'xmlns="http://w3.org"';
+const FULL_XMLNS = 'xmlns="http://www.w3.org/2000/svg"';
 
 const FALLBACK_SVG = `<svg ${FULL_XMLNS} viewBox="0 0 256 256">
   <rect width="256" height="256" rx="44" fill="#090d16"/>
