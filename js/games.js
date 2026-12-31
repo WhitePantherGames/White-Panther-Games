@@ -417,4 +417,49 @@ const GAMES = [
     url: "games/neon-parking-precision/index.html",
     description: "Maneuver your neon vehicle into glowing parking slots using keyboard or touch controls before time runs out!"
   }
+  ,{
+    id: "2-player-neon-sumo-push",
+    title: "2-Player Neon Sumo Push",
+    category: "2 Player",
+    featured: true,
+    thumbnail: "games/2-player-neon-sumo-push/favicon.svg",
+    url: "games/2-player-neon-sumo-push/index.html",
+    description: "Bump and shove your opponent out of the glowing neon ring in this fast-paced local multiplayer physics sumo battle!"
+  }
+  ,{
+    id: "cyber-table-tennis-rally",
+    title: "Cyber Table Tennis Rally",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cyber-table-tennis-rally/favicon.svg",
+    url: "games/cyber-table-tennis-rally/index.html",
+    description: "Engage in a high-speed cyberpunk table tennis duel against an AI opponent using mouse, keyboard, or touch controls."
+  }
+  ,{
+    id: "neon-archery-wind-shot",
+    title: "Neon Archery Wind Shot",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-archery-wind-shot/favicon.svg",
+    url: "games/neon-archery-wind-shot/index.html",
+    description: "Master wind resistance and tension to hit bullseyes in this neon-lit archery challenge."
+  }
+  ,{
+    id: "space-tug-of-war",
+    title: "Space Tug of War",
+    category: "2 Player",
+    featured: true,
+    thumbnail: "games/space-tug-of-war/favicon.svg",
+    url: "games/space-tug-of-war/index.html",
+    description: "Two players mash buttons to pull the central cosmic cargo ship toward their side in zero gravity!"
+  }
+  ,{
+    id: "cyber-golf-mini-putt",
+    title: "Cyber Golf Mini Putt",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cyber-golf-mini-putt/favicon.svg",
+    url: "games/cyber-golf-mini-putt/index.html",
+    description: "Navigate neon-lit futuristic courses, avoid hazards, and sink the ball in the fewest strokes possible using intuitive drag-and-release touch or mouse controls."
+  }
 ];

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang=""en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Space Tug of War - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <h1>Space Tug of War</h1>
+            <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+        </header>
+
+        <div id="hud">
+            <div class="score-box p1-score">P1: <span id="score-p1">0</span></div>
+            <div class="target-info">First to 5 Wins</div>
+            <div class="score-box p2-score">P2: <span id="score-p2">0</span></div>
+        </div>
+
+        <div id="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            
+            <div id="overlay" class="overlay">
+                <h2 id="overlay-title">SPACE TUG OF WAR</h2>
+                <p id="overlay-desc">P1 (Left): Mash <strong>A</strong> | P2 (Right): Mash <strong>L</strong><br>Or use Touch Buttons Below!</p>
+                <button id="start-btn" class="primary-btn">LAUNCH GAME</button>
+            </div>
+        </div>
+
+        <div id="touch-controls">
+            <div class="touch-btn" id="touch-p1">
+                <span>P1 PULL</span>
+                <small>TAP RAPIDLY</small>
+            </div>
+            <div class="touch-btn" id="touch-p2">
+                <span>P2 PULL</span>
+                <small>TAP RAPIDLY</small>
+            </div>
+        </div>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

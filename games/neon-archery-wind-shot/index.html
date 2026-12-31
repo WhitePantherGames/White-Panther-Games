@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Neon Archery Wind Shot - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <span id="score-display">Score: 0</span>
+                <span id="best-display">Best: 0</span>
+                <span id="wind-display">Wind: 0.0</span>
+                <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+            </div>
+        </header>
+        
+        <main>
+            <canvas id="game-canvas"></canvas>
+            
+            <div id="overlay" class="overlay">
+                <h1 id="overlay-title">NEON ARCHERY</h1>
+                <p id="overlay-desc">Hold to draw bow, adjust for wind, release to shoot!</p>
+                <button id="start-btn" class="neon-btn">START GAME</button>
+            </div>
+        </main>
+
+        <div id="touch-controls">
+            <div id="aim-instructions">Drag / Touch & Hold anywhere to Aim & Power up</div>
+        </div>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

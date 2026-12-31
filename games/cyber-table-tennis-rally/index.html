@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+  <title>Cyber Table Tennis Rally - White Panther Games</title>
+  <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+  <div id=""game-container">
+    <header>
+      <a href=""../../index.html"">← White Panther Games</a>
+      <div class=""hud-group">
+        <div class=""score-board">
+          <span>PLAYER: <strong id=""player-score"">0</strong></span>
+          <span>AI: <strong id=""ai-score"">0</strong></span>
+          <span>BEST: <strong id=""best-score"">0</strong></span>
+        </div>
+        <button id=""mute-btn"">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <div id=""canvas-wrapper">
+        <canvas id=""gameCanvas"" width=""800"" height=""500""></canvas>
+        
+        <div id=""overlay"" class=""screen">
+          <h1 id=""overlay-title"">CYBER RALLY</h1>
+          <p id=""overlay-desc"">Defeat the AI in a futuristic neon table tennis match!</p>
+          <p class=""instructions"">Use Mouse/Touch to move paddle, or W/S / Arrow Up/Down</p>
+          <button id=""start-btn"" class=""neon-btn"">START GAME</button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class=""mobile-controls">
+        <button id=""touch-up"" class=""control-btn"">▲</button>
+        <button id=""touch-down"" class=""control-btn"">▼</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src=""./game.js""></script>
+</body>
+</html>

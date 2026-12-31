@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cyber Golf Mini Putt - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="game-header">
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <div class="hud-item">Hole: <span id="hole-val">1/9</span></div>
+        <div class="hud-item">Strokes: <span id="strokes-val">0</span></div>
+        <div class="hud-item">Par: <span id="par-val">2</span></div>
+      </div>
+      <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+    </header>
+
+    <main id="canvas-wrap">
+      <canvas id="gameCanvas" width="800" height="500"></canvas>
+      
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <h1 id="overlay-title">CYBER GOLF</h1>
+          <p id="overlay-desc">Drag anywhere on the screen, aim, and release to putt your ball into the cyber-hole!</p>
+          <button id="start-btn" class="neon-btn">TEE OFF</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="mobile-controls">
+      <div class="controls-hint">Click & Drag to aim • Release to shoot</div>
+    </footer>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

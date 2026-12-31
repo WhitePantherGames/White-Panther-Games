@@ -1,0 +1,215 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --neon-blue: #38bdf8;
+  --neon-green: #22c55e;
+  --neon-pink: #ec4899;
+  --text: #f8fafc;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  touch-action: none;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#game-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  height: 100vh;
+  padding: 10px;
+  justify-content: space-between;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+header a {
+  color: var(--neon-blue);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+header a:hover {
+  color: var(--text);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.score-board {
+  display: flex;
+  gap: 15px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.score-board span {
+  color: #94a3b8;
+}
+
+.score-board strong {
+  color: var(--neon-green);
+}
+
+#mute-btn {
+  background: transparent;
+  border: 1px solid var(--neon-blue);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#mute-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 10px 0;
+}
+
+#canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 10;
+  background: #090d16;
+  border-radius: 12px;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+  overflow: hidden;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  z-index: 10;
+  transition: opacity 0.3s;
+}
+
+.screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen h1 {
+  font-size: 2.5rem;
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+  margin-bottom: 10px;
+}
+
+.screen p {
+  color: #94a3b8;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.instructions {
+  font-size: 0.85rem;
+  color: var(--neon-pink) !important;
+  margin-bottom: 20px;
+}
+
+.neon-btn {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+  color: var(--bg);
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.neon-btn:active {
+  transform: scale(0.95);
+}
+
+footer {
+  display: none;
+  justify-content: center;
+  gap: 20px;
+  padding: 5px;
+}
+
+.control-btn {
+  background: var(--card);
+  border: 2px solid var(--neon-blue);
+  color: var(--neon-blue);
+  width: 70px;
+  height: 50px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.control-btn:active {
+  background: var(--neon-blue);
+  color: var(--bg);
+}
+
+@media (max-width: 768px) {
+  footer {
+    display: flex;
+  }
+  .screen h1 {
+    font-size: 1.8rem;
+  }
+}
