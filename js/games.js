@@ -210,4 +210,22 @@ const GAMES = [
     url: "games/cyber-ninja-rooftop-runner/index.html",
     description: "Dash across futuristic neon rooftops, jump gaps, slice drones with your katana, and dodge obstacles using keyboard or touch controls."
   }
+  ,{
+    id: "retro-paddle-pong",
+    title: "Retro Paddle Pong",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/retro-paddle-pong/favicon.svg",
+    url: "games/retro-paddle-pong/index.html",
+    description: "Bounce the neon ball past your opponent in this classic retro arcade duel using W/S or touch controls."
+  }
+  ,{
+    id: "cyber-minesweeper",
+    title: "Cyber Minesweeper",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/cyber-minesweeper/favicon.svg",
+    url: "games/cyber-minesweeper/index.html",
+    description: "Uncover the cyber grid, flag corrupted nodes, and clear the system without triggering the malware."
+  }
 ];

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Retro Paddle Pong - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <div class="score-board">Player: <span id="p-score">0</span></div>
+        <div class="score-board">CPU: <span id="c-score">0</span></div>
+        <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="canvas-wrapper">
+        <canvas id="pongCanvas" width="800" height="500"></canvas>
+        <div id="overlay">
+          <h1 id="overlay-title">RETRO PONG</h1>
+          <p id="overlay-sub">First to 5 points wins!</p>
+          <button id="start-btn">START GAME</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="mobile-controls">
+      <button id="btn-up" class="control-btn">▲</button>
+      <button id="btn-down" class="control-btn">▼</button>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>
