@@ -17,7 +17,11 @@ let audioCtx = null;
 let isMuted = false;
 
 function initAudio() {
-    let engineOsc = null;
+     if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}
+let engineOsc = null;
 let engineGain = null;
 
 function startEngineSound() {
