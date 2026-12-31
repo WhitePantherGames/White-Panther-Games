@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       game_idea:
-        description: "Game idea (e.g., Neon Space Invaders, 2-Player Air Hockey)"
+        description: "Game idea(s) — separate multiple with commas (e.g., Neon Air Hockey, Cyber Minesweeper, Neon Asteroid Blaster)"
         required: true
         type: string
       category:
-        description: "Game category"
+        description: "Game category (choose Auto for mixed batches)"
         required: true
         default: "Auto"
         type: choice
@@ -35,18 +35,17 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate new game with Gemini
+      - name: Generate new game(s) with Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GAME_IDEA: ${{ github.event.inputs.game_idea }}
           GAME_CATEGORY: ${{ github.event.inputs.category }}
         run: node scripts/build-game.mjs
 
-      - name: Commit and push new game
+      - name: Commit and push new game(s)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git add games/ js/games.js
-          git commit -m "Add AI-generated game: ${{ github.event.inputs.game_idea }}"
+          git commit -m "Add AI-generated game(s): ${{ github.event.inputs.game_idea }}"
           git push
-
