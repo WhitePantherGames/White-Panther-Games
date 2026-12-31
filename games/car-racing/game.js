@@ -13,7 +13,6 @@ let LANE_CENTERS = [
   ROAD_LEFT + LANE_W * 2.5
 ];
 
-let is3DView = true;
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
 let running = false;
@@ -175,7 +174,7 @@ function endGame() {
   running = false;
   stopEngineSound();
   window.WPG_SFX?.over();
-  addParticles(W / 2, H * 0.75, "#f43f5e", 24);
+  addParticles(player.x, player.y, "#f43f5e", 24);
   document.getElementById("ov-title").textContent = "💥 Wrecked!";
   document.getElementById("ov-sub").textContent = `Final Score: ${Math.floor(score)} • Personal Best: ${best}`;
   document.getElementById("start-btn").textContent = "Race Again 🔄";
@@ -231,7 +230,7 @@ function update() {
       if (player.shield) {
         player.shield = false;
         window.WPG_SFX?.hit();
-        addParticles(W / 2, H * 0.72, "#38bdf8", 18);
+        addParticles(c.x, c.y, "#38bdf8", 18);
         traffic.splice(i, 1);
         updateHud();
         continue;
@@ -252,10 +251,10 @@ function update() {
       window.WPG_SFX?.win();
       if (p.type === "SHIELD") {
         player.shield = true;
-        addParticles(W / 2, H * 0.72, "#38bdf8", 14);
+        addParticles(p.x, p.y, "#38bdf8", 14);
       } else {
         score += 25;
-        addParticles(W / 2, H * 0.72, "#facc15", 12);
+        addParticles(p.x, p.y, "#facc15", 12);
       }
       updateHud();
       pickups.splice(i, 1);
@@ -265,188 +264,73 @@ function update() {
   }
 }
 
-// --- 3D FRONT / DRIVER PERSPECTIVE RENDERER ---
-function draw3DDriverView() {
-  const horizonY = Math.round(H * 0.34);
-  const vanishX = W / 2 - (player.x - W / 2) * 0.25;
+function drawCar(x, y, w, h, bodyColor, isPlayer = false) {
+  ctx.save();
+  ctx.translate(x, y);
 
-  // Synthwave Sky + Glowing Retro Sun
-  const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
-  sky.addColorStop(0, "#050711");
-  sky.addColorStop(0.65, "#1e1b4b");
-  sky.addColorStop(1, "#4c1d95");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, W, horizonY);
-
-  const sunR = Math.min(W, H) * 0.13;
-  const sunGrad = ctx.createLinearGradient(0, horizonY - sunR * 1.6, 0, horizonY);
-  sunGrad.addColorStop(0, "#facc15");
-  sunGrad.addColorStop(1, "#f43f5e");
-  ctx.fillStyle = sunGrad;
+  ctx.fillStyle = isPlayer ? "rgba(56, 189, 248, 0.25)" : "rgba(0, 0, 0, 0.35)";
   ctx.beginPath();
-  ctx.arc(vanishX, horizonY - sunR * 0.25, sunR, Math.PI, 0);
+  ctx.ellipse(0, 4, w * 0.62, h * 0.54, 0, 0, Math.PI * 2);
   ctx.fill();
 
-  // Skyline Silhouette on Horizon
-  ctx.fillStyle = "#090d16";
-  for (let sx = 0; sx < W; sx += 38) {
-    const bh = 14 + ((sx * 19) % 34);
-    ctx.fillRect(sx, horizonY - bh, 32, bh);
-  }
+  ctx.fillStyle = "#020617";
+  ctx.fillRect(-w / 2 - 3, -h / 2 + 10, 4, 15);
+  ctx.fillRect(w / 2 - 1, -h / 2 + 10, 4, 15);
+  ctx.fillRect(-w / 2 - 3, h / 2 - 25, 4, 15);
+  ctx.fillRect(w / 2 - 1, h / 2 - 25, 4, 15);
 
-  // Ground Plane
-  ctx.fillStyle = "#070b14";
-  ctx.fillRect(0, horizonY, W, H - horizonY);
-
-  // Perspective Highway Trapezoid
-  const nearHalfW = Math.min(W * 0.44, 290);
-  const farHalfW = nearHalfW * 0.14;
-  const nearCenter = W / 2 - (player.x - W / 2) * 0.65;
-
-  ctx.fillStyle = "#111827";
+  ctx.fillStyle = bodyColor;
   ctx.beginPath();
-  ctx.moveTo(nearCenter - nearHalfW, H);
-  ctx.lineTo(nearCenter + nearHalfW, H);
-  ctx.lineTo(vanishX + farHalfW, horizonY);
-  ctx.lineTo(vanishX - farHalfW, horizonY);
-  ctx.closePath();
+  ctx.roundRect(-w / 2, -h / 2, w, h, 9);
   ctx.fill();
 
-  // Neon Guardrails
-  ctx.strokeStyle = "#38bdf8";
-  ctx.lineWidth = 3;
+  ctx.fillStyle = isPlayer ? "#06b6d4" : "#0f172a";
   ctx.beginPath();
-  ctx.moveTo(nearCenter - nearHalfW, H);
-  ctx.lineTo(vanishX - farHalfW, horizonY);
-  ctx.moveTo(nearCenter + nearHalfW, H);
-  ctx.lineTo(vanishX + farHalfW, horizonY);
-  ctx.stroke();
+  ctx.roundRect(-w / 2 + 6, isPlayer ? -h / 2 + 16 : h / 2 - 28, w - 12, 14, 4);
+  ctx.fill();
 
-  // Perspective Lane Dividers & Scrolling Road Stripes
-  for (const frac of [-1 / 3, 1 / 3]) {
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
-    ctx.lineWidth = 2;
+  ctx.fillStyle = isPlayer ? "#fef08a" : "#fca5a5";
+  const lightY = isPlayer ? -h / 2 + 2 : h / 2 - 5;
+  ctx.fillRect(-w / 2 + 6, lightY, 8, 4);
+  ctx.fillRect(w / 2 - 14, lightY, 8, 4);
+
+  if (isPlayer && player.shield) {
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(nearCenter + nearHalfW * frac, H);
-    ctx.lineTo(vanishX + farHalfW * frac, horizonY);
+    ctx.arc(0, 0, 46, 0, Math.PI * 2);
     ctx.stroke();
   }
+  ctx.restore();
+}
 
-  // 3D Roadside Cyber Towers & Light Pylons (Far to Near)
-for (const b of [...sideBuildings].sort((a, b) => a.y - b.y)) {
-const t = Math.max(0, Math.min(1.15, (b.y + 130) / (H + 130)));
-const persp = Math.pow(t, 1.75);
-const sy = horizonY + (H - horizonY) * persp;
-const roadHalfAtY = farHalfW + (nearHalfW - farHalfW) * persp;
-const centerAtY = vanishX + (nearCenter - vanishX) * persp;
-const scale = 0.15 + persp * 0.95;
-const tw = 56 * scale;
-const th = 115 * scale;
-const lx = centerAtY - roadHalfAtY - 18 * scale - tw;
-const rx = centerAtY + roadHalfAtY + 18 * scale;
-for (const [bx, col] of [[lx, b.leftColor], [rx, b.rightColor]]) {
-ctx.fillStyle = "#0f172a";
-ctx.strokeStyle = col;
-ctx.lineWidth = Math.max(1, 2 * scale);
-ctx.fillRect(bx, sy - th, tw, th);
-ctx.strokeRect(bx, sy - th, tw, th);
-// Lit Cyber Windows
-ctx.fillStyle = col;
-ctx.globalAlpha = 0.65;
-const winSize = Math.max(2, 6 * scale);
-for (let wy = sy - th + 10 * scale; wy < sy - 10 * scale; wy += 14 * scale) {
-ctx.fillRect(bx + 8 * scale, wy, winSize, winSize);
-ctx.fillRect(bx + tw - 14 * scale, wy, winSize, winSize);
-}
-ctx.globalAlpha = 1;
-}
-}
-// Project Pickups & Traffic Cars in 3D (Far to Near)
-const renderItems = [
-...pickups.map(p => ({ kind: "PICKUP", item: p, y: p.y })),
-...traffic.map(c => ({ kind: "CAR", item: c, y: c.y }))
-].sort((a, b) => a.y - b.y);
-for (const entry of renderItems) {
-const rawT = Math.max(0, Math.min(1.15, (entry.y + 85) / (player.y + 85)));
-const persp = Math.pow(rawT, 1.75);
-const sy = horizonY + (H * 0.84 - horizonY) * persp;
-const roadHalfAtY = farHalfW + (nearHalfW - farHalfW) * persp;
-const centerAtY = vanishX + (nearCenter - vanishX) * persp;
-const laneOffset = (entry.item.lane - 1) * (2 / 3);
-const sx = centerAtY + laneOffset * roadHalfAtY;
-const scale = 0.16 + persp * 0.92;
-if (entry.kind === "PICKUP") {
-const r = 18 * scale;
-ctx.fillStyle = entry.item.type === "SHIELD" ? "#38bdf8" : "#facc15";
-ctx.beginPath();
-ctx.arc(sx, sy - r, r, 0, Math.PI * 2);
-ctx.fill();
-} else {
-const cw = 68 * scale;
-const ch = 46 * scale;
-// Rear of Traffic Car in 3D
-ctx.fillStyle = entry.item.color;
-ctx.beginPath();
-ctx.roundRect(sx - cw / 2, sy - ch, cw, ch, 6 * scale);
-ctx.fill();
-// Rear Window
-ctx.fillStyle = "#090d16";
-ctx.fillRect(sx - cw * 0.36, sy - ch * 0.85, cw * 0.72, ch * 0.32);
-// Glowing Red Tail Lights
-ctx.fillStyle = "#fecaca";
-ctx.fillRect(sx - cw * 0.42, sy - ch * 0.35, cw * 0.22, ch * 0.14);
-ctx.fillRect(sx + cw * 0.2, sy - ch * 0.35, cw * 0.22, ch * 0.14);
-}
-}
-// Driver / Hood Perspective Foreground
-const hoodW = Math.min(W * 0.46, 280);
-const hoodH = 54;
-const hoodX = W / 2 - hoodW / 2;
-const hoodY = H - hoodH;
-// Player Car Hood + Cyan Neon Stripes
-ctx.fillStyle = "#f8fafc";
-ctx.beginPath();
-ctx.moveTo(hoodX + 26, hoodY);
-ctx.lineTo(hoodX + hoodW - 26, hoodY);
-ctx.lineTo(hoodX + hoodW, H);
-ctx.lineTo(hoodX, H);
-ctx.closePath();
-ctx.fill();
-ctx.fillStyle = "#06b6d4";
-ctx.fillRect(W / 2 - 16, hoodY + 6, 10, hoodH - 6);
-ctx.fillRect(W / 2 + 6, hoodY + 6, 10, hoodH - 6);
-if (player.shield) {
-ctx.strokeStyle = "rgba(56, 189, 248, 0.7)";
-ctx.lineWidth = 4;
-ctx.beginPath();
-ctx.arc(W / 2, H + 20, hoodW * 0.75, Math.PI * 1.15, Math.PI * 1.85);
-ctx.stroke();
-}
-}
-// --- TOP-DOWN VIEW RENDERER ---
-function drawTopDownView() {
-const bg = ctx.createLinearGradient(0, 0, 0, H);
-bg.addColorStop(0, "#050811");
-bg.addColorStop(1, "#0f172a");
-ctx.fillStyle = bg;
-ctx.fillRect(0, 0, W, H);
-const sideSpace = ROAD_LEFT - 18;
-if (sideSpace > 24) {
-const bWidth = Math.min(138, sideSpace - 10);
-for (const b of sideBuildings) {
-const drawBuilding = (bx, by, bw, bh, neonColor, bType) => {
-ctx.fillStyle = "#0f172a";
-ctx.fillRect(bx, by, bw, bh);
-ctx.fillStyle = "#1e293b";
-ctx.fillRect(bx + 8, by + 8, bw - 16, bh - 16);
-ctx.strokeStyle = neonColor;
-ctx.lineWidth = 2;
-ctx.strokeRect(bx, by, bw, bh);
-if (bType === "HELIPAD" && bw >= 70) {
-ctx.strokeStyle = "#facc15";
-ctx.beginPath();
-ctx.arc(bx + bw / 2, by + bh / 2, 22, 0, Math.PI * 2);
-ctx.stroke();
+function draw() {
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#050811");
+  bg.addColorStop(1, "#0f172a");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Cyber-City Rooftops, Helipads & Roadside Trees
+  const sideSpace = ROAD_LEFT - 18;
+  if (sideSpace > 24) {
+    const bWidth = Math.min(138, sideSpace - 10);
+    for (const b of sideBuildings) {
+      const drawBuilding = (bx, by, bw, bh, neonColor, bType) => {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(bx + 8, by + 8, bw - 16, bh - 16);
+        ctx.strokeStyle = neonColor;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        if (bType === "HELIPAD" && bw >= 70) {
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(bx + bw / 2, by + bh / 2, 22, 0, Math.PI * 2);
+          ctx.stroke();
 ctx.fillStyle = "#facc15";
 ctx.font = "900 18px system-ui";
 ctx.textAlign = "center";
@@ -464,13 +348,26 @@ ctx.globalAlpha = 1;
 };
 drawBuilding(ROAD_LEFT - 18 - bWidth, b.y, bWidth, b.h, b.leftColor, b.leftType);
 drawBuilding(ROAD_LEFT + ROAD_W + 18, b.y, bWidth, b.h, b.rightColor, b.rightType);
+const treeY = b.y + b.h + 22;
+for (const tx of [ROAD_LEFT - 32, ROAD_LEFT + ROAD_W + 32]) {
+ctx.fillStyle = "#064e3b";
+ctx.beginPath();
+ctx.arc(tx, treeY, 13, 0, Math.PI * 2);
+ctx.fill();
+ctx.fillStyle = "#10b981";
+ctx.beginPath();
+ctx.arc(tx - 2, treeY - 2, 8, 0, Math.PI * 2);
+ctx.fill();
 }
 }
+}
+// Asphalt Highway
 ctx.fillStyle = "#111827";
 ctx.fillRect(ROAD_LEFT, 0, ROAD_W, H);
 ctx.fillStyle = "#38bdf8";
 ctx.fillRect(ROAD_LEFT - 4, 0, 4, H);
 ctx.fillRect(ROAD_LEFT + ROAD_W, 0, 4, H);
+// Dashed Lane Dividers
 ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
 ctx.lineWidth = 3;
 ctx.setLineDash([22, 22]);
@@ -483,26 +380,20 @@ ctx.lineTo(lx, H);
 ctx.stroke();
 }
 ctx.setLineDash([]);
+// Pickups
 for (const p of pickups) {
 ctx.fillStyle = p.type === "SHIELD" ? "#38bdf8" : "#facc15";
 ctx.beginPath();
 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
 ctx.fill();
+ctx.fillStyle = "#090d16";
+ctx.font = "900 11px system-ui";
+ctx.textAlign = "center";
+ctx.fillText(p.type === "SHIELD" ? "S" : "$", p.x, p.y + 4);
 }
-for (const c of traffic) {
-ctx.fillStyle = c.color;
-ctx.beginPath();
-ctx.roundRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h, 8);
-ctx.fill();
-}
-ctx.fillStyle = "#f8fafc";
-ctx.beginPath();
-ctx.roundRect(player.x - player.w / 2, player.y - player.h / 2, player.w, player.h, 8);
-ctx.fill();
-}
-function draw() {
-if (is3DView) draw3DDriverView();
-else drawTopDownView();
+// Traffic & Player
+for (const c of traffic) drawCar(c.x, c.y, c.w, c.h, c.color, false);
+drawCar(player.x, player.y, player.w, player.h, "#f8fafc", true);
 for (const pt of particles) {
 ctx.fillStyle = pt.color;
 ctx.fillRect(pt.x, pt.y, 4, 4);
@@ -512,13 +403,6 @@ function loop() {
 update();
 draw();
 requestAnimationFrame(loop);
-}
-const viewBtn = document.getElementById("view-btn");
-if (viewBtn) {
-viewBtn.addEventListener("click", () => {
-is3DView = !is3DView;
-viewBtn.textContent = is3DView ? "📷 3D Driver" : "📷 Top View";
-});
 }
 document.addEventListener("keydown", (e) => {
 if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") steer(-1);
