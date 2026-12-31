@@ -100,9 +100,18 @@ function updateEnginePitch(gear) {
 
 function stopEngineSound() {
   try {
-    if (engineOsc) { engineOsc.stop(); engineOsc.disconnect(); engineOsc = null; }
+    if (engineOsc) {
+      engineOsc.stop();
+      engineOsc.disconnect();
+      engineOsc = null;
+    }
   } catch {}
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopEngineSound();
+  else if (running) startEngineSound();
+});
 
 function updateHud() {
   document.getElementById("score-val").textContent = Math.floor(score);
@@ -115,10 +124,12 @@ function updateHud() {
 function addParticles(x, y, color, count = 12) {
   for (let i = 0; i < count; i++) {
     particles.push({
-      x, y,
+      x,
+      y,
       vx: (Math.random() - 0.5) * 7,
       vy: (Math.random() - 0.5) * 7,
-      life: 22, color
+      life: 22,
+      color
     });
   }
 }
@@ -135,6 +146,7 @@ function steer(dir) {
 function spawnWave() {
   const occupied = new Set();
   const count = Math.random() < 0.45 && score > 100 ? 2 : 1;
+  const waveSpeedMult = 0.92 + Math.random() * 0.16;
 
   for (let i = 0; i < count; i++) {
     const lane = Math.floor(Math.random() * 3);
@@ -147,7 +159,7 @@ function spawnWave() {
       w: 42,
       h: 72,
       color: CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)],
-      speedMult: 0.85 + Math.random() * 0.25
+      speedMult: waveSpeedMult
     });
   }
 
@@ -191,7 +203,11 @@ function endGame() {
 }
 
 function update() {
-  particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.life--; });
+  particles.forEach(pt => {
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life--;
+  });
   particles = particles.filter(pt => pt.life > 0);
 
   if (!running) return;
@@ -337,12 +353,11 @@ function drawCar(x, y, w, h, bodyColor, isPlayer = false) {
 
 function draw() {
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#050811");
-  bg.addColorStop(1, "#0f172a");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-
-  // Cyber-City Rooftops, Helipads & Roadside Trees
+bg.addColorStop(0, "#050811");
+bg.addColorStop(1, "#0f172a");
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, W, H);
+// Cyber-City Rooftops, Helipads & Roadside Trees
 const sideSpace = ROAD_LEFT - 18;
 if (sideSpace > 24) {
 const bWidth = Math.min(138, sideSpace - 10);
