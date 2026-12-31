@@ -98,8 +98,8 @@ function update() {
 
   // Spawn endless rings above
   const topRing = rings[rings.length - 1];
-  if (topRing && topRing.y > cameraY - 320) {
-    spawnStage(topRing.y - 310, rings.length);
+  if (topRing && topRing.y > cameraY - 390) {
+    spawnStage(topRing.y - 380, rings.length);
   }
 
   // Fell below screen
@@ -161,7 +161,7 @@ function draw() {
 
   // Rings
   for (const r of rings) {
-    if (r.y - cameraY > H + 120 || r.y - cameraY < -120) continue;
+    if (r.y - cameraY > H + 150 || r.y - cameraY < -150) continue;
     for (let i = 0; i < 4; i++) {
       ctx.strokeStyle = COLORS[i];
       ctx.lineWidth = r.thick;
