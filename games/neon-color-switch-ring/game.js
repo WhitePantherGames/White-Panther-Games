@@ -2,9 +2,12 @@ const canvas = document.getElementById("ringCanvas");
 const ctx = canvas.getContext("2d");
 const BEST_KEY = "wpg_color_switch_best_v1";
 
+canvas.width = 420;
+canvas.height = 640;
+
 const W = canvas.width;
 const H = canvas.height;
-const COLORS = ["#38bdf8", "#f43f5e", "#facc15", "#22c55e"]; // Cyan, Pink, Yellow, Green
+const COLORS = ["#38bdf8", "#f43f5e", "#facc15", "#22c55e"];
 
 let score = 0;
 let best = Number(localStorage.getItem(BEST_KEY) || 0);
@@ -12,7 +15,7 @@ let running = false;
 let cameraY = 0;
 let graceFrames = 0;
 
-const ball = { x: W / 2, y: H - 95, r: 11, vy: 0, colorIdx: 0 };
+const ball = { x: W / 2, y: H - 90, r: 12, vy: 0, colorIdx: 0 };
 let rings = [];
 let switchers = [];
 let stars = [];
@@ -36,11 +39,11 @@ function addParticles(x, y, color, count = 14) {
 
 function spawnStage(yPos, idx) {
   const dir = idx % 2 === 0 ? 1 : -1;
-  const rotSpeed = dir * Math.min(0.042, 0.015 + idx * 0.0018);
-  rings.push({ x: W / 2, y: yPos, radius: 104, thick: 12, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
-  stars.push({ x: W / 2, y: yPos, r: 10, collected: false });
+  const rotSpeed = dir * Math.min(0.036, 0.012 + idx * 0.0014);
+  rings.push({ x: W / 2, y: yPos, radius: 112, thick: 12, angle: Math.random() * Math.PI * 2, speed: rotSpeed });
+  stars.push({ x: W / 2, y: yPos, r: 12, collected: false });
   if (idx > 0) {
-    switchers.push({ x: W / 2, y: yPos + 190, r: 12, used: false });
+    switchers.push({ x: W / 2, y: yPos + 230, r: 13, used: false });
   }
 }
 
@@ -48,8 +51,8 @@ function startGame() {
   score = 0;
   cameraY = 0;
   graceFrames = 25;
-  ball.y = H - 95;
-  ball.vy = -5.8;
+  ball.y = H - 90;
+  ball.vy = -6.0;
   ball.colorIdx = Math.floor(Math.random() * 4);
   rings = [];
   switchers = [];
@@ -57,7 +60,7 @@ function startGame() {
   particles = [];
 
   for (let i = 0; i < 6; i++) {
-    spawnStage(H - 360 - i * 380, i);
+    spawnStage(H - 440 - i * 460, i);
   }
 
   updateHud();
@@ -77,7 +80,7 @@ function endGame() {
 
 function jump() {
   if (!running) return;
-  ball.vy = -7.6;
+  ball.vy = -7.8;
   window.WPG_SFX?.jump();
 }
 
@@ -91,24 +94,20 @@ function update() {
   ball.vy += 0.36;
   ball.y += ball.vy;
 
-  // Camera follows upward progress
-  if (ball.y < cameraY + H * 0.45) {
-    cameraY = ball.y - H * 0.45;
+  if (ball.y < cameraY + H * 0.48) {
+    cameraY = ball.y - H * 0.48;
   }
 
-  // Spawn endless rings above
   const topRing = rings[rings.length - 1];
-  if (topRing && topRing.y > cameraY - 390) {
-    spawnStage(topRing.y - 380, rings.length);
+  if (topRing && topRing.y > cameraY - 480) {
+    spawnStage(topRing.y - 460, rings.length);
   }
 
-  // Fell below screen
   if (ball.y - ball.r > cameraY + H) {
     endGame();
     return;
   }
 
-  // Color switchers
   for (const sw of switchers) {
     if (!sw.used && Math.abs(ball.y - sw.y) < ball.r + sw.r) {
       sw.used = true;
@@ -117,7 +116,6 @@ function update() {
     }
   }
 
-  // Stars
   for (const st of stars) {
     if (!st.collected && Math.abs(ball.y - st.y) < ball.r + st.r) {
       st.collected = true;
@@ -132,7 +130,6 @@ function update() {
     }
   }
 
-  // Ring collisions
   for (const r of rings) {
     r.angle = (r.angle + r.speed) % (Math.PI * 2);
     const dy = ball.y - r.y;
@@ -159,9 +156,8 @@ function draw() {
   ctx.save();
   ctx.translate(0, -cameraY);
 
-  // Rings
   for (const r of rings) {
-    if (r.y - cameraY > H + 150 || r.y - cameraY < -150) continue;
+    if (r.y - cameraY > H + 160 || r.y - cameraY < -160) continue;
     for (let i = 0; i < 4; i++) {
       ctx.strokeStyle = COLORS[i];
       ctx.lineWidth = r.thick;
@@ -171,7 +167,6 @@ function draw() {
     }
   }
 
-  // Stars
   for (const st of stars) {
     if (st.collected) continue;
     ctx.fillStyle = "#facc15";
@@ -180,7 +175,6 @@ function draw() {
     ctx.fill();
   }
 
-  // Color Switchers
   for (const sw of switchers) {
     if (sw.used) continue;
     for (let i = 0; i < 4; i++) {
@@ -193,7 +187,6 @@ function draw() {
     }
   }
 
-  // Ball
   ctx.fillStyle = COLORS[ball.colorIdx];
   ctx.beginPath();
   ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
