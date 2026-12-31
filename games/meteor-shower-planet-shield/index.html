@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meteor Shower Planet Shield - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="top-bar">
+                <h1>Planet Shield</h1>
+                <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div id="hud">
+                    <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+                    <div class="hud-item">BEST: <span id="best-val">0</span></div>
+                    <div class="hud-item">SHIELD: <span id="hp-val">100</span>%</div>
+                </div>
+
+                <div id="overlay" class="overlay">
+                    <div id="overlay-content">
+                        <h2>METEOR SHIELD</h2>
+                        <p>Rotate the energy shield to block incoming meteors!</p>
+                        <p class="instructions">Controls: A/D or Left/Right Arrows (or touch left/right sides)</p>
+                        <button id="start-btn" class="btn">START GAME</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="touch-controls">
+            <button id="left-btn" class="touch-btn">◀</button>
+            <button id="right-btn" class="touch-btn">▶</button>
+        </div>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

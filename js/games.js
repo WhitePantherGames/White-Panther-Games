@@ -228,4 +228,49 @@ const GAMES = [
     url: "games/cyber-minesweeper/index.html",
     description: "Uncover the cyber grid, flag corrupted nodes, and clear the system without triggering the malware."
   }
+  ,{
+    id: "cyber-zombie-survival-arena",
+    title: "Cyber Zombie Survival Arena",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/cyber-zombie-survival-arena/favicon.svg",
+    url: "games/cyber-zombie-survival-arena/index.html",
+    description: "Survive waves of cyber zombies in a neon arena using WASD/arrows to move, mouse to aim and shoot, and touch controls for mobile."
+  }
+  ,{
+    id: "neon-missile-command",
+    title: "Neon Missile Command",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-missile-command/favicon.svg",
+    url: "games/neon-missile-command/index.html",
+    description: "Defend your cities from incoming neon missiles by tapping or clicking to fire interceptor rockets."
+  }
+  ,{
+    id: "cyber-helicopter-cave-flyer",
+    title: "Cyber Helicopter Cave Flyer",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cyber-helicopter-cave-flyer/favicon.svg",
+    url: "games/cyber-helicopter-cave-flyer/index.html",
+    description: "Navigate your cyber chopper through an endless neon cavern by holding tap or space to fly and avoid obstacles."
+  }
+  ,{
+    id: "laser-sword-samurai-slash",
+    title: "Laser Sword Samurai Slash",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/laser-sword-samurai-slash/favicon.svg",
+    url: "games/laser-sword-samurai-slash/index.html",
+    description: "Slash incoming robotic drones with your neon laser katana using mouse, touch, or keyboard controls while dodging hazards!"
+  }
+  ,{
+    id: "meteor-shower-planet-shield",
+    title: "Meteor Shower Planet Shield",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/meteor-shower-planet-shield/favicon.svg",
+    url: "games/meteor-shower-planet-shield/index.html",
+    description: "Defend your planet from incoming meteors by rotating your energy shield using arrow keys, A/D, or touch controls."
+  }
 ];

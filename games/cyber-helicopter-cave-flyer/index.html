@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cyber Helicopter Cave Flyer - White Panther Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <div id="score-display">SCORE: <span id="current-score">0</span></div>
+        <div id="best-display">BEST: <span id="best-score">0</span></div>
+        <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="game-canvas"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1 id="overlay-title">CYBER COPTER</h1>
+          <p id="overlay-desc">Tap or hold Space/Click to ascend. Avoid the neon cave walls!</p>
+          <button id="start-btn">START FLIGHT</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="touch-controls">
+      <div id="fly-btn">HOLD TO FLY</div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

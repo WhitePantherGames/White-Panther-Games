@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Neon Missile Command - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <span id="score-display">SCORE: 0</span>
+                <span id="best-display">BEST: 0</span>
+                <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+            </div>
+        </header>
+        
+        <main>
+            <canvas id="game-canvas"></canvas>
+            <div id="overlay">
+                <h1 id="overlay-title">NEON MISSILE COMMAND</h1>
+                <p id="overlay-desc">Tap or Click anywhere to launch interceptor missiles and protect your cities.</p>
+                <button id="start-btn">START GAME</button>
+            </div>
+        </main>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>
