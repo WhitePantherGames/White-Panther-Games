@@ -1,1 +1,81 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const API_KEY = process.env.GEMINI_API_KEY;
+const GAME_IDEA = (process.env.GAME_IDEA || "").trim();
+const CATEGORY = (process.env.GAME_CATEGORY || "Arcade").trim();
+
+if (!API_KEY) throw new Error("Missing GEMINI_API_KEY");
+if (!GAME_IDEA) throw new Error("Missing GAME_IDEA input");
+
+const prompt = `Build a complete, self-contained, single-page HTML5 browser game for "${GAME_IDEA}" (Category: ${CATEGORY}) for White Panther Games.
+
+Return ONLY valid JSON matching this exact schema:
+{
+  "id": "kebab-case-folder-name",
+  "title": "Clean Game Title",
+  "description": "One-sentence description of gameplay and controls",
+  "indexHtml": "Complete valid index.html linking ./style.css and ./game.js, including a back link <a href=\\"../../index.html\\">← White Panther Games</a>, score/best HUD, start/game-over overlay, and mobile touch controls",
+  "styleCss": "Complete dark-mode CSS (#0f172a background, #1e293b card, #38bdf8 / #22c55e neon accents, responsive mobile-first layout)",
+  "gameJs": "Complete bug-free vanilla JavaScript game logic with localStorage high score, keyboard + mobile touch controls, and smooth 60fps gameplay (no external CDN dependencies)",
+  "faviconSvg": "Complete valid SVG string with xmlns=\\"http://w3.org\\" and viewBox=\\"0 0 256 256\\" depicting a vibrant minimalist icon for this game"
+}
+
+Rules:
+- Zero external libraries or image URLs—draw everything with HTML5 Canvas or DOM elements.
+- Ensure every variable is declared before use and all controls work on both Chromebook keyboards and mobile touchscreens.`;
+
+const url = [
+  "https://",
+  "generativelanguage",
+  ".googleapis.com",
+  "/v1beta/models/gemini-2.5-flash:generateContent"
+].join("");
+
+const res = await fetch(url, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "x-goog-api-key": API_KEY
+  },
+  body: JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
+  })
+});
+
+if (!res.ok) {
+  throw new Error(`Gemini API failed: ${res.status} ${await res.text()}`);
+}
+
+const data = await res.json();
+const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text;
+const game = JSON.parse(rawJson);
+
+const safeId = game.id.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+const gameDir = path.join("games", safeId);
+fs.mkdirSync(gameDir, { recursive: true });
+
+fs.writeFileSync(path.join(gameDir, "index.html"), game.indexHtml, "utf8");
+fs.writeFileSync(path.join(gameDir, "style.css"), game.styleCss, "utf8");
+fs.writeFileSync(path.join(gameDir, "game.js"), game.gameJs, "utf8");
+fs.writeFileSync(path.join(gameDir, "favicon.svg"), game.faviconSvg, "utf8");
+
+// Register in js/games.js
+let gamesFile = fs.readFileSync("js/games.js", "utf8");
+if (!gamesFile.includes(`id: "${safeId}"`)) {
+  const newEntry = `  ,{
+    id: "${safeId}",
+    title: ${JSON.stringify(game.title)},
+    category: ${JSON.stringify(CATEGORY)},
+    featured: true,
+    thumbnail: "games/${safeId}/favicon.svg",
+    url: "games/${safeId}/index.html",
+    description: ${JSON.stringify(game.description)}
+  }\n];`;
+  gamesFile = gamesFile.replace(/\n\];\s*$/, `\n${newEntry}\n`);
+  fs.writeFileSync("js/games.js", gamesFile, "utf8");
+}
+
+console.log(`Built and registered new game: ${game.title} (${safeId})`);
 
