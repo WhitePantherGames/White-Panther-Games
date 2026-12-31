@@ -1,468 +1,255 @@
-const canvas = document.getElementById('gameCanvas');
-const ctx = canvas.getContext('2d');
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const BEST_KEY = "wpg_cyber_golf_best_v1";
 
-const holeValElem = document.getElementById('hole-val');
-const strokesValElem = document.getElementById('strokes-val');
-const parValElem = document.getElementById('par-val');
-const overlay = document.getElementById('overlay');
-const overlayTitle = document.getElementById('overlay-title');
-const overlayDesc = document.getElementById('overlay-desc');
-const startBtn = document.getElementById('start-btn');
-const muteBtn = document.getElementById('mute-btn');
+canvas.width = 400;
+canvas.height = 540;
+canvas.style.touchAction = "none";
 
-let audioCtx = null;
-let isMuted = false;
+const W = canvas.width;
+const H = canvas.height;
 
-function initAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-}
-
-function playSound(type) {
-  if (isMuted || !audioCtx) return;
-  try {
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    const now = audioCtx.currentTime;
-
-    if (type === 'hit') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(150, now);
-      osc.frequency.exponentialRampToValueAtTime(40, now + 0.15);
-      gain.gain.setValueAtTime(0.3, now);
-      gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } else if (type === 'bounce') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(300, now);
-      osc.frequency.exponentialRampToValueAtTime(100, now + 0.1);
-      gain.gain.setValueAtTime(0.15, now);
-      gain.gain.linearRampToValueAtTime(0.01, now + 0.1);
-      osc.start(now);
-      osc.stop(now + 0.1);
-    } else if (type === 'score') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.setValueAtTime(554.37, now + 0.1);
-      osc.frequency.setValueAtTime(659.25, now + 0.2);
-      osc.frequency.setValueAtTime(880, now + 0.3);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.linearRampToValueAtTime(0.01, now + 0.5);
-      osc.start(now);
-      osc.stop(now + 0.5);
-    } else if (type === 'teleport') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(200, now);
-      osc.frequency.linearRampToValueAtTime(800, now + 0.2);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
-      osc.start(now);
-      osc.stop(now + 0.2);
-    } else if (type === 'gameover') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(300, now);
-      osc.frequency.linearRampToValueAtTime(100, now + 0.6);
-      gain.gain.setValueAtTime(0.3, now);
-      gain.gain.linearRampToValueAtTime(0.01, now + 0.6);
-      osc.start(now);
-      osc.stop(now + 0.6);
-    }
-  } catch (e) {
-    // Ignore audio errors
-  }
-}
-
-muteBtn.addEventListener('click', () => {
-  isMuted = !isMuted;
-  muteBtn.textContent = isMuted ? '🔇' : '🔊';
-  initAudio();
-});
-
-const levels = [
-  {
-    par: 2,
-    start: { x: 100, y: 250 },
-    hole: { x: 700, y: 250, r: 18 },
-    walls: [
-      { x: 250, y: 150, w: 300, h: 20 },
-      { x: 250, y: 330, w: 300, h: 20 }
-    ],
-    bumpers: [],
-    portals: []
-  },
-  {
-    par: 3,
-    start: { x: 100, y: 400 },
-    hole: { x: 700, y: 100, r: 18 },
-    walls: [
-      { x: 200, y: 230, w: 400, h: 20 }
-    ],
-    bumpers: [
-      { x: 400, y: 330, r: 25 }
-    ],
-    portals: []
-  },
-  {
-    par: 3,
-    start: { x: 100, y: 250 },
-    hole: { x: 700, y: 400, r: 18 },
-    walls: [
-      { x: 350, y: 100, w: 20, h: 200 },
-      { x: 350, y: 380, w: 20, h: 100 }
-    ],
-    bumpers: [
-      { x: 550, y: 250, r: 20 }
-    ],
-    portals: [
-      { x: 220, y: 250, r: 18, targetX: 600, targetY: 250 }
-    ]
-  },
-  {
-    par: 3,
-    start: { x: 100, y: 100 },
-    hole: { x: 700, y: 400, r: 18 },
-    walls: [
-      { x: 200, y: 180, w: 20, h: 220 },
-      { x: 580, y: 100, w: 20, h: 220 }
-    ],
-    bumpers: [
-      { x: 400, y: 250, r: 30 }
-    ],
-    portals: []
-  },
-  {
-    par: 4,
-    start: { x: 100, y: 420 },
-    hole: { x: 700, y: 80, r: 18 },
-    walls: [
-      { x: 250, y: 320, w: 300, h: 20 },
-      { x: 250, y: 160, w: 300, h: 20 }
-    ],
-    bumpers: [
-      { x: 400, y: 240, r: 20 },
-      { x: 200, y: 240, r: 15 },
-      { x: 600, y: 240, r: 15 }
-    ],
-    portals: [
-      { x: 150, y: 240, r: 15, targetX: 650, targetY: 240 }
-    ]
-  }
+const HOLES = [
+  { ball: { x: 200, y: 450 }, cup: { x: 200, y: 110, r: 15 }, par: 2, walls: [] },
+  { ball: { x: 100, y: 450 }, cup: { x: 300, y: 110, r: 15 }, par: 3, walls: [{ x: 160, y: 240, w: 180, h: 22 }] },
+  { ball: { x: 200, y: 460 }, cup: { x: 200, y: 100, r: 15 }, par: 3, walls: [{ x: 60, y: 260, w: 120, h: 22 }, { x: 220, y: 260, w: 120, h: 22 }] },
+  { ball: { x: 90, y: 460 }, cup: { x: 90, y: 100, r: 15 }, par: 3, walls: [{ x: 40, y: 270, w: 230, h: 24 }] },
+  { ball: { x: 310, y: 460 }, cup: { x: 90, y: 100, r: 15 }, par: 4, walls: [{ x: 140, y: 320, w: 220, h: 20 }, { x: 40, y: 180, w: 220, h: 20 }] },
+  { ball: { x: 200, y: 470 }, cup: { x: 200, y: 95, r: 14 }, par: 3, walls: [{ x: 140, y: 270, w: 120, h: 24 }] },
+  { ball: { x: 95, y: 460 }, cup: { x: 305, y: 460, r: 15 }, par: 4, walls: [{ x: 188, y: 170, w: 24, h: 330 }] },
+  { ball: { x: 200, y: 470 }, cup: { x: 200, y: 90, r: 14 }, par: 4, walls: [{ x: 40, y: 330, w: 130, h: 20 }, { x: 230, y: 330, w: 130, h: 20 }, { x: 120, y: 190, w: 160, h: 20 }] },
+  { ball: { x: 200, y: 475 }, cup: { x: 200, y: 85, r: 14 }, par: 4, walls: [{ x: 90, y: 350, w: 220, h: 18 }, { x: 40, y: 220, w: 110, h: 18 }, { x: 250, y: 220, w: 110, h: 18 }] }
 ];
 
-let currentLevelIndex = 0;
+let holeIdx = 0;
+let strokes = 0;
 let totalStrokes = 0;
-let levelStrokes = 0;
-let gameState = 'START'; // START, AIMING, MOVING, GAMEOVER, WIN
+let bestTotal = Number(localStorage.getItem(BEST_KEY) || 0);
+let ball = { x: 200, y: 450, vx: 0, vy: 0, r: 10 };
+let cup = { x: 200, y: 110, r: 15 };
+let walls = [];
+let dragging = false;
+let dragStart = { x: 0, y: 0 };
+let dragCurr = { x: 0, y: 0 };
+let courseDone = false;
 
-const ball = {
-  x: 0,
-  y: 0,
-  vx: 0,
-  vy: 0,
-  r: 10,
-  friction: 0.985,
-  minSpeed: 0.05
-};
-
-let aimStart = { x: 0, y: 0 };
-let aimCurrent = { x: 0, y: 0 };
-let isDragging = false;
-
-function loadLevel(index) {
-  if (index >= levels.length) {
-    gameState = 'WIN';
-    overlayTitle.textContent = 'VICTORY!';
-    overlayDesc.innerHTML = `You completed all cyber courses!<br>Total Strokes: <strong>${totalStrokes}</strong>`;
-    startBtn.textContent = 'PLAY AGAIN';
-    overlay.classList.remove('hidden');
-    playSound('score');
-    return;
-  }
-
-  const lvl = levels[index];
-  ball.x = lvl.start.x;
-  ball.y = lvl.start.y;
-  ball.vx = 0;
-  ball.vy = 0;
-  levelStrokes = 0;
-
-  holeValElem.textContent = `${index + 1}/${levels.length}`;
-  strokesValElem.textContent = totalStrokes;
-  parValElem.textContent = lvl.par;
-
-  gameState = 'AIMING';
+function loadHole(idx) {
+  holeIdx = idx;
+  const h = HOLES[holeIdx];
+  ball = { x: h.ball.x, y: h.ball.y, vx: 0, vy: 0, r: 10 };
+  cup = { ...h.cup };
+  walls = h.walls.map(w => ({ ...w }));
+  strokes = 0;
+  dragging = false;
+  courseDone = false;
+  syncHud();
 }
 
-startBtn.addEventListener('click', () => {
-  initAudio();
-  if (gameState === 'WIN' || gameState === 'GAMEOVER') {
-    currentLevelIndex = 0;
-    totalStrokes = 0;
-  }
-  overlay.classList.add('hidden');
-  loadLevel(currentLevelIndex);
-});
+function syncHud() {
+  const scoreEl = document.getElementById("score-val") || document.getElementById("score");
+  const bestEl = document.getElementById("best-val") || document.getElementById("best");
+  if (scoreEl) scoreEl.textContent = `Hole ${holeIdx + 1}/9 • Strokes: ${totalStrokes}`;
+  if (bestEl) bestEl.textContent = bestTotal ? `${bestTotal} strokes` : "--";
+}
 
-// Mouse & Touch Controls
-function getCanvasCoords(e) {
+function isBallStopped() {
+  return Math.hypot(ball.vx, ball.vy) < 0.08;
+}
+
+function getCanvasPoint(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
   return {
-    x: (clientX - rect.left) * (canvas.width / rect.width),
-    y: (clientY - rect.top) * (canvas.height / rect.height)
+    x: (clientX - rect.left) * (W / rect.width),
+    y: (clientY - rect.top) * (H / rect.height)
   };
 }
 
-canvas.addEventListener('mousedown', handlePointerDown);
-canvas.addEventListener('mousemove', handlePointerMove);
-canvas.addEventListener('mouseup', handlePointerUp);
-
-canvas.addEventListener('touchstart', (e) => {
-  e.preventDefault();
-  handlePointerDown(e);
-}, { passive: false });
-canvas.addEventListener('touchmove', (e) => {
-  e.preventDefault();
-  handlePointerMove(e);
-}, { passive: false });
-canvas.addEventListener('touchend', (e) => {
-  e.preventDefault();
-  handlePointerUp(e);
-}, { passive: false });
-
-function handlePointerDown(e) {
-  if (gameState !== 'AIMING') return;
-  initAudio();
-  const coords = getCanvasCoords(e);
-  const dist = Math.hypot(coords.x - ball.x, coords.y - ball.y);
-  if (dist < 40) {
-    isDragging = true;
-    aimStart = { x: ball.x, y: ball.y };
-    aimCurrent = coords;
+function onPointerDown(clientX, clientY) {
+  if (courseDone) {
+    totalStrokes = 0;
+    loadHole(0);
+    return;
   }
+  if (!isBallStopped()) return;
+  dragging = true;
+  dragStart = getCanvasPoint(clientX, clientY);
+  dragCurr = { ...dragStart };
 }
 
-function handlePointerMove(e) {
-  if (!isDragging || gameState !== 'AIMING') return;
-  const coords = getCanvasCoords(e);
-  aimCurrent = coords;
+function onPointerMove(clientX, clientY) {
+  if (!dragging) return;
+  dragCurr = getCanvasPoint(clientX, clientY);
 }
 
-function handlePointerUp(e) {
-  if (!isDragging || gameState !== 'AIMING') return;
-  isDragging = false;
+function onPointerUp() {
+  if (!dragging) return;
+  dragging = false;
+  if (!isBallStopped()) return;
 
-  const dx = aimCurrent.x - ball.x;
-  const dy = aimCurrent.y - ball.y;
-  const pullDist = Math.hypot(dx, dy);
+  const dx = dragStart.x - dragCurr.x;
+  const dy = dragStart.y - dragCurr.y;
+  const pull = Math.hypot(dx, dy);
+  if (pull < 10) return;
 
-  if (pullDist > 5) {
-    const power = Math.min(pullDist * 0.18, 15);
-    const angle = Math.atan2(dy, dx);
-    ball.vx = -Math.cos(angle) * power;
-    ball.vy = -Math.sin(angle) * power;
-    
-    levelStrokes++;
-    totalStrokes++;
-    strokesValElem.textContent = totalStrokes;
-    gameState = 'MOVING';
-    playSound('hit');
-  }
+  const power = Math.min(pull * 0.11, 14.5);
+  const angle = Math.atan2(dy, dx);
+  ball.vx = Math.cos(angle) * power;
+  ball.vy = Math.sin(angle) * power;
+  strokes += 1;
+  totalStrokes += 1;
+  syncHud();
+  window.WPG_SFX?.click();
 }
+
+canvas.addEventListener("mousedown", (e) => onPointerDown(e.clientX, e.clientY));
+window.addEventListener("mousemove", (e) => onPointerMove(e.clientX, e.clientY));
+window.addEventListener("mouseup", onPointerUp);
+
+canvas.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  if (e.touches[0]) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: false });
+
+canvas.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  if (e.touches[0]) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: false });
+
+canvas.addEventListener("touchend", (e) => {
+  e.preventDefault();
+  onPointerUp();
+}, { passive: false });
+
+canvas.addEventListener("touchcancel", () => { dragging = false; });
 
 function update() {
-  if (gameState === 'MOVING') {
-    ball.x += ball.vx;
-    ball.y += ball.vy;
-    ball.vx *= ball.friction;
-    ball.vy *= ball.friction;
+  if (courseDone) return;
 
-    if (Math.hypot(ball.vx, ball.vy) < ball.minSpeed) {
-      ball.vx = 0;
-      ball.vy = 0;
-      gameState = 'AIMING';
-    }
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+  ball.vx *= 0.975;
+  ball.vy *= 0.975;
 
-    const lvl = levels[currentLevelIndex];
+  if (isBallStopped()) {
+    ball.vx = 0;
+    ball.vy = 0;
+  }
 
-    // Screen boundaries
-    if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx *= -1; playSound('bounce'); }
-    if (ball.x + ball.r > canvas.width) { ball.x = canvas.width - ball.r; ball.vx *= -1; playSound('bounce'); }
-    if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy *= -1; playSound('bounce'); }
-    if (ball.y + ball.r > canvas.height) { ball.y = canvas.height - ball.r; ball.vy *= -1; playSound('bounce'); }
+  // Arena borders
+  const pad = 28;
+  if (ball.x - ball.r < pad) { ball.x = pad + ball.r; ball.vx *= -0.82; }
+  if (ball.x + ball.r > W - pad) { ball.x = W - pad - ball.r; ball.vx *= -0.82; }
+  if (ball.y - ball.r < pad) { ball.y = pad + ball.r; ball.vy *= -0.82; }
+  if (ball.y + ball.r > H - pad) { ball.y = H - pad - ball.r; ball.vy *= -0.82; }
 
-    // Walls collision
-    lvl.walls.forEach(w => {
-      if (
-        ball.x + ball.r > w.x &&
-        ball.x - ball.r < w.x + w.w &&
-        ball.y + ball.r > w.y &&
-        ball.y - ball.r < w.y + w.h
-      ) {
-        // Determine collision side
-        const overlapLeft = (ball.x + ball.r) - w.x;
-        const overlapRight = (w.x + w.w) - (ball.x - ball.r);
-        const overlapTop = (ball.y + ball.r) - w.y;
-        const overlapBottom = (w.y + w.h) - (ball.y - ball.r);
-
-        const minOverlapX = Math.min(overlapLeft, overlapRight);
-        const minOverlapY = Math.min(overlapTop, overlapBottom);
-
-        if (minOverlapX < minOverlapY) {
-          ball.vx *= -1;
-          ball.x = overlapLeft < overlapRight ? w.x - ball.r : w.x + w.w + ball.r;
-        } else {
-          ball.vy *= -1;
-          ball.y = overlapTop < overlapBottom ? w.y - ball.r : w.y + w.h + ball.r;
-        }
-        playSound('bounce');
+  // Neon wall collisions
+  for (const w of walls) {
+    const closestX = Math.max(w.x, Math.min(ball.x, w.x + w.w));
+    const closestY = Math.max(w.y, Math.min(ball.y, w.y + w.h));
+    const dx = ball.x - closestX;
+    const dy = ball.y - closestY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < ball.r) {
+      if (Math.abs(dx) > Math.abs(dy)) {
+        ball.x += dx > 0 ? ball.r - dist : -(ball.r - dist);
+        ball.vx *= -0.82;
+      } else {
+        ball.y += dy > 0 ? ball.r - dist : -(ball.r - dist);
+        ball.vy *= -0.82;
       }
-    });
-
-    // Bumpers collision
-    lvl.bumpers.forEach(b => {
-      const dist = Math.hypot(ball.x - b.x, ball.y - b.y);
-      if (dist < ball.r + b.r) {
-        const angle = Math.atan2(ball.y - b.y, ball.x - b.x);
-        const push = 8;
-        ball.vx = Math.cos(angle) * push;
-        ball.vy = Math.sin(angle) * push;
-        playSound('bounce');
-      }
-    });
-
-    // Portals collision
-    lvl.portals.forEach(p => {
-      const dist = Math.hypot(ball.x - p.x, ball.y - p.y);
-      if (dist < ball.r + p.r) {
-        ball.x = p.targetX;
-        ball.y = p.targetY;
-        playSound('teleport');
-      }
-    });
-
-    // Hole check
-    const distToHole = Math.hypot(ball.x - lvl.hole.x, ball.y - lvl.hole.y);
-    const speed = Math.hypot(ball.vx, ball.vy);
-    if (distToHole < lvl.hole.r * 0.8 && speed < 6) {
-      playSound('score');
-      currentLevelIndex++;
-      setTimeout(() => {
-        loadLevel(currentLevelIndex);
-      }, 500);
-      gameState = 'SCORED';
+      window.WPG_SFX?.hit();
     }
   }
-}
 
-function drawGrid() {
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
-  ctx.lineWidth = 1;
-  const gridSize = 40;
-  for (let x = 0; x < canvas.width; x += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
-  }
-  for (let y = 0; y < canvas.height; y += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
-    ctx.stroke();
+  // Cup check
+  const cupDist = Math.hypot(ball.x - cup.x, ball.y - cup.y);
+  if (cupDist < cup.r && Math.hypot(ball.vx, ball.vy) < 9.5) {
+    window.WPG_SFX?.win();
+    if (holeIdx + 1 < HOLES.length) {
+      loadHole(holeIdx + 1);
+    } else {
+      courseDone = true;
+      if (!bestTotal || totalStrokes < bestTotal) {
+        bestTotal = totalStrokes;
+        localStorage.setItem(BEST_KEY, String(bestTotal));
+      }
+      syncHud();
+    }
   }
 }
 
 function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  drawGrid();
+  ctx.fillStyle = "#070b14";
+  ctx.fillRect(0, 0, W, H);
 
-  const lvl = levels[currentLevelIndex];
-  if (!lvl) return;
-
-  // Draw Hole
-  ctx.beginPath();
-  ctx.arc(lvl.hole.x, lvl.hole.y, lvl.hole.r, 0, Math.PI * 2);
-  ctx.fillStyle = '#020617';
-  ctx.fill();
-  ctx.strokeStyle = '#38bdf8';
+  // Cyber Turf
+  ctx.fillStyle = "#0d1b2a";
+  ctx.strokeStyle = "#22c55e";
   ctx.lineWidth = 3;
-  ctx.shadowColor = '#38bdf8';
-  ctx.shadowBlur = 12;
+  ctx.fillRect(28, 28, W - 56, H - 56);
+  ctx.strokeRect(28, 28, W - 56, H - 56);
+
+  // Header Info on Canvas
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "bold 13px system-ui";
+  ctx.textAlign = "left";
+  ctx.fillText(`HOLE ${holeIdx + 1} / 9  (PAR ${HOLES[holeIdx].par})`, 40, 52);
+  ctx.textAlign = "right";
+  ctx.fillText(`TOTAL: ${totalStrokes}`, W - 40, 52);
+
+  // Cup
+  ctx.fillStyle = "#020617";
+  ctx.strokeStyle = "#facc15";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(cup.x, cup.y, cup.r, 0, Math.PI * 2);
+  ctx.fill();
   ctx.stroke();
-  ctx.shadowBlur = 0;
 
-  // Draw Portals
-  lvl.portals.forEach(p => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(236, 72, 153, 0.2)';
-    ctx.fill();
-    ctx.strokeStyle = '#ec4899';
-    ctx.lineWidth = 2;
-    ctx.shadowColor = '#ec4899';
-    ctx.shadowBlur = 10;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-  });
-
-  // Draw Bumpers
-  lvl.bumpers.forEach(b => {
-    ctx.beginPath();
-    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fillStyle = '#eab308';
-    ctx.fill();
-    ctx.shadowColor = '#eab308';
-    ctx.shadowBlur = 15;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-  });
-
-  // Draw Walls
-  lvl.walls.forEach(w => {
-    ctx.fillStyle = '#1e293b';
+  // Walls
+  ctx.fillStyle = "#1e293b";
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  for (const w of walls) {
     ctx.fillRect(w.x, w.y, w.w, w.h);
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 2;
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 8;
     ctx.strokeRect(w.x, w.y, w.w, w.h);
-    ctx.shadowBlur = 0;
-  });
-
-  // Draw Ball
-  if (gameState !== 'SCORED') {
-    ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-    ctx.fillStyle = '#22c55e';
-    ctx.shadowColor = '#22c55e';
-    ctx.shadowBlur = 15;
-    ctx.fill();
-    ctx.shadowBlur = 0;
   }
 
-  // Draw Aim Line
-  if (isDragging && gameState === 'AIMING') {
+  // Aim Line (Touch or Mouse Drag Anywhere)
+  if (dragging && isBallStopped()) {
+    const dx = dragStart.x - dragCurr.x;
+    const dy = dragStart.y - dragCurr.y;
+    const pull = Math.min(Math.hypot(dx, dy), 140);
+    const angle = Math.atan2(dy, dx);
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([6, 6]);
     ctx.beginPath();
     ctx.moveTo(ball.x, ball.y);
-    ctx.lineTo(aimCurrent.x, aimCurrent.y);
-    ctx.strokeStyle = '#ec4899';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([4, 4]);
-    ctx.shadowColor = '#ec4899';
-    ctx.shadowBlur = 10;
+    ctx.lineTo(ball.x + Math.cos(angle) * pull, ball.y + Math.sin(angle) * pull);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.shadowBlur = 0;
+  }
+
+  // Golf Ball
+  ctx.fillStyle = "#f8fafc";
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  if (courseDone) {
+    ctx.fillStyle = "rgba(7, 11, 20, 0.88)";
+    ctx.fillRect(28, 28, W - 56, H - 56);
+    ctx.fillStyle = "#22c55e";
+    ctx.font = "900 24px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("🏆 9-Hole Course Complete!", W / 2, H / 2 - 24);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 16px system-ui";
+    ctx.fillText(`Total Strokes: ${totalStrokes}  •  Best: ${bestTotal}`, W / 2, H / 2 + 12);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 14px system-ui";
+    ctx.fillText("Tap anywhere to play again", W / 2, H / 2 + 48);
   }
 }
 
@@ -472,4 +259,10 @@ function loop() {
   requestAnimationFrame(loop);
 }
 
-requestAnimationFrame(loop);
+const startBtn = document.getElementById("start-btn");
+if (startBtn) startBtn.addEventListener("click", () => { totalStrokes = 0; loadHole(0); });
+const overlay = document.getElementById("overlay");
+if (overlay) overlay.classList.add("hidden");
+
+loadHole(0);
+loop();
