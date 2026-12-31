@@ -48,26 +48,40 @@ Rules:
 - Do NOT use any of these recently used answers: ${usedAnswers.slice(-90).join(", ") || "None"}.
 - Keep titles accurate, culturally authentic to each industry, and globally/regionally recognizable.`;
 
-const url = [
-  "https://",
-  "generativelanguage",
-  ".googleapis.com",
-  "/v1beta/models/gemini-3.5-flash-lite:generateContent"
-].join("");
-
-const res = await fetch(url, {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json",
-    "x-goog-api-key": API_KEY
-  },
-  body: JSON.stringify({
-    contents: [{ parts: [{ text: prompt }] }],
-    generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
-  })
+const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
+const requestBody = JSON.stringify({
+  contents: [{ parts: [{ text: prompt }] }],
+  generationConfig: { responseMimeType: "application/json", temperature: 0.9 }
 });
 
-if (!res.ok) {
+let res = null;
+for (let attempt = 1; attempt <= 5; attempt++) {
+  const model = attempt <= 3 ? MODELS[0] : MODELS[1];
+  const url = [
+    "https://",
+    "generativelanguage",
+    ".googleapis.com",
+    `/v1beta/models/${model}:generateContent`
+  ].join("");
+
+  res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": API_KEY
+    },
+    body: requestBody
+  });
+
+  if (res.ok) break;
+
+  if ((res.status === 503 || res.status === 429) && attempt < 5) {
+    const waitSec = attempt * 15;
+    console.log(`Model ${model} busy (${res.status}), retrying in ${waitSec}s (attempt ${attempt}/5)...`);
+    await new Promise(r => setTimeout(r, waitSec * 1000));
+    continue;
+  }
+
   throw new Error(`Gemini API failed: ${res.status} ${await res.text()}`);
 }
 
