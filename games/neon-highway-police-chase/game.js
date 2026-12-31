@@ -66,7 +66,6 @@ document.addEventListener('visibilitychange', () => {
     if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
-}
 
 function playSound(type) {
     if (isMuted || !audioCtx) return;
