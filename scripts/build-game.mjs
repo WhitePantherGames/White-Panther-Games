@@ -2,13 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 const API_KEY = process.env.GEMINI_API_KEY;
-const GAME_IDEA = (process.env.GAME_IDEA || "").trim();
+const RAW_IDEAS = (process.env.GAME_IDEA || "").trim();
 const CATEGORY = (process.env.GAME_CATEGORY || "Arcade").trim();
 
 if (!API_KEY) throw new Error("Missing GEMINI_API_KEY");
-if (!GAME_IDEA) throw new Error("Missing GAME_IDEA input");
+if (!RAW_IDEAS) throw new Error("Missing GAME_IDEA input");
 
-const prompt = `Build a complete, self-contained, single-page HTML5 browser game for "${GAME_IDEA}" (Category: ${CATEGORY}) for White Panther Games.
+const ideas = RAW_IDEAS.split(",").map(s => s.trim()).filter(Boolean);
+const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
+
+async function generateOneGame(idea) {
+  const prompt = `Build a complete, self-contained, single-page HTML5 browser game for "${idea}" (Category: ${CATEGORY}) for White Panther Games.
 
 Return ONLY valid JSON matching this exact schema:
 {
@@ -25,59 +29,60 @@ Rules:
 - Zero external libraries, audio files, or image URLs—draw everything with HTML5 Canvas/DOM and synthesize all sound effects using window.AudioContext oscillators.
 - Ensure every variable is declared before use and all controls work on both Chromebook keyboards and mobile touchscreens.`;
 
-const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
-const requestBody = JSON.stringify({
-  contents: [{ parts: [{ text: prompt }] }],
-  generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
-});
-
-let res = null;
-for (let attempt = 1; attempt <= 6; attempt++) {
-  const model = MODELS[Math.min(Math.floor((attempt - 1) / 2), MODELS.length - 1)];
-  const url = [
-    "https://",
-    "generativelanguage",
-    ".googleapis.com",
-    `/v1beta/models/${model}:generateContent`
-  ].join("");
-
-  res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": API_KEY
-    },
-    body: requestBody
+  const requestBody = JSON.stringify({
+    contents: [{ parts: [{ text: prompt }] }],
+    generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
   });
 
-  if (res.ok) break;
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const model = MODELS[Math.min(Math.floor((attempt - 1) / 2), MODELS.length - 1)];
+    const url = [
+      "https://",
+      "generativelanguage",
+      ".googleapis.com",
+      `/v1beta/models/${model}:generateContent`
+    ].join("");
 
-  if ((res.status === 503 || res.status === 429 || res.status === 404) && attempt < 6) {
-    const waitSec = attempt * 10;
-    console.log(`Model ${model} unavailable (${res.status}), retrying in ${waitSec}s (attempt ${attempt}/6)...`);
-    await new Promise(r => setTimeout(r, waitSec * 1000));
-    continue;
+    const res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": API_KEY
+      },
+      body: requestBody
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text);
+    }
+
+    if ((res.status === 503 || res.status === 429 || res.status === 404) && attempt < 6) {
+      const waitSec = attempt * 10;
+      console.log(`[${idea}] Model ${model} busy (${res.status}), retrying in ${waitSec}s...`);
+      await new Promise(r => setTimeout(r, waitSec * 1000));
+      continue;
+    }
+
+    throw new Error(`Gemini API failed for "${idea}": ${res.status} ${await res.text()}`);
   }
-
-  throw new Error(`Gemini API failed: ${res.status} ${await res.text()}`);
 }
 
-const data = await res.json();
-const rawJson = data.candidates?.[0]?.content?.parts?.[0]?.text;
-const game = JSON.parse(rawJson);
+for (const idea of ideas) {
+  console.log(`Generating: ${idea}...`);
+  const game = await generateOneGame(idea);
+  const safeId = game.id.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  const gameDir = path.join("games", safeId);
+  fs.mkdirSync(gameDir, { recursive: true });
 
-const safeId = game.id.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
-const gameDir = path.join("games", safeId);
-fs.mkdirSync(gameDir, { recursive: true });
+  fs.writeFileSync(path.join(gameDir, "index.html"), game.indexHtml, "utf8");
+  fs.writeFileSync(path.join(gameDir, "style.css"), game.styleCss, "utf8");
+  fs.writeFileSync(path.join(gameDir, "game.js"), game.gameJs, "utf8");
+  fs.writeFileSync(path.join(gameDir, "favicon.svg"), game.faviconSvg, "utf8");
 
-fs.writeFileSync(path.join(gameDir, "index.html"), game.indexHtml, "utf8");
-fs.writeFileSync(path.join(gameDir, "style.css"), game.styleCss, "utf8");
-fs.writeFileSync(path.join(gameDir, "game.js"), game.gameJs, "utf8");
-fs.writeFileSync(path.join(gameDir, "favicon.svg"), game.faviconSvg, "utf8");
-
-let gamesFile = fs.readFileSync("js/games.js", "utf8");
-if (!gamesFile.includes(`id: "${safeId}"`)) {
-  const newEntry = `  ,{
+  let gamesFile = fs.readFileSync("js/games.js", "utf8");
+  if (!gamesFile.includes(`id: "${safeId}"`)) {
+    const newEntry = `  ,{
     id: "${safeId}",
     title: ${JSON.stringify(game.title)},
     category: ${JSON.stringify(CATEGORY)},
@@ -86,8 +91,10 @@ if (!gamesFile.includes(`id: "${safeId}"`)) {
     url: "games/${safeId}/index.html",
     description: ${JSON.stringify(game.description)}
   }\n];`;
-  gamesFile = gamesFile.replace(/\n\];\s*$/, `\n${newEntry}\n`);
-  fs.writeFileSync("js/games.js", gamesFile, "utf8");
-}
+    gamesFile = gamesFile.replace(/\n\];\s*$/, `\n${newEntry}\n`);
+    fs.writeFileSync("js/games.js", gamesFile, "utf8");
+  }
 
-console.log(`Built and registered new game: ${game.title} (${safeId})`);
+  console.log(`Built and registered: ${game.title} (${safeId})`);
+  if (ideas.length > 1) await new Promise(r => setTimeout(r, 4000));
+}
