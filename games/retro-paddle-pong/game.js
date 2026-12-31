@@ -103,6 +103,8 @@ let upPressed = false;
 let downPressed = false;
 
 window.addEventListener('keydown', (e) => {
+    e.preventDefault();
+  }
   initAudio();
   if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') upPressed = true;
   if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') downPressed = true;
