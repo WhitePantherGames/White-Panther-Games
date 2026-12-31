@@ -88,6 +88,11 @@ for (const idea of ideas) {
 game.faviconSvg = (game.faviconSvg || "").replace(/xmlns=["'][^"']*["']/i, 'xmlns="http://www.w3.org/2000/svg"');
 
   fs.mkdirSync(gameDir, { recursive: true });
+  let finalHtml = game.indexHtml || "";
+  if (!finalHtml.includes("js/sfx.js")) {
+    finalHtml = finalHtml.replace(/<\/body>/i, '  <script src="../../js/sfx.js"></script>\n</body>');
+  }
+  fs.writeFileSync(path.join(gameDir, "index.html"), finalHtml, "utf8");
 
   fs.writeFileSync(path.join(gameDir, "index.html"), game.indexHtml, "utf8");
   fs.writeFileSync(path.join(gameDir, "style.css"), game.styleCss, "utf8");
