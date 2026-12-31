@@ -1,42 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang=""en"">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Lights Out Neon Circuit - White Panther Games</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Lights Out Neon Circuit - White Panther Games</title>
+  <link rel=""stylesheet"" href=""./style.css"">
 </head>
 <body>
+  <div id=""game-container"">
     <header>
-        <a href="../../index.html" id="back-link">← White Panther Games</a>
-        <div class="header-controls">
-            <button id="mute-btn" aria-label="Mute Sound">🔊</button>
-        </div>
+      <a href=""../../index.html"">← White Panther Games</a>
+      <div id=""hud">
+        <span>Level: <strong id=""level-val"">1</strong></span>
+        <span>Moves: <strong id=""moves-val"">0</strong></span>
+        <span>Best: <strong id=""best-val"">0</strong></span>
+        <button id=""mute-btn"" aria-label=""Mute Sound"">🔊</button>
+      </div>
     </header>
-
+    
     <main>
-        <div id="game-container">
-            <div id="hud">
-                <div class="hud-item">Level: <span id="level-val">1</span></div>
-                <div class="hud-item">Moves: <span id="moves-val">0</span></div>
-                <div class="hud-item">Best: <span id="best-val">0</span></div>
-            </div>
-
-            <div id="board-wrapper">
-                <canvas id="game-canvas"></canvas>
-                <div id="overlay">
-                    <h1 id="overlay-title">NEON CIRCUIT</h1>
-                    <p id="overlay-desc">Extinguish all the glowing nodes!</p>
-                    <button id="start-btn" class="neon-btn">START GRID</button>
-                </div>
-            </div>
-
-            <div id="touch-instructions">
-                Tap nodes to toggle state. Adjacent nodes flip too!
-            </div>
+      <div id=""canvas-wrapper">
+        <canvas id=""gameCanvas"" width=""400"" height=""400""></canvas>
+        <div id=""overlay"" class=""overlay"">
+          <h1 id=""overlay-title"">NEON CIRCUIT</h1>
+          <p id=""overlay-desc"">Turn off all glowing nodes to complete the circuit!</p>
+          <button id=""start-btn"" class=""btn"">START GAME</button>
         </div>
+      </div>
     </main>
-
-    <script src="./game.js"></script>
+    
+    <div id=""controls-hint">
+      <p>Click or tap adjacent nodes to toggle their state. Complete levels to increase grid difficulty!</p>
+    </div>
+  </div>
+  <script src=""./game.js""></script>
 </body>
 </html>

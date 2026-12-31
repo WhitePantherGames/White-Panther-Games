@@ -363,4 +363,13 @@ const GAMES = [
     url: "games/hexa-number-me/index.html",
     description: "Combine matching hexagonal numbers to reach higher sums in this addictive puzzle challenge."
   }
+  ,{
+    id: "hexa-number-merge",
+    title: "Hexa Number Merge",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/hexa-number-merge/favicon.svg",
+    url: "games/hexa-number-merge/index.html",
+    description: "Merge matching hexagonal numbered tiles on a grid to create higher numbers before running out of space."
+  }
 ];

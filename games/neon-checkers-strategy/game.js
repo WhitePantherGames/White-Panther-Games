@@ -1,29 +1,17 @@
-const canvas = document.getElementById('game-canvas');
+const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const scoreEl = document.getElementById('score');
-const bestScoreEl = document.getElementById('best-score');
-const statusBar = document.getElementById('status-bar');
+
+const turnDisplay = document.getElementById('turn-display');
+const scoreDisplay = document.getElementById('score-display');
+const bestDisplay = document.getElementById('best-display');
 const overlay = document.getElementById('overlay');
+const overlayTitle = document.getElementById('overlay-title');
+const overlayDesc = document.getElementById('overlay-desc');
 const startBtn = document.getElementById('start-btn');
-const resetBtn = document.getElementById('reset-btn');
 const muteBtn = document.getElementById('mute-btn');
 
 let audioCtx = null;
 let isMuted = false;
-let score = parseInt(localStorage.getItem('neon_checkers_wins') || '0', 10);
-let bestScore = parseInt(localStorage.getItem('neon_checkers_best') || '0', 10);
-
-scoreEl.textContent = score;
-bestScoreEl.textContent = bestScore;
-
-// Game State
-const BOARD_SIZE = 8;
-let TILE_SIZE = canvas.width / BOARD_SIZE;
-let board = [];
-let turn = 'player'; // 'player' (cyan) or 'ai' (pink)
-let selectedPiece = null;
-let validMoves = [];
-let gameState = 'start'; // 'start', 'playing', 'gameover'
 
 function initAudio() {
   if (!audioCtx) {
@@ -36,377 +24,429 @@ function initAudio() {
 
 function playSound(type) {
   if (isMuted || !audioCtx) return;
-  
+
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.connect(gain);
   gain.connect(audioCtx.destination);
-  
+
   const now = audioCtx.currentTime;
-  
+
   if (type === 'select') {
     osc.type = 'sine';
     osc.frequency.setValueAtTime(440, now);
-    osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+    osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
     gain.gain.setValueAtTime(0.1, now);
-    gain.gain.linearRampToValueAtTime(0, now + 0.1);
+    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
     osc.start(now);
-    osc.stop(now + 0.1);
+    osc.stop(now + 0.08);
   } else if (type === 'move') {
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(300, now);
-    osc.frequency.exponentialRampToValueAtTime(600, now + 0.15);
+    osc.frequency.exponentialRampToValueAtTime(600, now + 0.12);
     gain.gain.setValueAtTime(0.15, now);
-    gain.gain.linearRampToValueAtTime(0, now + 0.15);
+    gain.gain.linearRampToValueAtTime(0.01, now + 0.12);
     osc.start(now);
-    osc.stop(now + 0.15);
+    osc.stop(now + 0.12);
   } else if (type === 'jump') {
     osc.type = 'square';
-    osc.frequency.setValueAtTime(200, now);
-    osc.frequency.exponentialRampToValueAtTime(800, now + 0.2);
-    gain.gain.setValueAtTime(0.15, now);
-    gain.gain.linearRampToValueAtTime(0, now + 0.2);
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.setValueAtTime(659.25, now + 0.06);
+    osc.frequency.setValueAtTime(783.99, now + 0.12);
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
     osc.start(now);
     osc.stop(now + 0.2);
   } else if (type === 'win') {
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(523.25, now); // C5
-    osc.frequency.setValueAtTime(659.25, now + 0.15); // E5
-    osc.frequency.setValueAtTime(783.99, now + 0.3); // G5
-    gain.gain.setValueAtTime(0.15, now);
-    gain.gain.linearRampToValueAtTime(0, now + 0.5);
-    osc.start(now);
-    osc.stop(now + 0.5);
-  } else if (type === 'lose') {
+    const notes = [440, 554.37, 659.25, 880];
+    notes.forEach((freq, idx) => {
+      const noteOsc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+      noteOsc.connect(noteGain);
+      noteGain.connect(audioCtx.destination);
+      noteOsc.frequency.value = freq;
+      noteGain.gain.setValueAtTime(0.15, now + idx * 0.1);
+      noteGain.gain.linearRampToValueAtTime(0.01, now + idx * 0.1 + 0.15);
+      noteOsc.start(now + idx * 0.1);
+      noteOsc.stop(now + idx * 0.1 + 0.15);
+    });
+  } else if (type === 'gameover') {
     osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(300, now);
-    osc.frequency.linearRampToValueAtTime(120, now + 0.4);
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.4);
     gain.gain.setValueAtTime(0.2, now);
-    gain.gain.linearRampToValueAtTime(0, now + 0.4);
+    gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
     osc.start(now);
     osc.stop(now + 0.4);
   }
 }
-
-function initBoard() {
-  board = [];
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    board[r] = [];
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if ((r + c) % 2 === 1) {
-        if (r < 3) {
-          board[r][c] = { player: 'ai', king: false };
-        } else if (r > 4) {
-          board[r][c] = { player: 'player', king: false };
-        } else {
-          board[r][c] = null;
-        }
-      } else {
-        board[r][c] = null;
-      }
-    }
-  }
-}
-
-function startGame() {
-  initAudio();
-  initBoard();
-  turn = 'player';
-  selectedPiece = null;
-  validMoves = [];
-  gameState = 'playing';
-  overlay.classList.add('hidden');
-  statusBar.textContent = "Your Turn (Cyan)";
-  statusBar.style.color = "var(--accent-cyan)";
-  draw();
-}
-
-function countPieces(player) {
-  let count = 0;
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if (board[r][c] && board[r][c].player === player) count++;
-    }
-  }
-  return count;
-}
-
-function getValidMoves(r, c) {
-  const piece = board[r][c];
-  if (!piece) return [];
-  
-  let moves = [];
-  let directions = [];
-  
-  if (piece.player === 'player' || piece.king) {
-    directions.push([-1, -1], [-1, 1]);
-  }
-  if (piece.player === 'ai' || piece.king) {
-    directions.push([1, -1], [1, 1]);
-  }
-  
-  for (let [dr, dc] of directions) {
-    let nr = r + dr;
-    let nc = c + dc;
-    if (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE) {
-      if (!board[nr][nc]) {
-        moves.push({ r: nr, c: nc, type: 'step' });
-      } else if (board[nr][nc].player !== piece.player) {
-        let nnr = nr + dr;
-        let nnc = nc + dc;
-        if (nnr >= 0 && nnr < BOARD_SIZE && nnc >= 0 && nnc < BOARD_SIZE && !board[nnr][nnc]) {
-          moves.push({ r: nnr, c: nc, type: 'jump', jumpedR: nr, jumpedC: nc });
-        }
-      }
-    }
-  }
-  return moves;
-}
-
-function hasAnyValidMoves(player) {
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if (board[r][c] && board[r][c].player === player) {
-        if (getValidMoves(r, c).length > 0) return true;
-      }
-    }
-  }
-  return false;
-}
-
-function checkGameOver() {
-  let pCount = countPieces('player');
-  let aCount = countPieces('ai');
-  
-  if (pCount === 0 || !hasAnyValidMoves('player')) {
-    endGame('ai');
-    return true;
-  }
-  if (aCount === 0 || !hasAnyValidMoves('ai')) {
-    endGame('player');
-    return true;
-  }
-  return false;
-}
-
-function endGame(winner) {
-  gameState = 'gameover';
-  overlay.classList.remove('hidden');
-  const modal = overlay.querySelector('.modal');
-  
-  if (winner === 'player') {
-    playSound('win');
-    score++;
-    if (score > bestScore) {
-      bestScore = score;
-      localStorage.setItem('neon_checkers_best', bestScore);
-    }
-    localStorage.setItem('neon_checkers_wins', score);
-    scoreEl.textContent = score;
-    bestScoreEl.textContent = bestScore;
-    modal.querySelector('h2').textContent = "Victory!";
-    modal.querySelector('p').textContent = "You completely dominated the cyber grid.";
-    statusBar.textContent = "Victory!";
-  } else {
-    playSound('lose');
-    modal.querySelector('h2').textContent = "Defeat";
-    modal.querySelector('p').textContent = "The AI outsmarted your defenses. Try again!";
-    statusBar.textContent = "Defeat";
-  }
-  startBtn.textContent = "Play Again";
-}
-
-function makeMove(fromR, fromC, move) {
-  let piece = board[fromR][fromC];
-  board[fromR][fromC] = null;
-  board[move.r][move.c] = piece;
-  
-  if (move.type === 'jump') {
-    board[move.jumpedR][move.jumpedC] = null;
-    playSound('jump');
-  } else {
-    playSound('move');
-  }
-  
-  // King promotion
-  if (piece.player === 'player' && move.r === 0) piece.king = true;
-  if (piece.player === 'ai' && move.r === BOARD_SIZE - 1) piece.king = true;
-  
-  selectedPiece = null;
-  validMoves = [];
-  
-  if (!checkGameOver()) {
-    turn = turn === 'player' ? 'ai' : 'player';
-    if (turn === 'ai') {
-      statusBar.textContent = "AI Thinking...";
-      statusBar.style.color = "var(--accent-pink)";
-      setTimeout(aiTurn, 600);
-    } else {
-      statusBar.textContent = "Your Turn (Cyan)";
-      statusBar.style.color = "var(--accent-cyan)";
-    }
-  }
-}
-
-function aiTurn() {
-  if (gameState !== 'playing') return;
-  
-  let allMoves = [];
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      if (board[r][c] && board[r][c].player === 'ai') {
-        let moves = getValidMoves(r, c);
-        for (let m of moves) {
-          allMoves.push({ fromR: r, fromC: c, move: m });
-        }
-      }
-    }
-  }
-  
-  if (allMoves.length === 0) {
-    checkGameOver();
-    return;
-  }
-  
-  // Prioritize jumps
-  let jumpMoves = allMoves.filter(m => m.move.type === 'jump');
-  let chosen;
-  if (jumpMoves.length > 0) {
-    chosen = jumpMoves[Math.floor(Math.random() * jumpMoves.length)];
-  } else {
-    chosen = allMoves[Math.floor(Math.random() * allMoves.length)];
-  }
-  
-  makeMove(chosen.fromR, chosen.fromC, chosen.move);
-  draw();
-}
-
-function getCanvasCoord(e) {
-  const rect = canvas.getBoundingClientRect();
-  const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-  const clientY = e.clientY || (e.touches && e.touches[0].clientY);
-  const x = clientX - rect.left;
-  const y = clientY - rect.top;
-  const c = Math.floor(x / TILE_SIZE);
-  const r = Math.floor(y / TILE_SIZE);
-  return { r, c };
-}
-
-canvas.addEventListener('click', (e) => {
-  if (gameState !== 'playing' || turn !== 'player') return;
-  
-  const { r, c } = getCanvasCoord(e);
-  if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return;
-  
-  // Check if clicking a valid move target
-  let clickedMove = validMoves.find(m => m.r === r && m.c === c);
-  if (clickedMove && selectedPiece) {
-    makeMove(selectedPiece.r, selectedPiece.c, clickedMove);
-    draw();
-    return;
-  }
-  
-  // Select piece
-  if (board[r][c] && board[r][c].player === 'player') {
-    selectedPiece = { r, c };
-    validMoves = getValidMoves(r, c);
-    playSound('select');
-    draw();
-  } else {
-    selectedPiece = null;
-    validMoves = [];
-    draw();
-  }
-});
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      const x = c * TILE_SIZE;
-      const y = r * TILE_SIZE;
-      
-      // Draw Tile
-      if ((r + c) % 2 === 0) {
-        ctx.fillStyle = '#0f172a';
-      } else {
-        ctx.fillStyle = '#1e293b';
-      }
-      ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
-      
-      // Highlight selected piece
-      if (selectedPiece && selectedPiece.r === r && selectedPiece.c === c) {
-        ctx.strokeStyle = '#38bdf8';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(x + 2, y + 2, TILE_SIZE - 4, TILE_SIZE - 4);
-      }
-    }
-  }
-  
-  // Highlight valid moves
-  for (let vm of validMoves) {
-    const x = vm.c * TILE_SIZE;
-    const y = vm.r * TILE_SIZE;
-    ctx.fillStyle = 'rgba(34, 197, 94, 0.4)';
-    ctx.beginPath();
-    ctx.arc(x + TILE_SIZE / 2, y + TILE_SIZE / 2, TILE_SIZE / 4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  
-  // Draw pieces
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      const piece = board[r][c];
-      if (piece) {
-        const x = c * TILE_SIZE + TILE_SIZE / 2;
-        const y = r * TILE_SIZE + TILE_SIZE / 2;
-        const radius = TILE_SIZE * 0.38;
-        
-        ctx.save();
-        ctx.shadowBlur = 10;
-        if (piece.player === 'player') {
-          ctx.shadowColor = '#38bdf8';
-          ctx.fillStyle = '#0284c7';
-          ctx.strokeStyle = '#38bdf8';
-        } else {
-          ctx.shadowColor = '#ec4899';
-          ctx.fillStyle = '#be185d';
-          ctx.strokeStyle = '#ec4899';
-        }
-        
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        
-        if (piece.king) {
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = `${TILE_SIZE * 0.4}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText('★', x, y);
-        }
-        ctx.restore();
-      }
-    }
-  }
-}
-
-startBtn.addEventListener('click', startGame);
-resetBtn.addEventListener('click', startGame);
 
 muteBtn.addEventListener('click', () => {
   isMuted = !isMuted;
   muteBtn.textContent = isMuted ? '🔇' : '🔊';
 });
 
-window.addEventListener('resize', () => {
-  // Responsive sizing if needed
-  draw();
+const BOARD_SIZE = 8;
+let tileSize = canvas.width / BOARD_SIZE;
+let board = [];
+let turn = 'W'; // 'W' = White (Player), 'R' = Red (AI)
+let selectedPiece = null;
+let validMoves = [];
+let score = 0;
+let bestScore = parseInt(localStorage.getItem('neon_checkers_best') || '0', 10);
+let gameState = 'START'; // START, PLAYING, GAMEOVER
+
+bestDisplay.textContent = bestScore;
+
+function createInitialBoard() {
+  let newBoard = [];
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    newBoard[r] = [];
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      if ((r + c) % 2 === 1) {
+        if (r < 3) {
+          newBoard[r][c] = { player: 'R', king: false };
+        } else if (r > 4) {
+          newBoard[r][c] = { player: 'W', king: false };
+        } else {
+          newBoard[r][c] = null;
+        }
+      } else {
+        newBoard[r][c] = null;
+      }
+    }
+  }
+  return newBoard;
+}
+
+function startGame() {
+  initAudio();
+  board = createInitialBoard();
+  turn = 'W';
+  selectedPiece = null;
+  validMoves = [];
+  score = 0;
+  scoreDisplay.textContent = score;
+  gameState = 'PLAYING';
+  overlay.style.display = 'none';
+  playSound('select');
+  loop();
+}
+
+startBtn.addEventListener('click', startGame);
+
+function getValidMoves(r, c, currentBoard) {
+  let piece = currentBoard[r][c];
+  if (!piece) return [];
+
+  let moves = [];
+  let directions = [];
+
+  if (piece.player === 'W' || piece.king) {
+    directions.push([-1, -1], [-1, 1]);
+  }
+  if (piece.player === 'R' || piece.king) {
+    directions.push([1, -1], [1, 1]);
+  }
+
+  let jumps = [];
+  let steps = [];
+
+  for (let [dr, dc] of directions) {
+    let nr = r + dr;
+    let nc = c + dc;
+    if (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE) {
+      if (currentBoard[nr][nc] === null) {
+        steps.push({ r: nr, c: nc, jump: false });
+      } else if (currentBoard[nr][nc].player !== piece.player) {
+        let nnr = nr + dr;
+        let nnc = nc + dc;
+        if (nnr >= 0 && nnr < BOARD_SIZE && nnc >= 0 && nnc < BOARD_SIZE && currentBoard[nnr][nnc] === null) {
+          jumps.push({ r: nnr, c: nnc, jump: true, captured: { r: nr, c: nc } });
+        }
+      }
+    }
+  }
+
+  // Checkers rule: if jumps are available, mandatory jump is enforced for standard play (simplified here by prioritizing jumps if any exist across the board)
+  return jumps.length > 0 ? jumps : steps;
+}
+
+function getAllValidMovesForPlayer(player, currentBoard) {
+  let allMoves = [];
+  let hasJumps = false;
+
+  // First pass to check if any jumps exist
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      if (currentBoard[r][c] && currentBoard[r][c].player === player) {
+        let moves = getValidMoves(r, c, currentBoard);
+        let jumpMoves = moves.filter(m => m.jump);
+        if (jumpMoves.length > 0) hasJumps = true;
+      }
+    }
+  }
+
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      if (currentBoard[r][c] && currentBoard[r][c].player === player) {
+        let moves = getValidMoves(r, c, currentBoard);
+        if (hasJumps) {
+          moves = moves.filter(m => m.jump);
+        }
+        if (moves.length > 0) {
+          allMoves.push({ r, c, moves });
+        }
+      }
+    }
+  }
+  return allMoves;
+}
+
+function checkGameOver() {
+  let whiteMoves = getAllValidMovesForPlayer('W', board);
+  let redMoves = getAllValidMovesForPlayer('R', board);
+
+  let whitePieces = 0;
+  let redPieces = 0;
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      if (board[r][c]) {
+        if (board[r][c].player === 'W') whitePieces++;
+        else redPieces++;
+      }
+    }
+  }
+
+  if (whitePieces === 0 || whiteMoves.length === 0) {
+    endGame('R');
+    return true;
+  }
+  if (redPieces === 0 || redMoves.length === 0) {
+    endGame('W');
+    return true;
+  }
+  return false;
+}
+
+function endGame(winner) {
+  gameState = 'GAMEOVER';
+  overlay.style.display = 'flex';
+  if (winner === 'W') {
+    overlayTitle.textContent = 'VICTORY!';
+    overlayTitle.className = 'neon-title neon-green';
+    overlayDesc.textContent = `You dominated the board! Final Score: ${score}`;
+    playSound('win');
+    if (score > bestScore) {
+      bestScore = score;
+      localStorage.setItem('neon_checkers_best', bestScore);
+      bestDisplay.textContent = bestScore;
+    }
+  } else {
+    overlayTitle.textContent = 'DEFEAT';
+    overlayTitle.className = 'neon-title neon-pink';
+    overlayDesc.textContent = 'The AI outsmarted your strategy!';
+    playSound('gameover');
+  }
+  startBtn.textContent = 'PLAY AGAIN';
+}
+
+canvas.addEventListener('click', (e) => {
+  if (gameState !== 'PLAYING' || turn !== 'W') return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  const c = Math.floor(x / tileSize);
+  const r = Math.floor(y / tileSize);
+
+  if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return;
+
+  // Check if clicking valid move destination
+  let clickedMove = validMoves.find(m => m.r === r && m.c === c);
+  if (clickedMove) {
+    executeMove(selectedPiece.r, selectedPiece.c, clickedMove);
+    selectedPiece = null;
+    validMoves = [];
+
+    if (!checkGameOver()) {
+      turn = 'R';
+      turnDisplay.textContent = 'AI...';
+      turnDisplay.className = 'neon-pink';
+      setTimeout(aiTurn, 600);
+    }
+    return;
+  }
+
+  // Select piece
+  if (board[r][c] && board[r][c].player === 'W') {
+    let allPlayerMoves = getAllValidMovesForPlayer('W', board);
+    let hasValid = allPlayerMoves.some(m => m.r === r && m.c === c);
+    if (hasValid) {
+      selectedPiece = { r, c };
+      let pieceMovesMap = allPlayerMoves.find(m => m.r === r && m.c === c);
+      validMoves = pieceMovesMap ? pieceMovesMap.moves : [];
+      playSound('select');
+    } else {
+      selectedPiece = null;
+      validMoves = [];
+    }
+  } else {
+    selectedPiece = null;
+    validMoves = [];
+  }
 });
 
-// Initial draw preview
-initBoard();
-draw();
+function executeMove(fromR, fromC, move) {
+  let piece = board[fromR][fromC];
+  board[move.r][move.c] = piece;
+  board[fromR][fromC] = null;
+
+  if (move.jump) {
+    board[move.captured.r][move.captured.c] = null;
+    score += 20;
+    playSound('jump');
+  } else {
+    score += 5;
+    playSound('move');
+  }
+
+  // King promotion
+  if (piece.player === 'W' && move.r === 0) {
+    piece.king = true;
+    score += 50;
+  }
+  if (piece.player === 'R' && move.r === BOARD_SIZE - 1) {
+    piece.king = true;
+  }
+
+  scoreDisplay.textContent = score;
+}
+
+function aiTurn() {
+  if (gameState !== 'PLAYING') return;
+
+  let aiMoves = getAllValidMovesForPlayer('R', board);
+  if (aiMoves.length === 0) {
+    checkGameOver();
+    return;
+  }
+
+  // AI Logic: Prefer jumps, then random valid move
+  let allJumps = [];
+  aiMoves.forEach(item => {
+    item.moves.forEach(m => {
+      if (m.jump) allJumps.push({ r: item.r, c: item.c, move: m });
+    });
+  });
+
+  let chosenMove;
+  if (allJumps.length > 0) {
+    let randJump = allJumps[Math.floor(Math.random() * allJumps.length)];
+    executeMove(randJump.r, randJump.c, randJump.move);
+  } else {
+    let randPiece = aiMoves[Math.floor(Math.random() * aiMoves.length)];
+    let randMove = randPiece.moves[Math.floor(Math.random() * randPiece.moves.length)];
+    executeMove(randPiece.r, randPiece.c, randMove);
+  }
+
+  if (!checkGameOver()) {
+    turn = 'W';
+    turnDisplay.textContent = 'White';
+    turnDisplay.className = 'neon-cyan';
+  }
+}
+
+function render() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw board squares
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      if ((r + c) % 2 === 0) {
+        ctx.fillStyle = '#0f172a';
+      } else {
+        ctx.fillStyle = '#1e293b';
+      } 
+      ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+
+      // Subtle grid accent
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(c * tileSize, r * tileSize, tileSize, tileSize);
+    }
+  }
+
+  // Highlight selected piece
+  if (selectedPiece) {
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+    ctx.fillRect(selectedPiece.c * tileSize, selectedPiece.r * tileSize, tileSize, tileSize);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(selectedPiece.c * tileSize, selectedPiece.r * tileSize, tileSize, tileSize);
+  }
+
+  // Highlight valid moves
+  validMoves.forEach(m => {
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.4)';
+    ctx.beginPath();
+    ctx.arc((m.c + 0.5) * tileSize, (m.r + 0.5) * tileSize, tileSize * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  // Draw pieces
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      let piece = board[r][c];
+      if (piece) {
+        let cx = (c + 0.5) * tileSize;
+        let cy = (r + 0.5) * tileSize;
+        let radius = tileSize * 0.38;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        if (piece.player === 'W') {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.shadowColor = '#38bdf8';
+          ctx.shadowBlur = 10;
+        } else {
+          ctx.fillStyle = '#f43f5e';
+          ctx.shadowColor = '#f43f5e';
+          ctx.shadowBlur = 10;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0; // reset shadow
+
+        // Inner core
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.65, 0, Math.PI * 2);
+        ctx.fillStyle = piece.player === 'W' ? '#38bdf8' : '#9f1239';
+        ctx.fill();
+
+        // King crown symbol
+        if (piece.king) {
+          ctx.fillStyle = '#facc15';
+          ctx.font = `${tileSize * 0.4}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('👑', cx, cy);
+        }
+      }
+    }
+  }
+}
+
+function loop() {
+  render();
+  if (gameState === 'PLAYING') {
+    requestAnimationFrame(loop);
+  }
+}
+
+// Initial render preview
+board = createInitialBoard();
+render();

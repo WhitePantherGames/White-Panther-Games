@@ -10,36 +10,50 @@
     <div class=""game-container"">
         <header class=""game-header"">
             <a href=""../../index.html"" class=""back-link"">&larr; White Panther Games</a>
-            <button id=""mute-btn"" aria-label=""Toggle Sound"">🔊</button>
+            <button id=""mute-btn"" aria-label=""Mute Sound"">🔊</button>
         </header>
         
-        <div class=""score-board"">
-            <div class=""score-box"">
-                <span class=""label"">Score</span>
-                <span id=""score-val"" class=""value"">0</span>
+        <div class=""game-card"">
+            <h1>Neon Block Fit Grid</h1>
+            <div class=""hud"">
+                <div class=""stat-box"">Score: <span id=""score-val"">0</span></div>
+                <div class=""stat-box"">Best: <span id=""best-val"">0</span></div>
             </div>
-            <div class=""score-box"">
-                <span class=""label"">Best</span>
-                <span id=""best-val"" class=""value"">0</span>
+
+            <div class=""canvas-wrapper"">
+                <canvas id=""gameCanvas"" width=""320"" height=""320""></canvas>
+                
+                <div id=""overlay"" class=""overlay"">
+                    <h2 id=""overlay-title"">Neon Block Fit</h2>
+                    <p id=""overlay-desc"">Drag or use arrow keys to place neon blocks. Clear lines for high scores!</p>
+                    <button id=""start-btn"" class=""neon-btn"">Play Game</button>
+                </div>
             </div>
-        </div>
 
-        <div class=""canvas-wrapper"">
-            <canvas id=""gameCanvas"" width=""400"" height=""400""></canvas>
-            <div id=""overlay"" class=""overlay"">
-                <h1 id=""overlay-title"">NEON FIT</h1>
-                <p id=""overlay-desc"">Drag or select blocks to fill the grid!</p>
-                <button id=""start-btn"" class=""neon-btn"">PLAY GAME</button>
+            <div class=""tray-container"">
+                <div id=""piece-tray"" class=""piece-tray">
+                    <!-- Generated dynamically -->
+                </div>
             </div>
-        </div>
 
-        <div id=""tray-container"" class=""tray-container">
-            <!-- Blocks generated dynamically -->
-        </div>
+            <div class=""controls-hint"">
+                <span>Use Arrow/WASD to move, Space/Enter to place, R to rotate</span>
+            </div>
 
-        <div class=""controls-hint"">
-            <span>Desktop: Click & Drag pieces</span>
-            <span>Mobile: Touch & Drag to place</span>
+            <div class=""mobile-controls"">
+                <div class=""d-pad"">
+                    <button id=""btn-up"" class=""ctrl-btn"">&uarr;</button>
+                    <div class=""d-row"">
+                        <button id=""btn-left"" class=""ctrl-btn"">&larr;</button>
+                        <button id=""btn-rot"" class=""ctrl-btn action-btn"">&#8635;</button>
+                        <button id=""btn-right"" class=""ctrl-btn"">&rarr;</button>
+                    </div>
+                    <button id=""btn-down"" class=""ctrl-btn"">&darr;</button>
+                </div>
+                <div class=""action-pad"">
+                    <button id=""btn-drop"" class=""ctrl-btn drop-btn"">PLACE</button>
+                </div>
+            </div>
         </div>
     </div>
     <script src=""./game.js""></script>

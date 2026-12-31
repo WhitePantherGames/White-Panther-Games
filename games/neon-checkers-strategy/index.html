@@ -2,44 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Neon Checkers Strategy - White Panther Games</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id="game-container">
-    <header>
-      <a href="../../index.html" id="back-link">← White Panther Games</a>
-      <div id="controls-hud">
-        <button id="mute-btn" title="Toggle Sound">🔊</button>
-      </div>
-    </header>
+  <header class="game-header">
+    <a href="../../index.html" class="back-link">← White Panther Games</a>
+    <div class="header-right">
+      <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
+    </div>
+  </header>
 
-    <main>
-      <div id="hud">
-        <div class="score-box">Wins: <span id="score">0</span></div>
-        <div class="score-box">Best Streak: <span id="best-score">0</span></div>
-      </div>
-
-      <div id="status-bar">Your Turn (Cyan)</div>
-
-      <div id="board-wrapper">
-        <canvas id="game-canvas" width="480" height="480"></canvas>
+  <main class="game-main">
+    <div class="game-card">
+      <div class="hud">
+        <div class="hud-item"><span>Turn:</span> <span id="turn-display" class="neon-cyan">White</span></div>
+        <div class="hud-item"><span>Score:</span> <span id="score-display" class="neon-green">0</span></div>
+        <div class="hud-item"><span>Best:</span> <span id="best-display" class="neon-pink">0</span></div>
       </div>
 
-      <div id="mobile-controls">
-        <button id="reset-btn" class="control-btn">Restart Game</button>
+      <div class="canvas-container">
+        <canvas id="gameCanvas" width="480" height="480"></canvas>
+        <div id="overlay" class="overlay">
+          <h1 id="overlay-title" class="neon-title">NEON CHECKERS</h1>
+          <p id="overlay-desc">Capture all enemy pieces or block them from moving!</p>
+          <button id="start-btn" class="neon-btn">START GAME</button>
+        </div>
       </div>
-    </main>
 
-    <div id="overlay" class="overlay">
-      <div class="modal">
-        <h2>Neon Checkers</h2>
-        <p>Capture all enemy pink pieces or block them so they cannot move. Double click or tap a selected piece to see valid glowing green moves.</p>
-        <button id="start-btn" class="primary-btn">Initialize Game</button>
+      <div class="controls-hint">
+        <p>Tap piece to select, tap highlighted green dot to move.</p>
       </div>
     </div>
-  </div>
+  </main>
+
   <script src="./game.js"></script>
 </body>
 </html>

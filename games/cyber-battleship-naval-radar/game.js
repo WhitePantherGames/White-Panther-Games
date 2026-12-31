@@ -1,430 +1,472 @@
+class SoundManager {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+  }
+
+  init() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  playTone(freq, type, duration, vol = 0.1) {
+    if (this.muted || !this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch(e) {}
+  }
+
+  shoot() {
+    if (this.muted || !this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(100, this.ctx.currentTime + 0.2);
+      gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.2);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.2);
+    } catch(e){}
+  }
+
+  hit() {
+    this.playTone(200, 'square', 0.15, 0.2);
+    setTimeout(() => this.playTone(100, 'square', 0.2, 0.2), 50);
+  }
+
+  score() {
+    this.playTone(440, 'sine', 0.1, 0.1);
+    setTimeout(() => this.playTone(880, 'sine', 0.2, 0.1), 100);
+  }
+
+  gameOver() {
+    if (this.muted || !this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(150, this.ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(40, this.ctx.currentTime + 0.6);
+      gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.6);
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.6);
+    } catch(e){}
+  }
+}
+
+const sounds = new SoundManager();
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 const scoreEl = document.getElementById('score-val');
-const ammoEl = document.getElementById('ammo-val');
 const bestEl = document.getElementById('best-val');
+const ammoEl = document.getElementById('ammo-val');
 const muteBtn = document.getElementById('mute-btn');
 const overlay = document.getElementById('overlay');
-const overlayContent = document.getElementById('overlay-content');
+const overlayTitle = document.getElementById('overlay-title');
+const overlayDesc = document.getElementById('overlay-desc');
 const startBtn = document.getElementById('start-btn');
-const touchFireBtn = document.getElementById('touch-fire-btn');
-const touchReloadBtn = document.getElementById('touch-reload-btn');
+const btnFire = document.getElementById('btn-fire');
 
 let score = 0;
 let bestScore = localStorage.getItem('cyber_battleship_best') || 0;
 bestEl.textContent = bestScore;
 
-let ammo = 5;
-const maxAmmo = 5;
-let isPlaying = false;
-let isMuted = false;
-let audioCtx = null;
-
+let ammo = 10;
+let gameState = 'IDLE'; // IDLE, PLAYING, GAMEOVER
 let radarAngle = 0;
-const gridCells = 8;
-const cellSize = canvas.width / gridCells;
 
-let enemies = [];
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+const radarRadius = 240;
+
+let targets = [];
+let projectiles = [];
+let particles = [];
 let explosions = [];
-let floatingTexts = [];
 
-let crosshair = {
-    x: canvas.width / 2,
-    y: canvas.height / 2,
-    active: true
-};
+let reticleX = centerX;
+let reticleY = centerY - 100;
 
-function initAudio() {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-}
+function spawnTarget() {
+  const angle = Math.random() * Math.PI * 2;
+  const dist = 80 + Math.random() * (radarRadius - 60);
+  const types = ['cruiser', 'destroyer', 'carrier', 'submarine'];
+  const type = types[Math.floor(Math.random() * types.length)];
+  
+  let radius = 15;
+  let speed = 0.002;
+  let health = 1;
 
-function playSound(type) {
-    if (isMuted || !audioCtx) return;
-    
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    
-    const now = audioCtx.currentTime;
-    
-    if (type === 'sonar') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(800, now);
-        osc.frequency.exponentialRampToValueAtTime(200, now + 0.3);
-        gain.gain.setValueAtTime(0.3, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
-        osc.start(now);
-        osc.stop(now + 0.3);
-    } else if (type === 'shoot') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(300, now);
-        osc.frequency.exponentialRampToValueAtTime(80, now + 0.2);
-        gain.gain.setValueAtTime(0.4, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
-        osc.start(now);
-        osc.stop(now + 0.2);
-    } else if (type === 'hit') {
-        osc.type = 'square';
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.setValueAtTime(400, now + 0.05);
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
-        osc.start(now);
-        osc.stop(now + 0.3);
-    } else if (type === 'miss') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(80, now);
-        osc.frequency.linearRampToValueAtTime(40, now + 0.2);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
-        osc.start(now);
-        osc.stop(now + 0.2);
-    } else if (type === 'gameover') {
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(200, now);
-        osc.frequency.linearRampToValueAtTime(50, now + 0.6);
-        gain.gain.setValueAtTime(0.5, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.6);
-        osc.start(now);
-        osc.stop(now + 0.6);
-    } else if (type === 'reload') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(400, now);
-        osc.frequency.exponentialRampToValueAtTime(900, now + 0.15);
-        gain.gain.setValueAtTime(0.2, now);
-        gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
-        osc.start(now);
-        osc.stop(now + 0.15);
-    }
-}
+  if (type === 'destroyer') { radius = 12; speed = 0.004; health = 1; }
+  else if (type === 'cruiser') { radius = 18; speed = 0.0015; health = 2; }
+  else if (type === 'carrier') { radius = 24; speed = 0.001; health = 3; }
+  else if (type === 'submarine') { radius = 10; speed = 0.003; health = 1; }
 
-class Enemy {
-    constructor() {
-        this.gridX = Math.floor(Math.random() * (gridCells - 2)) + 1;
-        this.gridY = Math.floor(Math.random() * (gridCells - 2)) + 1;
-        this.size = Math.floor(Math.random() * 2) + 2; // 2 or 3 cells long
-        this.orientation = Math.random() < 0.5 ? 'H' : 'V';
-        this.health = this.size;
-        this.revealedTimer = 0;
-    }
-    
-    getCoords() {
-        let coords = [];
-        for (let i = 0; i < this.size; i++) {
-            let cx = this.orientation === 'H' ? this.gridX + i : this.gridX;
-            let cy = this.orientation === 'V' ? this.gridY + i : this.gridY;
-            coords.push({x: cx, y: cy});
-        }
-        return coords;
-    }
-}
-
-function spawnEnemy() {
-    if (enemies.length >= 3) return;
-    let newEn;
-    let safe = false;
-    let attempts = 0;
-    while (!safe && attempts < 50) {
-        newEn = new Enemy();
-        safe = true;
-        let coords = newEn.getCoords();
-        for (let en of enemies) {
-            let existingCoords = en.getCoords();
-            for (let c1 of coords) {
-                for (let c2 of existingCoords) {
-                    if (c1.x === c2.x && c1.y === c2.y) safe = false;
-                }
-            }
-        }
-        attempts++;
-    }
-    if (safe) enemies.push(newEn);
+  targets.push({
+    angle: angle,
+    dist: dist,
+    type: type,
+    radius: radius,
+    speed: speed,
+    health: health,
+    maxHealth: health,
+    lastPing: 0
+  });
 }
 
 function startGame() {
-    initAudio();
-    playSound('sonar');
-    score = 0;
-    ammo = maxAmmo;
-    scoreEl.textContent = score;
-    ammoEl.textContent = ammo;
-    enemies = [];
-    explosions = [];
-    floatingTexts = [];
-    isPlaying = true;
-    overlay.style.opacity = '0';
-    setTimeout(() => { overlay.style.display = 'none'; }, 300);
-    
-    spawnEnemy();
-    spawnEnemy();
+  sounds.init();
+  score = 0;
+  ammo = 10;
+  scoreEl.textContent = score;
+  ammoEl.textContent = ammo;
+  targets = [];
+  projectiles = [];
+  particles = [];
+  explosions = [];
+  gameState = 'PLAYING';
+  overlay.style.display = 'none';
+
+  // Spawn initial targets
+  for (let i = 0; i < 4; i++) {
+    spawnTarget();
+  }
 }
 
 function gameOver() {
-    isPlaying = false;
-    playSound('gameover');
-    if (score > bestScore) {
-        bestScore = score;
-        localStorage.setItem('cyber_battleship_best', bestScore);
-        bestEl.textContent = bestScore;
-    }
-    overlayContent.innerHTML = `
-        <h1>CORE BREACHED</h1>
-        <p>Your tactical radar grid was overwhelmed.<br>Final Score: <strong>${score}</strong></p>
-        <button id="start-btn" onclick="startGame()">RE-INITIALIZE</button>
-    `;
-    overlay.style.display = 'flex';
-    setTimeout(() => { overlay.style.opacity = '1'; }, 10);
+  gameState = 'GAMEOVER';
+  sounds.gameOver();
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem('cyber_battleship_best', bestScore);
+    bestEl.textContent = bestScore;
+  }
+  overlayTitle.textContent = "RADAR COMPROMISED";
+  overlayDesc.innerHTML = `Final Score: ${score}<br>Too many enemy cyber ships breached perimeter!`;
+  startBtn.textContent = "RE-ENGAGE RADAR";
+  overlay.style.display = 'flex';
 }
 
-function fireStrike() {
-    if (!isPlaying || ammo <= 0) {
-        if (ammo <= 0) playSound('miss');
-        return;
-    }
-    
-    ammo--;
-    ammoEl.textContent = ammo;
-    playSound('shoot');
-    
-    let targetGridX = Math.floor(crosshair.x / cellSize);
-    let targetGridY = Math.floor(crosshair.y / cellSize);
-    
-    let hitAny = false;
-    for (let i = enemies.length - 1; i >= 0; i--) {
-        let en = enemies[i];
-        let coords = en.getCoords();
-        for (let c of coords) {
-            if (c.x === targetGridX && c.y === targetGridY) {
-                hitAny = true;
-                en.health--;
-                en.revealedTimer = 180;
-                explosions.push({x: crosshair.x, y: crosshair.y, radius: 10, maxRadius: 40, alpha: 1, color: '#22c55e'});
-                floatingTexts.push({text: 'HIT!', x: crosshair.x, y: crosshair.y, alpha: 1, color: '#22c55e'});
-                playSound('hit');
-                
-                if (en.health <= 0) {
-                    score += en.size * 150;
-                    scoreEl.textContent = score;
-                    floatingTexts.push({text: '+' + (en.size * 150), x: crosshair.x, y: crosshair.y - 20, alpha: 1, color: '#38bdf8'});
-                    enemies.splice(i, 1);
-                    spawnEnemy();
-                }
-                break;
-            }
-        }
-    }
-    
-    if (!hitAny) {
-        explosions.push({x: crosshair.x, y: crosshair.y, radius: 5, maxRadius: 30, alpha: 1, color: '#ef4444'});
-        floatingTexts.push({text: 'MISS', x: crosshair.x, y: crosshair.y, alpha: 1, color: '#ef4444'});
-        playSound('miss');
-    }
-    
-    if (ammo <= 0 && enemies.length > 0) {
-        // auto reload check penalty or warning
-    }
+function fireTorpedo() {
+  if (gameState !== 'PLAYING') return;
+  if (ammo <= 0) {
+    sounds.playTone(150, 'sawtooth', 0.1);
+    return;
+  }
+
+  ammo--;
+  ammoEl.textContent = ammo;
+  sounds.shoot();
+
+  projectiles.push({
+    x: centerX,
+    y: centerY,
+    targetX: reticleX,
+    targetY: reticleY,
+    progress: 0,
+    speed: 0.03
+  });
+
+  // Check ammo refill mechanic via score
 }
 
-function reloadAmmo() {
-    if (!isPlaying) return;
-    ammo = maxAmmo;
-    ammoEl.textContent = ammo;
-    playSound('reload');
-    floatingTexts.push({text: 'RELOADED', x: canvas.width / 2, y: canvas.height / 2, alpha: 1, color: '#38bdf8'});
-}
-
-// Mouse & Touch Interaction
+// Input Handling
 canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    crosshair.x = (e.clientX - rect.left) * (canvas.width / rect.width);
-    crosshair.y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  reticleX = (e.clientX - rect.left) * scaleX;
+  reticleY = (e.clientY - rect.top) * scaleY;
 });
 
 canvas.addEventListener('click', () => {
-    if (isPlaying) fireStrike();
+  fireTorpedo();
 });
 
 canvas.addEventListener('touchmove', (e) => {
-    e.preventDefault();
-    const rect = canvas.getBoundingClientRect();
-    if (e.touches.length > 0) {
-        crosshair.x = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width);
-        crosshair.y = (e.touches[0].clientY - rect.top) * (canvas.height / rect.height);
-    }
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  if (e.touches.length > 0) {
+    reticleX = (e.touches[0].clientX - rect.left) * scaleX;
+    reticleY = (e.touches[0].clientY - rect.top) * scaleY;
+  }
 }, {passive: false});
 
 canvas.addEventListener('touchstart', (e) => {
-    e.preventDefault();
-    const rect = canvas.getBoundingClientRect();
-    if (e.touches.length > 0) {
-        crosshair.x = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width);
-        crosshair.y = (e.touches[0].clientY - rect.top) * (canvas.height / rect.height);
-    }
-    if (isPlaying) fireStrike();
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  if (e.touches.length > 0) {
+    reticleX = (e.touches[0].clientX - rect.left) * scaleX;
+    reticleY = (e.touches[0].clientY - rect.top) * scaleY;
+  }
+  fireTorpedo();
 }, {passive: false});
 
 window.addEventListener('keydown', (e) => {
-    if (!isPlaying) return;
-    if (e.code === 'Space' || e.code === 'Enter') {
-        e.preventDefault();
-        fireStrike();
-    } else if (e.code === 'KeyR') {
-        reloadAmmo();
-    } else if (e.code === 'ArrowLeft') {
-        crosshair.x = Math.max(0, crosshair.x - cellSize);
-    } else if (e.code === 'ArrowRight') {
-        crosshair.x = Math.min(canvas.width, crosshair.x + cellSize);
-    } else if (e.code === 'ArrowUp') {
-        crosshair.y = Math.max(0, crosshair.y - cellSize);
-    } else if (e.code === 'ArrowDown') {
-        crosshair.y = Math.min(canvas.height, crosshair.y + cellSize);
-    }
+  if (e.code === 'Space') {
+    e.preventDefault();
+    fireTorpedo();
+  } else if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+    reticleX = Math.max(0, reticleX - 15);
+  } else if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+    reticleX = Math.min(canvas.width, reticleX + 15);
+  } else if (e.code === 'ArrowUp' || e.code === 'KeyW') {
+    reticleY = Math.max(0, reticleY - 15);
+  } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+    reticleY = Math.min(canvas.height, reticleY + 15);
+  }
 });
 
-touchFireBtn.addEventListener('click', () => fireStrike());
-touchReloadBtn.addEventListener('click', () => reloadAmmo());
-startBtn.addEventListener('click', () => startGame());
+startBtn.addEventListener('click', startGame);
+btnFire.addEventListener('click', fireTorpedo);
 
 muteBtn.addEventListener('click', () => {
-    isMuted = !isMuted;
-    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+  sounds.muted = !sounds.muted;
+  muteBtn.textContent = sounds.muted ? '🔇' : '🔊';
 });
 
-// Game Loop
+// Update & Render Loop
 function update() {
-    if (!isPlaying) return;
-    
-    radarAngle += 0.02;
-    
-    // Update enemies / spawn logic
-    if (Math.random() < 0.005 && enemies.length < 4) {
-        spawnEnemy();
+  if (gameState !== 'PLAYING') return;
+
+  // Radar Sweep
+  radarAngle += 0.03;
+  if (radarAngle > Math.PI * 2) radarAngle = 0;
+
+  // Update Targets
+  for (let i = targets.length - 1; i >= 0; i--) {
+    let t = targets[i];
+    t.angle += t.speed;
+    t.dist -= 0.15; // Slowly moving toward center
+
+    // Check if sweep hits target for visual ping
+    let angleDiff = Math.abs((radarAngle - t.angle) % (Math.PI * 2));
+    if (angleDiff < 0.1) {
+      t.lastPing = 1.0;
     }
-    
-    for (let en of enemies) {
-        if (en.revealedTimer > 0) en.revealedTimer--;
+    if (t.lastPing > 0) {
+      t.lastPing -= 0.02;
     }
-    
-    // Explosions update
-    for (let i = explosions.length - 1; i >= 0; i--) {
-        let ex = explosions[i];
-        ex.radius += 1.5;
-        ex.alpha -= 0.03;
-        if (ex.alpha <= 0) explosions.splice(i, 1);
+
+    // Check breach center
+    if (t.dist < 20) {
+      gameOver();
+      return;
     }
-    
-    // Floating text update
-    for (let i = floatingTexts.length - 1; i >= 0; i--) {
-        let ft = floatingTexts[i];
-        ft.y -= 0.8;
-        ft.alpha -= 0.02;
-        if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+  }
+
+  // Update Projectiles
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    let p = projectiles[i];
+    p.progress += p.speed;
+    if (p.progress >= 1) {
+      // Check hit against targets
+      let hitAny = false;
+      for (let j = targets.length - 1; j >= 0; j--) {
+        let t = targets[j];
+        let tx = centerX + Math.cos(t.angle) * t.dist;
+        let ty = centerY + Math.sin(t.angle) * t.dist;
+        let distToTarget = Math.hypot(p.targetX - tx, p.targetY - ty);
+        
+        if (distToTarget < t.radius + 10) {
+          hitAny = true;
+          t.health--;
+          sounds.hit();
+          
+          // Add explosion particles
+          for (let k = 0; k < 8; k++) {
+            particles.push({
+              x: tx,
+              y: ty,
+              vx: (Math.random() - 0.5) * 4,
+              vy: (Math.random() - 0.5) * 4,
+              life: 1.0,
+              color: '#38bdf8'
+            });
+          }
+
+          if (t.health <= 0) {
+            sounds.score();
+            score += t.maxHealth * 100;
+            ammo = Math.min(15, ammo + 2); // reward ammo
+            scoreEl.textContent = score;
+            ammoEl.textContent = ammo;
+            targets.splice(j, 1);
+            spawnTarget();
+            if (Math.random() > 0.5) spawnTarget(); // occasionally spawn extra
+          }
+          break;
+        }
+      }
+
+      if (!hitAny) {
+        sounds.playTone(100, 'sine', 0.05, 0.05);
+      }
+
+      projectiles.splice(i, 1);
     }
+  }
+
+  // Update Particles
+  for (let i = particles.length - 1; i >= 0; i--) {
+    let pt = particles[i];
+    pt.x += pt.vx;
+    pt.y += pt.vy;
+    pt.life -= 0.03;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
 }
 
-function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Draw Grid Background
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= gridCells; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * cellSize, 0);
-        ctx.lineTo(i * cellSize, canvas.height);
-        ctx.stroke();
+function render() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        ctx.beginPath();
-        ctx.moveTo(0, i * cellSize);
-        ctx.lineTo(canvas.width, i * cellSize);
-        ctx.stroke();
-    }
-    
-    // Draw Radar Sweep Line
-    let centerX = canvas.width / 2;
-    let centerY = canvas.height / 2;
-    let sweepX = centerX + Math.cos(radarAngle) * canvas.width;
-    let sweepY = centerY + Math.sin(radarAngle) * canvas.height;
-    
-    let gradient = ctx.createRadialGradient(centerX, centerY, 10, centerX, centerY, canvas.width / 2);
-    gradient.addColorStop(0, 'rgba(56, 189, 248, 0.15)');
-    gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
-    ctx.fillStyle = gradient;
+  // Draw Cyber Grid Background
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < canvas.width; x += 40) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 40) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+
+  // Draw Radar Scope
+  ctx.save();
+  ctx.translate(centerX, centerY);
+
+  // Concentric circles
+  ctx.strokeStyle = 'rgba(0, 255, 102, 0.2)';
+  ctx.lineWidth = 1.5;
+  [60, 120, 180, 240].forEach(r => {
     ctx.beginPath();
-    ctx.arc(centerX, centerY, canvas.width / 2, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.stroke();
+  });
 
-    ctx.strokeStyle = 'rgba(34, 197, 94, 0.4)';
+  // Crosshairs
+  ctx.beginPath();
+  ctx.moveTo(-radarRadius, 0); ctx.lineTo(radarRadius, 0);
+  ctx.moveTo(0, -radarRadius); ctx.lineTo(0, radarRadius);
+  ctx.stroke();
+
+  // Radar Sweep Line & Gradient Cone
+  ctx.strokeStyle = '#00ff66';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(Math.cos(radarAngle) * radarRadius, Math.sin(radarAngle) * radarRadius);
+  ctx.stroke();
+
+  ctx.restore();
+
+  // Draw Targets
+  targets.forEach(t => {
+    let tx = centerX + Math.cos(t.angle) * t.dist;
+    let ty = centerY + Math.sin(t.angle) * t.dist;
+
+    ctx.save();
+    ctx.translate(tx, ty);
+    
+    // Glow based on ping
+    let alpha = 0.3 + (t.lastPing > 0 ? t.lastPing * 0.7 : 0.1);
+    ctx.strokeStyle = `rgba(239, 68, 68, ${alpha})`;
+    ctx.fillStyle = `rgba(239, 68, 68, ${alpha * 0.4})`;
     ctx.lineWidth = 2;
+
+    if (t.type === 'cruiser') {
+      ctx.fillRect(-t.radius, -t.radius/2, t.radius*2, t.radius);
+      ctx.strokeRect(-t.radius, -t.radius/2, t.radius*2, t.radius);
+    } else if (t.type === 'destroyer') {
+      ctx.beginPath();
+      ctx.moveTo(t.radius, 0);
+      ctx.lineTo(-t.radius, -t.radius/1.5);
+      ctx.lineTo(-t.radius, t.radius/1.5);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+    } else if (t.type === 'carrier') {
+      ctx.beginPath();
+      ctx.arc(0, 0, t.radius, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else {
+      // Submarine
+      ctx.fillStyle = `rgba(56, 189, 248, ${alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, t.radius, t.radius/2, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+
+    ctx.restore();
+  });
+
+  // Draw Projectiles (Torpedoes in flight)
+  projectiles.forEach(p => {
+    let currX = centerX + (p.targetX - centerX) * p.progress;
+    let currY = centerY + (p.targetY - centerY) * p.progress;
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(centerX, centerY);
-    ctx.lineTo(sweepX, sweepY);
+    ctx.lineTo(currX, currY);
     ctx.stroke();
 
-    // Draw Revealed Enemy Ships
-    for (let en of enemies) {
-        if (en.revealedTimer > 0) {
-            let coords = en.getCoords();
-            ctx.fillStyle = 'rgba(34, 197, 94, 0.25)';
-            ctx.strokeStyle = '#22c55e';
-            ctx.lineWidth = 2;
-            for (let c of coords) {
-                ctx.fillRect(c.x * cellSize + 2, c.y * cellSize + 2, cellSize - 4, cellSize - 4);
-                ctx.strokeRect(c.x * cellSize + 2, c.y * cellSize + 2, cellSize - 4, cellSize - 4);
-            }
-        }
-    }
-
-    // Draw Explosions
-    for (let ex of explosions) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, ex.alpha);
-        ctx.strokeStyle = ex.color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(ex.x, ex.y, ex.radius, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    // Draw Crosshair
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 1.5;
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(crosshair.x, crosshair.y, 16, 0, Math.PI * 2);
-    ctx.moveTo(crosshair.x - 22, crosshair.y);
-    ctx.lineTo(crosshair.x - 8, crosshair.y);
-    ctx.moveTo(crosshair.x + 8, crosshair.y);
-    ctx.lineTo(crosshair.x + 22, crosshair.y);
-    ctx.moveTo(crosshair.x, crosshair.y - 22);
-    ctx.lineTo(crosshair.x, crosshair.y - 8);
-    ctx.moveTo(crosshair.x, crosshair.y + 8);
-    ctx.lineTo(crosshair.x, crosshair.y + 22);
-    ctx.stroke();
+    ctx.arc(currX, currY, 4, 0, Math.PI * 2);
+    ctx.fill();
+  });
 
-    // Draw Floating Texts
-    for (let ft of floatingTexts) {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, ft.alpha);
-        ctx.fillStyle = ft.color;
-        ctx.font = 'bold 16px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(ft.text, ft.x, ft.y);
-        ctx.restore();
-    }
+  // Draw Particles
+  particles.forEach(pt => {
+    ctx.fillStyle = pt.color;
+    ctx.globalAlpha = pt.life;
+    ctx.fillRect(pt.x, pt.y, 3, 3);
+    ctx.globalAlpha = 1.0;
+  });
+
+  // Draw Reticle Aiming Cursor
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(reticleX, reticleY, 14, 0, Math.PI * 2);
+  ctx.moveTo(reticleX - 20, reticleY); ctx.lineTo(reticleX - 6, reticleY);
+  ctx.moveTo(reticleX + 6, reticleY); ctx.lineTo(reticleX + 20, reticleY);
+  ctx.moveTo(reticleX, reticleY - 20); ctx.lineTo(reticleX, reticleY - 6);
+  ctx.moveTo(reticleX, reticleY + 6); ctx.lineTo(reticleX, reticleY + 20);
+  ctx.stroke();
 }
 
 function loop() {
-    update();
-    draw();
-    requestAnimationFrame(loop);
+  update();
+  render();
+  requestAnimationFrame(loop);
 }
 
 requestAnimationFrame(loop);
