@@ -87,17 +87,17 @@ let score = 0;
 let bestScore = localStorage.getItem('cyber_ninja_best') || 0;
 bestDisplay.textContent = `BEST: ${Math.floor(bestScore)}`;
 
-let gameSpeed = 6;
-let baseSpeed = 6;
+let gameSpeed = 4.2;
+let baseSpeed = 4.2;
 
 const player = {
   x: 100,
-  y: 300,
+  y: 270,
   w: 40,
   h: 50,
   vy: 0,
-  jumpForce: -11,
-  gravity: 0.55,
+  jumpForce: -12,
+  gravity: 0.48,
   isGrounded: true,
   isSliding: false,
   slideTimer: 0,
@@ -114,7 +114,7 @@ let obstacleTimer = 0;
 function resetGame() {
   score = 0;
   gameSpeed = baseSpeed;
-  player.y = 300;
+  player.y = 270;
   player.vy = 0;
   player.isGrounded = true;
   player.isSliding = false;
@@ -240,7 +240,7 @@ function update() {
 
   score += 0.1;
   scoreDisplay.textContent = `SCORE: ${Math.floor(score)}`;
-  gameSpeed = baseSpeed + Math.floor(score / 250) * 0.7;
+ gameSpeed = Math.min(9.5, baseSpeed + score * 0.0035);
 
   // Player physics
   if (!player.isGrounded) {
@@ -310,10 +310,11 @@ function update() {
     }
   }
 
-  let lastB = buildings[buildings.length - 1];
+ let lastB = buildings[buildings.length - 1];
   if (lastB.x + lastB.w < canvas.width + 150) {
-    let gap = 40 + Math.random() * 60;
-    let w = 250 + Math.random() * 150;
+    const difficulty = Math.min(1, score / 400);
+    let gap = (25 + difficulty * 25) + Math.random() * (30 + difficulty * 30);
+    let w = (320 - difficulty * 60) + Math.random() * 150;
     buildings.push({
       x: lastB.x + lastB.w + gap,
       w: w,
@@ -323,8 +324,8 @@ function update() {
   }
 
   // Obstacles update
-  obstacleTimer++;
-  if (obstacleTimer > 90 - Math.min(50, Math.floor(score / 50))) {
+   obstacleTimer++;
+  if (obstacleTimer > 135 - Math.min(65, Math.floor(score / 12))) {
     spawnObstacle();
     obstacleTimer = 0;
   }
