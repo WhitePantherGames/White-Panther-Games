@@ -103,12 +103,12 @@ let upPressed = false;
 let downPressed = false;
 
 window.addEventListener('keydown', (e) => {
-    e.preventDefault();
-  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === ' ') e.preventDefault();
   initAudio();
   if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') upPressed = true;
   if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') downPressed = true;
 });
+
 
 window.addEventListener('keyup', (e) => {
   if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') upPressed = false;
