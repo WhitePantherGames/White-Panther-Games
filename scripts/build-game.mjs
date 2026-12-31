@@ -3,21 +3,23 @@ import path from "node:path";
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const RAW_IDEAS = (process.env.GAME_IDEA || "").trim();
-const CATEGORY = (process.env.GAME_CATEGORY || "Arcade").trim();
+const SELECTED_CATEGORY = (process.env.GAME_CATEGORY || "Auto").trim();
 
 if (!API_KEY) throw new Error("Missing GEMINI_API_KEY");
 if (!RAW_IDEAS) throw new Error("Missing GAME_IDEA input");
 
 const ideas = RAW_IDEAS.split(",").map(s => s.trim()).filter(Boolean);
+const VALID_CATEGORIES = ["Arcade", "Action", "Puzzle", "Car", "2 Player"];
 const MODELS = ["gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
 
 async function generateOneGame(idea) {
-  const prompt = `Build a complete, self-contained, single-page HTML5 browser game for "${idea}" (Category: ${CATEGORY}) for White Panther Games.
+  const prompt = `Build a complete, self-contained, single-page HTML5 browser game for "${idea}" for White Panther Games.
 
 Return ONLY valid JSON matching this exact schema:
 {
   "id": "kebab-case-folder-name",
   "title": "Clean Game Title",
+  "category": "Choose the single best match from: Arcade, Action, Puzzle, Car, 2 Player",
   "description": "One-sentence description of gameplay and controls",
   "indexHtml": "Complete valid index.html linking ./style.css and ./game.js, including a back link <a href=\\"../../index.html\\">← White Panther Games</a>, a sound mute toggle button <button id=\\"mute-btn\\">🔊</button>, score/best HUD, start/game-over overlay, and mobile touch controls",
   "styleCss": "Complete dark-mode CSS (#0f172a background, #1e293b card, #38bdf8 / #22c55e neon accents, responsive mobile-first layout)",
@@ -72,6 +74,13 @@ for (const idea of ideas) {
   console.log(`Generating: ${idea}...`);
   const game = await generateOneGame(idea);
   const safeId = game.id.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+  const finalCategory =
+    SELECTED_CATEGORY !== "Auto"
+      ? SELECTED_CATEGORY
+      : VALID_CATEGORIES.includes(game.category)
+        ? game.category
+        : "Arcade";
+
   const gameDir = path.join("games", safeId);
   fs.mkdirSync(gameDir, { recursive: true });
 
@@ -85,7 +94,7 @@ for (const idea of ideas) {
     const newEntry = `  ,{
     id: "${safeId}",
     title: ${JSON.stringify(game.title)},
-    category: ${JSON.stringify(CATEGORY)},
+    category: ${JSON.stringify(finalCategory)},
     featured: true,
     thumbnail: "games/${safeId}/favicon.svg",
     url: "games/${safeId}/index.html",
@@ -95,6 +104,6 @@ for (const idea of ideas) {
     fs.writeFileSync("js/games.js", gamesFile, "utf8");
   }
 
-  console.log(`Built and registered: ${game.title} (${safeId})`);
+  console.log(`Built and registered: ${game.title} [${finalCategory}] (${safeId})`);
   if (ideas.length > 1) await new Promise(r => setTimeout(r, 4000));
 }
