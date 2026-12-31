@@ -138,4 +138,13 @@ const GAMES = [
     url: "games/galaxy-star-shooter/index.html",
     description: "Pilot your starship through a hazardous galaxy, blast incoming meteors and enemy starfighters, and collect power-ups in this high-octane arcade space shooter!"
   }
+  ,{
+    id: "neon-air-hockey",
+    title: "Neon Air Hockey",
+    category: "2 Player",
+    featured: true,
+    thumbnail: "games/neon-air-hockey/favicon.svg",
+    url: "games/neon-air-hockey/index.html",
+    description: "Fast-paced retro 2-player arcade air hockey with glowing neon physics and synthetic audio."
+  }
 ];

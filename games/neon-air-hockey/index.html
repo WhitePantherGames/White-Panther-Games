@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Neon Air Hockey - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <div class="score-box">P1: <span id="p1-score">0</span></div>
+        <div class="score-box">P2: <span id="p2-score">0</span></div>
+        <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <div id="canvas-wrapper">
+        <canvas id="gameCanvas" width="800" height="500"></canvas>
+        <div id="overlay">
+          <h1 id="overlay-title">NEON AIR HOCKEY</h1>
+          <p id="overlay-desc">Use Mouse/Touch or WASD (P1) / Arrows (P2) to defend and score!</p>
+          <button id="start-btn">PLAY GAME</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>
