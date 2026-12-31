@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <title>Neon Stack Tower Builder - White Panther Games</title>
+    <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+    <div id=""game-container"">
+        <header>
+            <a href=""../../index.html"" id=""back-link"">← White Panther Games</a>
+            <button id=""mute-btn"" aria-label=""Toggle Sound"">🔊</button>
+        </header>
+        
+        <div id=""hud"">
+            <div class=""score-box"">
+                <span class=""label"">Score</span>
+                <span id=""current-score"">0</span>
+            </div>
+            <div class=""score-box"">
+                <span class=""label"">Best</span>
+                <span id=""best-score"">0</span>
+            </div>
+        </div>
+
+        <div id=""canvas-wrapper"">
+            <canvas id=""gameCanvas""></canvas>
+            <div id=""overlay"" class=""screen"">
+                <div id=""overlay-content"">
+                    <h1 id=""game-title"">NEON STACK</h1>
+                    <p id=""instructions"">Tap or press Space to drop the block!</p>
+                    <button id=""start-btn"" class=""neon-btn"">PLAY</button>
+                </div>
+            </div>
+        </div>
+
+        <div id=""controls-hint"">
+            <span>Tap screen or Press Space to Drop</span>
+        </div>
+    </div>
+    <script src=""./game.js""></script>
+</body>
+</html>

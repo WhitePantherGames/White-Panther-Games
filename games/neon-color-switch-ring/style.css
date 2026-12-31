@@ -1,0 +1,164 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --accent1: #38bdf8;
+  --accent2: #22c55e;
+  --text: #f8fafc;
+  --muted: #64748b;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+}
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+#game-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+  height: 100vh;
+  max-height: 850px;
+  background-color: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 16px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+header a {
+  color: var(--accent1);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+header a:hover {
+  opacity: 0.8;
+}
+#mute-btn {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--text);
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+#mute-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+#score-board {
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+  background: rgba(0,0,0,0.2);
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--accent2);
+}
+#canvas-wrapper {
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #090d16;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8);
+}
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+#overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 10;
+}
+#overlay h1 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+  color: var(--accent1);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+#overlay p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+  line-height: 1.4;
+}
+#start-btn {
+  background: var(--accent2);
+  color: #000;
+  border: none;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+#start-btn:active {
+  transform: scale(0.95);
+}
+.mobile-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+.control-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text);
+  font-size: 2rem;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.control-btn:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+@media (min-height: 800px) {
+  #game-container {
+    height: 800px;
+  }
+}

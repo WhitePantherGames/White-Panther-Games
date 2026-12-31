@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Orbit Gravity Sling - White Panther Games</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <a href="../../index.html" id="back-link">← White Panther Games</a>
+      <div id="hud">
+        <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+        <div class="hud-item">BEST: <span id="best-val">0</span></div>
+        <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <canvas id="game-canvas"></canvas>
+      
+      <div id="overlay" class="overlay">
+        <div id="card" class="card">
+          <h1 id="overlay-title">ORBIT GRAVITY SLING</h1>
+          <p id="overlay-desc">Click & drag back from your ship to aim and set power. Release to launch into orbit. Avoid debris and collect energy orbs!</p>
+          <button id="start-btn" class="primary-btn">LAUNCH MISSION</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="touch-instructions">
+      <span>Drag & Release on Canvas to Sling</span>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Neon Color Switch Ring - White Panther Games</title>
+  <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+  <div id=""game-container"">
+    <header>
+      <a href=""../../index.html"">← White Panther Games</a>
+      <div class=""hud-controls"">
+        <button id=""mute-btn"" aria-label=""Toggle Sound"">🔊</button>
+      </div>
+    </header>
+    <main>
+      <div id=""score-board"">
+        <div>Score: <span id=""score-val"">0</span></div>
+        <div>Best: <span id=""best-val"">0</span></div>
+      </div>
+      <div id=""canvas-wrapper"">
+        <canvas id=""gameCanvas"" width=""480"" height=""480""></canvas>
+        <div id=""overlay"">
+          <h1 id=""overlay-title"">Neon Color Switch Ring</h1>
+          <p id=""overlay-desc"">Tap left/right or use A/D / Left/Right arrows to rotate the ring and match incoming colors.</p>
+          <button id=""start-btn"">Start Game</button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class=""mobile-controls"">
+        <button id=""left-btn"" class=""control-btn""><</button>
+        <button id=""right-btn"" class=""control-btn"">></button>
+      </div>
+    </footer>
+  </div>
+  <script src=""./game.js""></script>
+</body>
+</html>

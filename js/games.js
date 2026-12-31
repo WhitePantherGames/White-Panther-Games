@@ -273,4 +273,49 @@ const GAMES = [
     url: "games/meteor-shower-planet-shield/index.html",
     description: "Defend your planet from incoming meteors by rotating your energy shield using arrow keys, A/D, or touch controls."
   }
+  ,{
+    id: "neon-stack-tower-builder",
+    title: "Neon Stack Tower Builder",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-stack-tower-builder/favicon.svg",
+    url: "games/neon-stack-tower-builder/index.html",
+    description: "Stack the swinging neon blocks as high as you can by tapping or pressing space when aligned!"
+  }
+  ,{
+    id: "cyber-knife-hit-target",
+    title: "Cyber Knife Hit Target",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cyber-knife-hit-target/favicon.svg",
+    url: "games/cyber-knife-hit-target/index.html",
+    description: "Throw neon cyber-knives into the rotating digital core without hitting existing blades!"
+  }
+  ,{
+    id: "neon-color-switch-ring",
+    title: "Neon Color Switch Ring",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-color-switch-ring/favicon.svg",
+    url: "games/neon-color-switch-ring/index.html",
+    description: "Rotate the glowing neon ring to catch matching falling colored orbs before they hit the center."
+  }
+  ,{
+    id: "orbit-gravity-sling",
+    title: "Orbit Gravity Sling",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/orbit-gravity-sling/favicon.svg",
+    url: "games/orbit-gravity-sling/index.html",
+    description: "Slingshot your probe through gravity wells, collect energy nodes, and avoid space debris to reach the outer rim."
+  }
+  ,{
+    id: "cyber-plinko-peg-drop",
+    title: "Cyber Plinko Peg Drop",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/cyber-plinko-peg-drop/favicon.svg",
+    url: "games/cyber-plinko-peg-drop/index.html",
+    description: "Drop cybernetic balls through a glowing peg matrix to rack up high scores and trigger bonus multipliers!"
+  }
 ];

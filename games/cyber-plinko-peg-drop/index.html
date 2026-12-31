@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Plinko Peg Drop - White Panther Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+                <div class="hud-item">BALLS: <span id="balls-val">10</span></div>
+                <div class="hud-item">BEST: <span id="best-val">0</span></div>
+                <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+                <div id="overlay" class="overlay">
+                    <h1 id="overlay-title">CYBER PLINKO</h1>
+                    <p id="overlay-desc">Use Mouse, Arrow Keys, or Touch to position dropper. Tap/Space to drop!</p>
+                    <button id="start-btn" class="cyber-btn">INITIALIZE GAME</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div id="mobile-controls">
+                <button id="btn-left" class="ctrl-btn">◀</button>
+                <button id="btn-drop" class="ctrl-btn primary">DROP</button>
+                <button id="btn-right" class="ctrl-btn">▶</button>
+            </div>
+        </footer>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
