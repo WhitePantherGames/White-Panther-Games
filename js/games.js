@@ -129,4 +129,13 @@ const GAMES = [
 
 
 
+  ,{
+    id: "galaxy-star-shooter",
+    title: "Galaxy Star Shooter",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/galaxy-star-shooter/favicon.svg",
+    url: "games/galaxy-star-shooter/index.html",
+    description: "Pilot your starship through a hazardous galaxy, blast incoming meteors and enemy starfighters, and collect power-ups in this high-octane arcade space shooter!"
+  }
 ];

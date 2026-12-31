@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Galaxy Star Shooter</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'><rect width='256' height='256' rx='60' fill='%230f172a'/><circle cx='60' cy='50' r='4' fill='%23ffffff' opacity='0.8'/><circle cx='200' cy='70' r='3' fill='%2338bdf8' opacity='0.7'/><polygon points='128,40 160,150 128,135 96,150' fill='%2338bdf8'/><polygon points='128,135 140,195 128,215 116,195' fill='%23f97316'/></svg>">
+</head>
+<body>
+  <div class="game-container">
+    <header class="top-nav">
+      <a href="../../index.html" class="back-link">← White Panther Games</a>
+      <div class="hud">
+        <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+        <div class="hud-item">BEST: <span id="best-val">0</span></div>
+        <div class="hud-item">WAVE: <span id="wave-val">1</span></div>
+      </div>
+    </header>
+
+    <main class="canvas-wrapper">
+      <canvas id="gameCanvas" width="480" height="640"></canvas>
+      
+      <div id="start-overlay" class="overlay active">
+        <div class="overlay-card">
+          <h1>GALAXY STAR SHOOTER</h1>
+          <p>Blast enemy fleets, evade asteroids, and collect galactic power-ups!</p>
+          <div class="controls-guide">
+            <p><strong>Keyboard:</strong> WASD / Arrows to Move, Space to Shoot</p>
+            <p><strong>Touch / Mouse:</strong> Drag ship to move & auto-fire</p>
+          </div>
+          <button id="start-btn" class="btn">LAUNCH MISSION</button>
+        </div>
+      </div>
+
+      <div id="game-over-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h1 class="text-danger">MISSION FAILED</h1>
+          <p>Final Score: <span id="final-score">0</span></p>
+          <p>Best Score: <span id="final-best">0</span></p>
+          <button id="restart-btn" class="btn">TRY AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="touch-controls">
+      <div class="touch-btn" id="touch-shoot">HOLD FIRE</div>
+    </div>
+  </div>
+  <script src="./game.js"></script>
+</body>
+</html>
