@@ -82,6 +82,11 @@ for (const idea of ideas) {
         : "Arcade";
 
   const gameDir = path.join("games", safeId);
+  if (!game.styleCss || game.styleCss.length < 150 || !game.gameJs || game.gameJs.length < 300) {
+  throw new Error(`Incomplete code generated for "${idea}"`);
+}
+game.faviconSvg = (game.faviconSvg || "").replace(/xmlns=["'][^"']*["']/i, 'xmlns="http://www.w3.org"');
+
   fs.mkdirSync(gameDir, { recursive: true });
 
   fs.writeFileSync(path.join(gameDir, "index.html"), game.indexHtml, "utf8");
