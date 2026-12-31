@@ -10,9 +10,10 @@ on:
       category:
         description: "Game category"
         required: true
-        default: "Arcade"
+        default: "Auto"
         type: choice
         options:
+          - Auto
           - Arcade
           - Action
           - Puzzle
