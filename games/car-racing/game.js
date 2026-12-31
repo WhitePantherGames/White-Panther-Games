@@ -194,6 +194,11 @@ function startGame() {
 function endGame() {
   running = false;
   stopEngineSound();
+  document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopEngineSound();
+  else if (running) startEngineSound();
+});
+
   window.WPG_SFX?.over();
   addParticles(player.x, player.y, "#f43f5e", 24);
   document.getElementById("ov-title").textContent = "💥 Wrecked!";
@@ -467,7 +472,7 @@ ctx.stroke();
 ctx.fillStyle = "#facc15";
 ctx.font = "900 18px system-ui";
 ctx.textAlign = "center";
-ctx.fillText(🏁 LEVEL ${level}! +100 BONUS, W / 2, 70);
+ctx.fillText(`🏁 LEVEL ${level}! +100 BONUS`, W / 2, 70);
 ctx.restore();
 }
 }
