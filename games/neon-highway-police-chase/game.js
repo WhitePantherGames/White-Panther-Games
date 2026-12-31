@@ -17,6 +17,48 @@ let audioCtx = null;
 let isMuted = false;
 
 function initAudio() {
+    let engineOsc = null;
+let engineGain = null;
+
+function startEngineSound() {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (engineOsc) return;
+
+    engineOsc = audioCtx.createOscillator();
+    engineGain = audioCtx.createGain();
+    engineOsc.type = 'sawtooth';
+    engineOsc.frequency.setValueAtTime(55, audioCtx.currentTime);
+    engineGain.gain.setValueAtTime(isMuted ? 0 : 0.03, audioCtx.currentTime);
+
+    engineOsc.connect(engineGain);
+    engineGain.connect(audioCtx.destination);
+    engineOsc.start();
+}
+
+function updateEngineSound() {
+    if (!engineOsc || !engineGain || !audioCtx) return;
+    engineGain.gain.setTargetAtTime(isMuted ? 0 : 0.03, audioCtx.currentTime, 0.05);
+    const targetFreq = 50 + (gameSpeed - 6) * 14;
+    engineOsc.frequency.setTargetAtTime(Math.min(165, targetFreq), audioCtx.currentTime, 0.1);
+}
+
+function stopEngineSound() {
+    try {
+        if (engineOsc) {
+            engineOsc.stop();
+            engineOsc.disconnect();
+            engineOsc = null;
+            engineGain = null;
+        }
+    } catch {}
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopEngineSound();
+    else if (gameState === 'PLAYING') startEngineSound();
+});
+
     if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
@@ -73,6 +115,7 @@ function playSound(type) {
 muteBtn.addEventListener('click', () => {
     isMuted = !isMuted;
     muteBtn.textContent = isMuted ? '🔇' : '🔊';
+    updateEngineSound();
 });
 
 // Game configuration & State
@@ -161,10 +204,12 @@ function startGame() {
     player.x = VIEW_WIDTH / 2 - player.width / 2;
     overlay.style.display = 'none';
     playSound('start');
+    startEngineSound()
 }
 
 function gameOver() {
     gameState = 'GAMEOVER';
+    stopEngineSound();
     playSound('gameover');
     if (score > highScore) {
         highScore = Math.floor(score);
@@ -236,6 +281,7 @@ function update() {
 
     // Increase speed progressively
     gameSpeed = 6 + Math.floor(score / 150) * 0.5;
+    updateEngineSound();
 
     // Player movement
     if (keys.left) {
