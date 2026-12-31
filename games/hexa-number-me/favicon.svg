@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#22c55e" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="#0f172a" />
+  <g transform="translate(128, 128)">
+    <polygon points="0,-75 65,-37 65,37 0,75 -65,37 -65,-37" fill="url(#grad)" stroke="#ffffff" stroke-width="8" />
+    <text x="0" y="15" fill="#0f172a" font-size="72" font-weight="bold" font-family="sans-serif" text-anchor="middle">20</text>
+  </g>
+</svg>

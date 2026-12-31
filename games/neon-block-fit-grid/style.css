@@ -1,0 +1,228 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #38bdf8;
+    --success: #22c55e;
+    --neon-pink: #ec4899;
+    --neon-yellow: #eab308;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+    --grid-bg: #090d16;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    max-height: 850px;
+    background-color: var(--card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
+    position: relative;
+}
+
+@media (min-width: 500px) {
+    .game-container {
+        border-radius: 24px;
+        height: 90vh;
+        border: 2px solid rgba(56, 189, 248, 0.2);
+    }
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.back-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+#mute-btn {
+    background: none;
+    border: 1px solid var(--text-dim);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+#mute-btn:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    width: 100%;
+}
+
+.score-box {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 8px 24px;
+    text-align: center;
+    flex: 1;
+    box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.05);
+}
+
+.score-box .label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-box .value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    background-color: var(--grid-bg);
+    border-radius: 12px;
+    border: 2px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.3s;
+}
+
+.overlay h1 {
+    font-size: 2.2rem;
+    color: var(--accent);
+    text-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+    margin-bottom: 8px;
+}
+
+.overlay p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.neon-btn {
+    background: linear-gradient(135deg, var(--accent), #0284c7);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transition: transform 0.1s, box-shadow 0.2s;
+    letter-spacing: 1px;
+}
+
+.neon-btn:active {
+    transform: scale(0.95);
+}
+
+.tray-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: 110px;
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 12px;
+    border: 1px dashed rgba(56, 189, 248, 0.2);
+    padding: 8px;
+    gap: 8px;
+}
+
+.tray-slot {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+}
+
+.tray-slot canvas {
+    width: 80px;
+    height: 80px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.controls-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    padding: 0 4px;
+}

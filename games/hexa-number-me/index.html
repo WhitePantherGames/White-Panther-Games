@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hexa Number Me - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="header-controls">
+                <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="hud">
+                <div class="score-box">
+                    <span class="label">Score</span>
+                    <span id="score-val">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="label">Best</span>
+                    <span id="best-val">0</span>
+                </div>
+            </div>
+
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div id="overlay" class="overlay">
+                    <div class="overlay-content">
+                        <h1 id="overlay-title">Hexa Number Me</h1>
+                        <p id="overlay-desc">Tap or click adjacent matching numbers to merge them and grow your score!</p>
+                        <button id="start-btn" class="primary-btn">Play Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Use Mouse, Touch, or Arrow Keys / Space to interact.</p>
+        </footer>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang=""en"">
+<head>
+    <meta charset=""UTF-8"">
+    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <title>Neon Block Fit Grid - White Panther Games</title>
+    <link rel=""stylesheet"" href=""./style.css"">
+</head>
+<body>
+    <div class=""game-container"">
+        <header class=""game-header"">
+            <a href=""../../index.html"" class=""back-link"">&larr; White Panther Games</a>
+            <button id=""mute-btn"" aria-label=""Toggle Sound"">🔊</button>
+        </header>
+        
+        <div class=""score-board"">
+            <div class=""score-box"">
+                <span class=""label"">Score</span>
+                <span id=""score-val"" class=""value"">0</span>
+            </div>
+            <div class=""score-box"">
+                <span class=""label"">Best</span>
+                <span id=""best-val"" class=""value"">0</span>
+            </div>
+        </div>
+
+        <div class=""canvas-wrapper"">
+            <canvas id=""gameCanvas"" width=""400"" height=""400""></canvas>
+            <div id=""overlay"" class=""overlay"">
+                <h1 id=""overlay-title"">NEON FIT</h1>
+                <p id=""overlay-desc"">Drag or select blocks to fill the grid!</p>
+                <button id=""start-btn"" class=""neon-btn"">PLAY GAME</button>
+            </div>
+        </div>
+
+        <div id=""tray-container"" class=""tray-container">
+            <!-- Blocks generated dynamically -->
+        </div>
+
+        <div class=""controls-hint"">
+            <span>Desktop: Click & Drag pieces</span>
+            <span>Mobile: Touch & Drag to place</span>
+        </div>
+    </div>
+    <script src=""./game.js""></script>
+</body>
+</html>

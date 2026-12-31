@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Cyber Battleship Naval Radar - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+                <div class="hud-item">RADAR: <span id="ammo-val">5</span>/5</div>
+                <div class="hud-item">BEST: <span id="best-val">0</span></div>
+                <button id="mute-btn" aria-label="Toggle Sound">🔊</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="canvas-wrapper">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+                <div id="overlay">
+                    <div id="overlay-content">
+                        <h1>CYBER BATTLESHIP</h1>
+                        <p>Use Mouse/Touch to Target Grid. Press Space/Fire to Deploy Radar Strike. Destroy Enemy Fleet!</p>
+                        <button id="start-btn">INITIALIZE RADAR</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div id="touch-controls">
+                <button id="touch-fire-btn" class="control-btn primary">FIRE STRIKE</button>
+                <button id="touch-reload-btn" class="control-btn">RELOAD</button>
+            </div>
+        </footer>
+    </div>
+    <script src="./game.js"></script>
+</body>
+</html>

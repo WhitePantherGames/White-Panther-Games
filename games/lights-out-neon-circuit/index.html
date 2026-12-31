@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Lights Out Neon Circuit - White Panther Games</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" id="back-link">← White Panther Games</a>
+        <div class="header-controls">
+            <button id="mute-btn" aria-label="Mute Sound">🔊</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="game-container">
+            <div id="hud">
+                <div class="hud-item">Level: <span id="level-val">1</span></div>
+                <div class="hud-item">Moves: <span id="moves-val">0</span></div>
+                <div class="hud-item">Best: <span id="best-val">0</span></div>
+            </div>
+
+            <div id="board-wrapper">
+                <canvas id="game-canvas"></canvas>
+                <div id="overlay">
+                    <h1 id="overlay-title">NEON CIRCUIT</h1>
+                    <p id="overlay-desc">Extinguish all the glowing nodes!</p>
+                    <button id="start-btn" class="neon-btn">START GRID</button>
+                </div>
+            </div>
+
+            <div id="touch-instructions">
+                Tap nodes to toggle state. Adjacent nodes flip too!
+            </div>
+        </div>
+    </main>
+
+    <script src="./game.js"></script>
+</body>
+</html>

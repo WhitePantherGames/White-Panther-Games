@@ -318,4 +318,49 @@ const GAMES = [
     url: "games/cyber-plinko-peg-drop/index.html",
     description: "Drop cybernetic balls through a glowing peg matrix to rack up high scores and trigger bonus multipliers!"
   }
+  ,{
+    id: "neon-block-fit-grid",
+    title: "Neon Block Fit Grid",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/neon-block-fit-grid/favicon.svg",
+    url: "games/neon-block-fit-grid/index.html",
+    description: "Fit tetrimino-style neon blocks onto the 10x10 grid to clear rows and columns before space runs out."
+  }
+  ,{
+    id: "cyber-battleship-naval-radar",
+    title: "Cyber Battleship Naval Radar",
+    category: "Action",
+    featured: true,
+    thumbnail: "games/cyber-battleship-naval-radar/favicon.svg",
+    url: "games/cyber-battleship-naval-radar/index.html",
+    description: "Scan the digital grid, deploy radar pulses, and destroy enemy cyber warships before your core is breached."
+  }
+  ,{
+    id: "neon-checkers-strategy",
+    title: "Neon Checkers Strategy",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/neon-checkers-strategy/favicon.svg",
+    url: "games/neon-checkers-strategy/index.html",
+    description: "Outsmart the AI in this glowing cyberpunk tactical board game with advanced capture mechanics and sound effects."
+  }
+  ,{
+    id: "lights-out-neon-circuit",
+    title: "Lights Out Neon Circuit",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/lights-out-neon-circuit/favicon.svg",
+    url: "games/lights-out-neon-circuit/index.html",
+    description: "Toggle interconnected neon nodes to extinguish all lights before time runs out. Click or tap nodes to switch their state and adjacent circuits."
+  }
+  ,{
+    id: "hexa-number-me",
+    title: "Hexa Number Me",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/hexa-number-me/favicon.svg",
+    url: "games/hexa-number-me/index.html",
+    description: "Combine matching hexagonal numbers to reach higher sums in this addictive puzzle challenge."
+  }
 ];
