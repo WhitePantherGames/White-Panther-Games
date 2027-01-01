@@ -31,7 +31,7 @@ body {
 
 .game-container {
     width: 100%;
-    max-width: 440px;
+    max-width: 560px; /* was 440px */
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -121,8 +121,8 @@ h1 {
 
 .canvas-wrapper {
     position: relative;
-    width: 256px;
-    height: 256px;
+    width: 340px;  /* was 256px */
+    height: 340px; /* was 256px */
     background: #090d16;
     border-radius: 12px;
     border: 2px solid var(--border);
@@ -245,8 +245,8 @@ canvas {
         display: none;
     }
     .canvas-wrapper {
-        width: 230px;
-        height: 230px;
+        width: 240px;
+        height: 240px;
     }
 }
 
