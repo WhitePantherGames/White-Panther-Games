@@ -116,7 +116,7 @@ function resetGame() {
   score = 0;
   distanceTraveled = 0;
   caveSpeed = 3.0;
-  const wallStart = Math.max(30, Math.round(canvas.clientHeight * 0.2));
+  const wallStart = Math.max(24, Math.round(canvas.clientHeight * 0.14));
   topHeight = wallStart;
   bottomHeight = wallStart;
   currentScoreEl.textContent = score;
@@ -238,6 +238,7 @@ function update() {
   }
 
   // Recycle & generate cave segments
+    // Recycle & generate cave segments
   if (cave[0].x + segmentWidth < 0) {
     cave.shift();
     score += 1;
@@ -245,20 +246,20 @@ function update() {
     if (score % 10 === 0) playSound('score');
 
     const lastSegment = cave[cave.length - 1];
-    const heightChange = (Math.random() - 0.5) * 40;
-    let newTop = lastSegment.top + heightChange;
-    let newBottom = lastSegment.bottom + heightChange;
+    const clientH = canvas.clientHeight;
+    const minWall = Math.max(20, Math.round(clientH * 0.08));
+    // Wide gap for beginners (66% of height at score 0, gradually narrowing to 48%)
+    const gapRatio = Math.max(0.48, 0.66 - score * 0.0015);
+    const tunnelGap = Math.max(190, Math.round(clientH * gapRatio));
 
-    const minWall = 50;
-    const maxHeight = canvas.clientHeight - 180;
+    const heightChange = (Math.random() - 0.5) * 28;
+    let newTop = lastSegment.top + heightChange;
+    const maxTop = clientH - tunnelGap - minWall;
 
     if (newTop < minWall) newTop = minWall;
-    if (newTop > maxHeight) newTop = maxHeight;
-    
-    const currentBottomH = canvas.clientHeight - (lastSegment.top + 160);
-    let newBottomH = currentBottomH + heightChange;
-    if (newBottomH < minWall) newBottomH = minWall;
-    if (newBottomH > maxHeight) newBottomH = maxHeight;
+    if (newTop > maxTop) newTop = maxTop;
+
+    const newBottomH = Math.max(minWall, clientH - newTop - tunnelGap);
 
     cave.push({
       x: lastSegment.x + segmentWidth,
