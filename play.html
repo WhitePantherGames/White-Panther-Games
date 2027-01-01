@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play free instant HTML5 browser games on White Panther Games with full keyboard and mobile touch controls." />
   <title>Play — White Panther Games</title>
   <link rel="icon" type="image/png" href="games/daily-guess/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
@@ -45,6 +46,32 @@
     .exit-fs-btn.hidden {
       display: none !important;
     }
+    .game-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .guide-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .guide-box h3 {
+      color: #38bdf8;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    .guide-box p, .guide-box li {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .guide-box ul {
+      padding-left: 18px;
+      margin: 0;
+    }
   </style>
 </head>
 <body>
@@ -79,10 +106,22 @@
       </div>
     </div>
 
-    <div class="game-info">
-      <h2>About This Game</h2>
-      <p id="gameDesc"></p>
-    </div>
+    <section class="game-info" style="margin-top:28px;">
+      <h2 id="aboutHeading">About This Game</h2>
+      <p id="gameDesc" style="margin-bottom:12px;"></p>
+
+      <div class="game-guide-grid">
+        <div class="guide-box">
+          <h3>🎮 How to Play &amp; Controls</h3>
+          <p id="gameControls"></p>
+        </div>
+
+        <div class="guide-box">
+          <h3>💡 Tips &amp; Scoring</h3>
+          <ul id="gameTips"></ul>
+        </div>
+      </div>
+    </section>
 
     <div class="section-header">
       <h2>More Games</h2>
@@ -90,20 +129,57 @@
     <section class="bento-grid" id="relatedGrid"></section>
   </main>
 
+  <footer class="footer">
+    <p>
+      © <span id="year"></span> White Panther Games •
+      <a href="about.html" style="color:#38bdf8;">About Us</a> •
+      <a href="contact.html" style="color:#38bdf8;">Contact</a> •
+      <a href="privacy.html" style="color:#38bdf8;">Privacy Policy</a> •
+      <a href="terms.html" style="color:#38bdf8;">Terms of Use</a>
+    </p>
+  </footer>
+
   <button id="exitFsBtn" class="exit-fs-btn hidden">✕ Exit Fullscreen</button>
 
   <script src="js/games.js"></script>
   <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
     const params = new URLSearchParams(window.location.search);
     const gameId = params.get("game");
     const currentGame = GAMES.find((g) => g.id === gameId) || GAMES[0];
 
-    document.title = `${currentGame.title} — White Panther Games`;
+    document.title = `${currentGame.title} — Play Free Online | White Panther Games`;
     document.getElementById("gameFrame").src = currentGame.url;
     document.getElementById("gameThumb").src = currentGame.thumbnail;
     document.getElementById("gameTitle").textContent = currentGame.title;
     document.getElementById("gameCategory").textContent = currentGame.category;
-    document.getElementById("gameDesc").textContent = currentGame.description;
+    document.getElementById("aboutHeading").textContent = `About ${currentGame.title}`;
+
+    const baseDesc = currentGame.description || `${currentGame.title} is a free instant-play ${currentGame.category.toLowerCase()} game on White Panther Games.`;
+    document.getElementById("gameDesc").textContent =
+      `${baseDesc} Designed for zero-download browser play, ${currentGame.title} runs smoothly on desktop browsers, Chromebooks, and mobile touchscreens while automatically saving your personal best score locally.`;
+
+    const defaultControlsByCategory = {
+      Puzzle: "Use your mouse or touchscreen to click, tap, or drag pieces on the board. On desktop keyboards, Arrow keys, Enter, and Backspace are also supported for fast input.",
+      Arcade: "Use Arrow keys, WASD, or Spacebar on desktop — or tap and hold the on-screen touch buttons on mobile phones and tablets — to steer, jump, or fire.",
+      Action: "Move with WASD or Arrow keys and trigger attacks or special abilities with J, K, L, Space, or the on-screen action buttons.",
+      Car: "Steer left and right using A/D, Left/Right Arrow keys, or tap/swipe on the left and right sides of the track to dodge traffic and collect boosts.",
+      "2 Player": "Play solo against a smart CPU opponent or share one keyboard in local 2-Player mode (Player 1 uses WASD + J/K/L; Player 2 uses Arrow Keys + 1/2/3)."
+    };
+
+    document.getElementById("gameControls").textContent =
+      currentGame.controls ||
+      defaultControlsByCategory[currentGame.category] ||
+      "Use your keyboard (Arrow keys, WASD, Space) or on-screen touch buttons to control the action. Click Fullscreen above for a larger view.";
+
+    const defaultTips = [
+      "Your highest score and streak are saved automatically in your browser.",
+      "Use the speaker icon in the game header anytime to toggle synthesized sound effects.",
+      "Click Fullscreen above the description for distraction-free play on laptop or mobile."
+    ];
+    const tipsList = Array.isArray(currentGame.tips) ? currentGame.tips : defaultTips;
+    document.getElementById("gameTips").innerHTML = tipsList.map((t) => `<li>${t}</li>`).join("");
 
     const playerWrapper = document.getElementById("playerWrapper");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
