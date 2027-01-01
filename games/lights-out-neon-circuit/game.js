@@ -24,6 +24,7 @@ bestVal.textContent = bestMoves;
 
 let solutionMoves = new Set();
 let hintCell = null;
+let levelClearBanner = '';
 
 function initAudio() {
   if (!audioCtx) {
@@ -71,7 +72,7 @@ muteBtn.addEventListener('click', () => {
 
 if (hintBtn) {
   hintBtn.addEventListener('click', () => {
-    if (gameState !== 'PLAYING' || solutionMoves.size === 0) return;
+    if (gameState !== 'PLAYING' || levelClearBanner || solutionMoves.size === 0) return;
     const firstKey = solutionMoves.values().next().value;
     const [r, c] = firstKey.split(',').map(Number);
     hintCell = { r, c };
@@ -81,7 +82,7 @@ if (hintBtn) {
 
 if (resetBtn) {
   resetBtn.addEventListener('click', () => {
-    if (gameState !== 'PLAYING') return;
+    if (gameState !== 'PLAYING' || levelClearBanner) return;
     sounds.click();
     initLevel(level);
   });
@@ -165,6 +166,7 @@ function startGame() {
   initAudio();
   sounds.start();
   level = 1;
+  levelClearBanner = '';
   initLevel(level);
   gameState = 'PLAYING';
   overlay.style.opacity = '0';
@@ -174,7 +176,7 @@ function startGame() {
 startBtn.addEventListener('click', startGame);
 
 function handleCanvasInteraction(clientX, clientY) {
-  if (gameState !== 'PLAYING') return;
+  if (gameState !== 'PLAYING' || levelClearBanner) return;
 
   const rect = canvas.getBoundingClientRect();
   const scaleX = canvas.width / rect.width;
@@ -202,15 +204,18 @@ function handleCanvasInteraction(clientX, clientY) {
         overlay.style.opacity = '1';
         overlay.style.pointerEvents = 'auto';
       } else {
-        level++;
+        const clearedLevel = level;
+        levelClearBanner = `LEVEL ${clearedLevel} CLEARED!`;
         if (bestMoves === 0 || moves < bestMoves) {
           bestMoves = moves;
           localStorage.setItem('neon_circuit_best', bestMoves);
           bestVal.textContent = bestMoves;
         }
         setTimeout(() => {
+          levelClearBanner = '';
+          level++;
           initLevel(level);
-        }, 400);
+        }, 950);
       }
     }
   }
@@ -305,6 +310,25 @@ function draw() {
 
         ctx.restore();
       }
+    }
+
+    // Level Cleared Celebration Banner
+    if (levelClearBanner) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.fillRect(0, canvas.height / 2 - 36, canvas.width, 72);
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(0, canvas.height / 2 - 36, canvas.width, 72);
+
+      ctx.fillStyle = '#22c55e';
+      ctx.shadowColor = '#22c55e';
+      ctx.shadowBlur = 14;
+      ctx.font = 'bold 26px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(levelClearBanner, canvas.width / 2, canvas.height / 2);
+      ctx.restore();
     }
   }
 
