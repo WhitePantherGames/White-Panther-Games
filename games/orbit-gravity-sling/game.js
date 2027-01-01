@@ -125,11 +125,10 @@ function initLevel() {
   ship.active = false;
   ship.trail = [];
 
-     planets = [
-    { x: width * 0.28, y: height * 0.35, radius: 30, mass: 1100, color: '#38bdf8' },
-    { x: width * 0.72, y: height * 0.52, radius: 36, mass: 1500, color: '#ec4899' },
-    { x: width * 0.5, y: height * 0.18, radius: 22, mass: 750, color: '#22c55e' }
+      planets = [
+    { x: width * 0.52, y: height * 0.36, radius: 32, mass: 1150, color: '#38bdf8' }
   ];
+
 
   orbs = [];
   debrisList = [];
@@ -366,11 +365,22 @@ function update(dt) {
           scoreEl.textContent = score;
           playSound('score');
 
-          // Check if all orbs collected
+          //          // Check if all orbs collected
           if (orbs.every(item => item.collected)) {
             score += 500; // Bonus
+            scoreEl.textContent = score;
+
+            // Gradually add a 2nd and 3rd planet as waves are cleared
+            if (planets.length === 1) {
+              planets.push({ x: width * 0.25, y: height * 0.55, radius: 26, mass: 950, color: '#ec4899' });
+            } else if (planets.length === 2) {
+              planets.push({ x: width * 0.75, y: height * 0.28, radius: 24, mass: 850, color: '#22c55e' });
+            }
+
             spawnOrbs(4);
             spawnDebris(1); // Add difficulty
+          }
+
           }
         }
       }
