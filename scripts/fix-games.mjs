@@ -3,6 +3,7 @@ import path from "node:path";
 
 const API_KEY = process.env.GEMINI_API_KEY;
 const FULL_XMLNS = `xmlns="${["http://", "www.w3.org", "/2000/svg"].join("")}"`;
+const THREE_CDN = ["https://", "cdn.jsdelivr.net", "/npm/three@0.160.0/build/three.min.js"].join("");
 const SFX_TAG = `<script src="../../js/sfx.js"></script>`;
 
 const FALLBACK_SVG = `<svg ${FULL_XMLNS} viewBox="0 0 256 256">
@@ -17,13 +18,26 @@ const gamesJs = fs.readFileSync("js/games.js", "utf8");
 const entries = [...gamesJs.matchAll(/id:\s*"([^"]+)"[\s\S]*?title:\s*"([^"]+)"[\s\S]*?category:\s*"([^"]+)"/g)];
 
 let repairedIcons = 0;
-let injectedSfx = 0;
+let repairedHtmlCount = 0;
 
-function ensureSfxInHtml(htmlPath) {
+function repairHtml(htmlPath) {
   if (!fs.existsSync(htmlPath)) return false;
   let html = fs.readFileSync(htmlPath, "utf8");
-  if (html.includes("js/sfx.js")) return false;
+  const original = html;
 
+  // 1. Fix doubled quotes ("") from spreadsheet/CSV exports
+  if (html.includes('""')) {
+    html = html.replace(/""/g, '"');
+  }
+
+  // 2. Fix truncated jsdelivr Three.js URLs
+  html = html.replace(
+    /src=["']https:\/\/jsdelivr\.net(?:\/npm\/three[^"']*)?["']/gi,
+    `src="${THREE_CDN}"`
+  );
+
+  // 3. Ensure sfx.js loads BEFORE ./game.js
+  html = html.replace(/\s*<script\s+src=["']\.\.\/\.\.\/js\/sfx\.js["']>\s*<\/script>/gi, "");
   if (/<script\s+src=["']\.\/game\.js["']/i.test(html)) {
     html = html.replace(/<script\s+src=["']\.\/game\.js["']/i, `${SFX_TAG}\n  $&`);
   } else if (/<\/body>/i.test(html)) {
@@ -31,13 +45,20 @@ function ensureSfxInHtml(htmlPath) {
   } else {
     html += `\n${SFX_TAG}\n`;
   }
-  fs.writeFileSync(htmlPath, html, "utf8");
-  return true;
+
+  if (html !== original) {
+    fs.writeFileSync(htmlPath, html, "utf8");
+    return true;
+  }
+  return false;
 }
 
 for (const [, id, title, category] of entries) {
   const dir = path.join("games", id);
-  if (!fs.existsSync(dir)) continue;
+  if (!fs.existsSync(dir)) {
+    console.log(`⚠️  Missing folder: games/${id}`);
+    continue;
+  }
 
   // 1. Repair favicon.svg if present
   const svgPath = path.join(dir, "favicon.svg");
@@ -54,11 +75,17 @@ for (const [, id, title, category] of entries) {
     repairedIcons++;
   }
 
-  // 2. Check if style.css or game.js is missing/broken
   const cssPath = path.join(dir, "style.css");
   const jsPath = path.join(dir, "game.js");
   const htmlPath = path.join(dir, "index.html");
 
+  // 2. Clean doubled quotes, fix Three.js CDN URLs, and order sfx.js before game.js
+  if (repairHtml(htmlPath)) {
+    repairedHtmlCount++;
+    console.log(`🔧 Repaired index.html for: ${id}`);
+  }
+
+  // 3. Check if style.css or game.js is missing/broken
   if (fs.existsSync(htmlPath) && fs.existsSync(cssPath) && fs.existsSync(jsPath)) {
     const css = fs.readFileSync(cssPath, "utf8");
     const js = fs.readFileSync(jsPath, "utf8");
@@ -66,8 +93,9 @@ for (const [, id, title, category] of entries) {
     let jsValid = true;
     try {
       new Function(js);
-    } catch {
+    } catch (err) {
       jsValid = false;
+      console.log(`❌ JS SyntaxError in ${id}/game.js: ${err.message}`);
     }
 
     if ((css.length < 150 || js.length < 300 || !jsValid) && API_KEY) {
@@ -108,12 +136,20 @@ Return ONLY valid JSON:
       }
       await new Promise(r => setTimeout(r, 3000));
     }
-  }
 
-  // 3. Auto-inject ../../js/sfx.js into index.html
-  if (ensureSfxInHtml(htmlPath)) {
-    injectedSfx++;
+    // 4. Audit for missing DOM IDs referenced in game.js
+    const cleanHtml = fs.readFileSync(htmlPath, "utf8");
+    const cleanJs = fs.readFileSync(jsPath, "utf8");
+    const usedIds = [...cleanJs.matchAll(/getElementById\(["']([^"']+)["']\)/g)].map(m => m[1]);
+    const missingIds = [...new Set(usedIds)].filter(
+      domId => !cleanHtml.includes(`id="${domId}"`) && !cleanHtml.includes(`id='${domId}'`)
+    );
+    if (missingIds.length) {
+      console.log(`⚠️  ${id} is missing HTML IDs: ${missingIds.join(", ")}`);
+    }
+  } else {
+    console.log(`⚠️  ${id} is missing one or more core files (index.html / style.css / game.js)`);
   }
 }
 
-console.log(`Checked ${entries.length} games, repaired ${repairedIcons} SVG icons, and injected sfx.js into ${injectedSfx} games.`);
+console.log(`Checked ${entries.length} games, repaired ${repairedIcons} SVG icons, and updated ${repairedHtmlCount} HTML files.`);
