@@ -61,7 +61,7 @@ function playSound(type) {
 }
 
 // Game Constants & Variables
-const RADIUS = 2; // Axial coordinate radius (board diameter = 5x5 layout approximately)
+const RADIUS = 2; // Axial coordinate radius (19-hex board)
 let grid = {}; // Key: "q,r", Value: number value (e.g. 2, 4, 8...)
 let score = 0;
 let bestScore = parseInt(localStorage.getItem('hexa_best') || '0', 10);
@@ -119,7 +119,7 @@ function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
     canvas.width = rect.width * window.devicePixelRatio;
     canvas.height = rect.height * window.devicePixelRatio;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
     draw();
 }
 window.addEventListener('resize', resizeCanvas);
@@ -133,10 +133,10 @@ function initGame() {
     overlay.style.opacity = '0';
     setTimeout(() => overlay.style.display = 'none', 300);
 
-    // Spawn initial tiles
-    spawnRandomTile();
-    spawnRandomTile();
-    spawnRandomTile();
+    // Spawn 5 initial tiles so the board feels lively right away
+    for (let i = 0; i < 5; i++) {
+        spawnRandomTile();
+    }
     resizeCanvas();
 }
 
@@ -146,8 +146,7 @@ function spawnRandomTile() {
     if (empty.length === 0) return false;
 
     const spot = empty[Math.floor(Math.random() * empty.length)];
-    // Mostly 2, occasionally 4
-    const val = Math.random() < 0.8 ? 2 : 4;
+    const val = Math.random() < 0.75 ? 2 : 4;
     grid[keyStr(spot.q, spot.r)] = val;
     return true;
 }
@@ -157,7 +156,6 @@ function checkGameOver() {
     const empty = valid.filter(c => !grid[keyStr(c.q, c.r)]);
     if (empty.length > 0) return false;
 
-    // Check if any adjacent match exists
     for (let c of valid) {
         let k1 = keyStr(c.q, c.r);
         let val = grid[k1];
@@ -180,23 +178,22 @@ let originY = 0;
 function updateHexMetrics() {
     const width = canvas.width / window.devicePixelRatio;
     const height = canvas.height / window.devicePixelRatio;
-    // Radius = 2 means max distance across q is 4. Hex width = sqrt(3)*size
-    hexSize = Math.min(width, height) / 11;
+    hexSize = Math.min(width, height) / 9.5;
     originX = width / 2;
     originY = height / 2;
 }
 
 function axialToPixel(q, r) {
-    const x = hexSize * (Math.sqrt(3) * q + Math.sqrt(3)/2 * r);
-    const y = hexSize * (3/2 * r);
+    const x = hexSize * (Math.sqrt(3) * q + Math.sqrt(3) / 2 * r);
+    const y = hexSize * (3 / 2 * r);
     return { x: originX + x, y: originY + y };
 }
 
 function pixelToAxial(x, y) {
     const ptX = x - originX;
     const ptY = y - originY;
-    const q = (Math.sqrt(3)/3 * ptX - 1/3 * ptY) / hexSize;
-    const r = (2/3 * ptY) / hexSize;
+    const q = (Math.sqrt(3) / 3 * ptX - 1 / 3 * ptY) / hexSize;
+    const r = (2 / 3 * ptY) / hexSize;
     return axialRound(q, r);
 }
 
@@ -251,6 +248,22 @@ function draw() {
         drawHexagon(pt.x, pt.y, hexSize - 2, '#334155', '#475569', 1);
     }
 
+    // Highlight valid adjacent moves/merges when a tile is selected
+    if (selectedKey && grid[selectedKey]) {
+        const [sq, sr] = selectedKey.split(',').map(Number);
+        const selVal = grid[selectedKey];
+        for (const dir of directions) {
+            const nq = sq + dir.q;
+            const nr = sr + dir.r;
+            const nk = keyStr(nq, nr);
+            if (!valid.some(c => c.q === nq && c.r === nr)) continue;
+            if (!grid[nk] || grid[nk] === selVal) {
+                const pt = axialToPixel(nq, nr);
+                drawHexagon(pt.x, pt.y, hexSize - 4, 'rgba(56, 189, 248, 0.16)', '#38bdf8', 2);
+            }
+        }
+    }
+
     // Draw filled tiles
     for (let c of valid) {
         const k = keyStr(c.q, c.r);
@@ -259,9 +272,9 @@ function draw() {
 
         const pt = axialToPixel(c.q, c.r);
         const colors = getTileColor(val);
-        
+
         let isSelected = (selectedKey === k);
-        let stroke = isSelected ? '#38bdf8' : '#1e293b';
+        let stroke = isSelected ? '#facc15' : '#1e293b';
         let width = isSelected ? 4 : 2;
 
         drawHexagon(pt.x, pt.y, hexSize - 3, colors.bg, stroke, width);
@@ -271,6 +284,19 @@ function draw() {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(val, pt.x, pt.y);
+    }
+}
+
+function finishTurn() {
+    spawnRandomTile();
+    if (checkGameOver()) {
+        gameActive = false;
+        playSound('gameover');
+        overlayTitle.textContent = 'Game Over';
+        overlayDesc.textContent = `Final Score: ${score}. Better luck next time!`;
+        startBtn.textContent = 'Play Again';
+        overlay.style.display = 'flex';
+        setTimeout(() => overlay.style.opacity = '1', 10);
     }
 }
 
@@ -286,82 +312,77 @@ function handleTouch(clientX, clientY) {
     const axial = pixelToAxial(x, y);
     const k = keyStr(axial.q, axial.r);
 
-    // Verify valid coordinate
     const valid = getValidCoordinates();
     const exists = valid.some(c => c.q === axial.q && c.r === axial.r);
     if (!exists) return;
 
-    playSound('click');
-
-    if (!grid[k]) {
-        // Tapped empty space, clear selection
-        selectedKey = null;
+    if (selectedKey === null) {
+        if (grid[k]) {
+            selectedKey = k;
+            playSound('click');
+        }
         draw();
         return;
     }
 
-    if (selectedKey === null) {
-        selectedKey = k;
-    } else if (selectedKey === k) {
-        // Deselect
+    if (selectedKey === k) {
         selectedKey = null;
-    } else {
-        // Check if selectedKey and k are adjacent and match value
-        let [sq, sr] = selectedKey.split(',').map(Number);
-        let isAdjacent = directions.some(d => sq + d.q === axial.q && sr + d.r === axial.r);
-
-        if (isAdjacent && grid[selectedKey] === grid[k]) {
-            // MERGE!
-            let newVal = grid[k] * 2;
-            grid[k] = newVal;
-            delete grid[selectedKey];
-
-            score += newVal;
-            scoreEl.textContent = score;
-            if (score > bestScore) {
-                bestScore = score;
-                bestScoreEl.textContent = bestScore;
-                localStorage.setItem('hexa_best', bestScore);
-            }
-
-            playSound('merge');
-            selectedKey = null;
-
-            // Spawn new tile after successful move
-            spawnRandomTile();
-
-            if (checkGameOver()) {
-                gameActive = false;
-                playSound('gameover');
-                overlayTitle.textContent = 'Game Over';
-                overlayDesc.textContent = `Final Score: ${score}. Better luck next time!`;
-                startBtn.textContent = 'Play Again';
-                overlay.style.display = 'flex';
-                setTimeout(() => overlay.style.opacity = '1', 10);
-            }
-        } else {
-            // Switch selection if valid tile
-            selectedKey = k;
-        }
+        playSound('click');
+        draw();
+        return;
     }
-    draw();
+
+const [sq, sr] = selectedKey.split(',').map(Number);
+const isAdjacent = directions.some(d => sq + d.q === axial.q && sr + d.r === axial.r);
+// 1. Slide selected tile into an adjacent empty hex
+if (!grid[k]) {
+if (isAdjacent) {
+grid[k] = grid[selectedKey];
+delete grid[selectedKey];
+selectedKey = null;
+playSound('click');
+finishTurn();
+} else {
+selectedKey = null;
+playSound('click');
 }
-
+draw();
+return;
+}
+// 2. Merge selected tile into an adjacent matching tile
+if (isAdjacent && grid[selectedKey] === grid[k]) {
+const newVal = grid[k] * 2;
+grid[k] = newVal;
+delete grid[selectedKey];
+score += newVal;
+scoreEl.textContent = score;
+if (score > bestScore) {
+bestScore = score;
+bestScoreEl.textContent = bestScore;
+localStorage.setItem('hexa_best', bestScore);
+}
+playSound('merge');
+selectedKey = null;
+finishTurn();
+} else {
+// Switch selection to the newly clicked tile
+selectedKey = k;
+playSound('click');
+}
+draw();
+}
 canvas.addEventListener('pointerdown', (e) => {
-    handleTouch(e.clientX, e.clientY);
+handleTouch(e.clientX, e.clientY);
 });
-
 startBtn.addEventListener('click', () => {
-    initAudio();
-    playSound('click');
-    initGame();
+initAudio();
+playSound('click');
+initGame();
 });
-
 muteBtn.addEventListener('click', () => {
-    initAudio();
-    isMuted = !isMuted;
-    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+initAudio();
+isMuted = !isMuted;
+muteBtn.textContent = isMuted ? '🔇' : '🔊';
 });
-
 // Initial setup render
 resizeCanvas();
