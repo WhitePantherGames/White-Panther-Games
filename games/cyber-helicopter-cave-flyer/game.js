@@ -248,11 +248,15 @@ function update() {
     const lastSegment = cave[cave.length - 1];
     const clientH = canvas.clientHeight;
     const minWall = Math.max(20, Math.round(clientH * 0.08));
-    // Wide gap for beginners (66% of height at score 0, gradually narrowing to 48%)
-    const gapRatio = Math.max(0.48, 0.66 - score * 0.0015);
-    const tunnelGap = Math.max(190, Math.round(clientH * gapRatio));
+  // Keep 68% wide open until score 25 (~8-10 seconds), then narrow gradually
+    const effectiveScore = Math.max(0, score - 25);
+    const gapRatio = Math.max(0.48, 0.68 - effectiveScore * 0.0012);
+    const tunnelGap = Math.max(195, Math.round(clientH * gapRatio));
 
-    const heightChange = (Math.random() - 0.5) * 28;
+       // Gentle waves during the first 25 points, normal waves after
+    const waveSize = score < 25 ? 16 : 28;
+    const heightChange = (Math.random() - 0.5) * waveSize;
+    
     let newTop = lastSegment.top + heightChange;
     const maxTop = clientH - tunnelGap - minWall;
 
