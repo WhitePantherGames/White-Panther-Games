@@ -386,7 +386,6 @@ function update(dt) {
       }
     }
   }
-}
 
 function render() {
   ctx.clearRect(0, 0, width, height);
