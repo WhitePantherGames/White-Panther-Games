@@ -297,3 +297,16 @@ body {
     grid-auto-rows: 120px;
   }
 }
+.site-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .site-logo {
+    height: 36px;
+  }
+}
