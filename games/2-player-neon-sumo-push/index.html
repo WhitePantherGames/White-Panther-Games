@@ -1,70 +1,70 @@
 <!DOCTYPE html>
-<html lang=""en"">
+<html lang="en">
 <head>
-    <meta charset=""UTF-8"">
-    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>2-Player Neon Sumo Push - White Panther Games</title>
-    <link rel=""stylesheet"" href=""./style.css"">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div class=""game-container"">
-        <header class=""game-header"">
-            <a href=""../../index.html"" class=""back-link"">← White Panther Games</a>
-            <div class=""header-controls"">
-                <button id=""mute-btn"" aria-label=""Mute Sound"">🔊</button>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../../index.html" class="back-link">← White Panther Games</a>
+            <div class="header-controls">
+                <button id="mute-btn" aria-label="Mute Sound">🔊</button>
             </div>
         </header>
 
-        <div class=""score-board"">
-            <div class=""player-score p1-score"">
-                <span class=""label"">Player 1 (Cyan)</span>
-                <span id=""p1-wins"">0</span>
+        <div class="score-board">
+            <div class="player-score p1-score">
+                <span class="label">Player 1 (Cyan)</span>
+                <span id="p1-wins">0</span>
             </div>
-            <div class=""versus"">VS</div>
-            <div class=""player-score p2-score"">
-                <span class=""label"">Player 2 (Magenta)</span>
-                <span id=""p2-wins"">0</span>
+            <div class="versus">VS</div>
+            <div class="player-score p2-score">
+                <span class="label">Player 2 (Magenta)</span>
+                <span id="p2-wins">0</span>
             </div>
         </div>
 
-        <div class=""canvas-wrapper"">
-            <canvas id=""gameCanvas"" width=""800"" height=""600""></canvas>
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
             
-            <div id=""overlay"" class=""overlay"">
-                <h1 id=""overlay-title"">NEON SUMO PUSH</h1>
-                <p id=""overlay-desc"">Push opponent out of the ring! P1: WASD + Space to Dash. P2: Arrow Keys + Enter to Dash.</p>
-                <button id=""start-btn"" class=""neon-btn"">START BATTLE</button>
+            <div id="overlay" class="overlay">
+                <h1 id="overlay-title">NEON SUMO PUSH</h1>
+                <p id="overlay-desc">Push opponent out of the ring! P1: WASD + Space to Dash. P2: Arrow Keys + Enter to Dash.</p>
+                <button id="start-btn" class="neon-btn">START BATTLE</button>
             </div>
         </div>
 
-        <div class=""touch-controls"">
-            <div class=""touch-group"">
-                <div class=""touch-label"">P1 (Move: D-Pad, Dash: 🚀)</div>
-                <div class=""dpad"">
-                    <button class=""t-btn"" data-p=""1"" data-action=""up"">⬆️</button>
-                    <div class=""dpad-row"">
-                        <button class=""t-btn"" data-p=""1"" data-action=""left"">⬅️</button>
-                        <button class=""t-btn dash-btn"" data-p=""1"" data-action=""dash"">🚀</button>
-                        <button class=""t-btn"" data-p=""1"" data-action=""right"">➡️</button>
+        <div class="touch-controls">
+            <div class="touch-group">
+                <div class="touch-label">P1 (Move: D-Pad, Dash: 🚀)</div>
+                <div class="dpad">
+                    <button class="t-btn" data-p="1" data-action="up">⬆️</button>
+                    <div class="dpad-row">
+                        <button class="t-btn" data-p="1" data-action="left">⬅️</button>
+                        <button class="t-btn dash-btn" data-p="1" data-action="dash">🚀</button>
+                        <button class="t-btn" data-p="1" data-action="right">➡️</button>
                     </div>
-                    <button class=""t-btn"" data-p=""1"" data-action=""down"">⬇️</button>
+                    <button class="t-btn" data-p="1" data-action="down">⬇️</button>
                 </div>
             </div>
-            <div class=""touch-group"">
-                <div class=""touch-label"">P2 (Move: D-Pad, Dash: 🚀)</div>
-                <div class=""dpad"">
-                    <button class=""t-btn"" data-p=""2"" data-action=""up"">⬆️</button>
-                    <div class=""dpad-row"">
-                        <button class=""t-btn"" data-p=""2"" data-action=""left"">⬅️</button>
-                        <button class=""t-btn dash-btn"" data-p=""2"" data-action=""dash"">🚀</button>
-                        <button class=""t-btn"" data-p=""2"" data-action=""right"">➡️</button>
+            <div class="touch-group">
+                <div class="touch-label">P2 (Move: D-Pad, Dash: 🚀)</div>
+                <div class="dpad">
+                    <button class="t-btn" data-p="2" data-action="up">⬆️</button>
+                    <div class="dpad-row">
+                        <button class="t-btn" data-p="2" data-action="left">⬅️</button>
+                        <button class="t-btn dash-btn" data-p="2" data-action="dash">🚀</button>
+                        <button class="t-btn" data-p="2" data-action="right">➡️</button>
                     </div>
-                    <button class=""t-btn"" data-p=""2"" data-action=""down"">⬇️</button>
+                    <button class="t-btn" data-p="2" data-action="down">⬇️</button>
                 </div>
             </div>
         </div>
     </div>
-    <script src=""./game.js""></script>
-  <script src="../../js/sfx.js"></script>
+    <script src="../../js/sfx.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>
