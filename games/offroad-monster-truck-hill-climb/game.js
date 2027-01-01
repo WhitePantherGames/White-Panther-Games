@@ -97,7 +97,7 @@ let particles = [];
 
 // Truck Physics & State
 let truck = {
-    x: 150,
+    x: 180,
     y: 200,
     vx: 0,
     vy: 0,
@@ -123,46 +123,46 @@ const keys = {
 function generateTerrain() {
     terrainPoints = [];
     fuelCans = [];
-    for (let x = -200; x < 20000; x += 30) {
-        let y = 320 + 
-                Math.sin(x * 0.003) * 120 + 
-                Math.sin(x * 0.01) * 40 + 
-                Math.cos(x * 0.0008) * 180;
+    const baseH = (canvas.height || 450) * 0.62;
+    for (let x = -300; x < 25000; x += 30) {
+        let y = baseH +
+                Math.sin(x * 0.003) * 75 +
+                Math.sin(x * 0.01) * 28 +
+                Math.sin(x * 0.0008) * 90;
         terrainPoints.push({ x: x, y: y });
 
-        // Spawn fuel cans randomly on hills
-        if (x > 500 && x % 900 === 0 && Math.random() > 0.2) {
-            fuelCans.push({ x: x, y: y - 50, collected: false });
+        // Spawn fuel cans along hills
+        if (x > 450 && x % 750 === 0) {
+            fuelCans.push({ x: x, y: y - 42, collected: false });
         }
     }
 }
 
 function getTerrainHeight(x) {
-    if (terrainPoints.length === 0) return 350;
-    // Binary or simple linear search since terrainPoints are evenly spaced
-    let index = Math.floor((x + 200) / 30);
+    if (terrainPoints.length === 0) return (canvas.height || 450) * 0.62;
+    let index = Math.floor((x + 300) / 30);
     if (index < 0) index = 0;
     if (index >= terrainPoints.length - 1) index = terrainPoints.length - 2;
-    
+
     let p1 = terrainPoints[index];
     let p2 = terrainPoints[index + 1];
-    if (!p1 || !p2) return 350;
-    
+    if (!p1 || !p2) return (canvas.height || 450) * 0.62;
+
     let t = (x - p1.x) / (p2.x - p1.x);
     return p1.y + t * (p2.y - p1.y);
 }
 
 function resetGame() {
     generateTerrain();
-    truck.x = 150;
-    truck.y = getTerrainHeight(truck.x) - 100;
+    truck.x = 180;
+    truck.y = getTerrainHeight(truck.x) - truck.wheelRadius;
     truck.vx = 0;
     truck.vy = 0;
     truck.angle = 0;
     truck.vAngle = 0;
     score = 0;
     fuel = 100;
-    cameraX = 0;
+    cameraX = truck.x - 220;
     particles = [];
     playSound('start');
 }
@@ -254,14 +254,14 @@ function update() {
 
     if (truck.y > wheelBaseY) {
         truck.y = wheelBaseY;
-        truck.vy = -truck.vy * 0.2; // Bounce damping
-        truck.vx *= 0.95; // Ground friction
-        
+        truck.vy = -truck.vy * 0.2;
+        truck.vx *= 0.95;
+
         // Align angle with terrain slope smoothly
         let hAhead = getTerrainHeight(truck.x + 20);
         let hBehind = getTerrainHeight(truck.x - 20);
         let targetAngle = Math.atan2(hAhead - hBehind, 40);
-        
+
         truck.angle += (targetAngle - truck.angle) * 0.2;
         truck.vAngle *= 0.5;
     } else {
@@ -278,7 +278,7 @@ function update() {
     }
 
     // Score calculation (Distance in meters)
-    score = Math.max(score, Math.floor((truck.x - 150) / 10));
+    score = Math.max(score, Math.floor((truck.x - 180) / 10));
     if (score > highScore) {
         highScore = score;
         localStorage.setItem('op_monster_highscore', highScore);
@@ -288,7 +288,7 @@ function update() {
     fuelDisplay.innerText = `FUEL: ${Math.ceil(fuel)}%`;
 
     // Camera Follow
-    cameraX = truck.x - 250;
+    cameraX = truck.x - 220;
 
     // Collect Fuel Cans
     for (let can of fuelCans) {
@@ -315,108 +315,97 @@ function gameOver(reason) {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    const targetCamY = truck.y - canvas.height * 0.65;
+
     ctx.save();
-    ctx.translate(-cameraX, 0);
+    ctx.translate(-cameraX, -targetCamY);
 
-    // Background Sky Gradient / Scenery Elements
-    ctx.fillStyle = '#0284c7';
-    ctx.fillRect(cameraX, 0, canvas.width, canvas.height);
-
-    // Parallax Mountain Background
-    ctx.fillStyle = '#0369a1';
-    ctx.beginPath();
-    ctx.moveTo(cameraX, 300);
-    for (let x = cameraX - 100; x < cameraX + canvas.width + 100; x += 100) {
-        let my = 200 + Math.sin(x * 0.001) * 80;
-        ctx.lineTo(x, my);
-    }
-    ctx.lineTo(cameraX + canvas.width + 100, 450);
-    ctx.lineTo(cameraX - 100, 450);
-    ctx.fill();
-
-    // Draw Terrain Ground
-    ctx.fillStyle = '#15803d';
-    ctx.beginPath();
-    if (terrainPoints.length > 0) {
-        ctx.moveTo(terrainPoints[0].x, terrainPoints[0].y);
-        for (let pt of terrainPoints) {
-            ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.lineTo(terrainPoints[terrainPoints.length - 1].x, 800);
-        ctx.lineTo(terrainPoints[0].x, 800);
-        ctx.fill();
-    }
-
-    // Draw Fuel Cans
-    for (let can of fuelCans) {
-        if (!can.collected) {
-            ctx.fillStyle = '#ef4444';
-            ctx.fillRect(can.x - 12, can.y - 18, 24, 30);
-            ctx.fillStyle = '#f8fafc';
-            ctx.fillRect(can.x - 6, can.y - 10, 12, 14);
-            ctx.fillStyle = '#b91c1c';
-            ctx.fillRect(can.x - 4, can.y - 24, 8, 6);
-        }
-    }
-
-    // Draw Monster Truck
-    ctx.save();
-    ctx.translate(truck.x, truck.y);
-    ctx.rotate(truck.angle);
-
-    // Truck Chassis / Body
-    ctx.fillStyle = '#dc2626'; // White Panther Red/Orange accent vibe
-    ctx.fillRect(-truck.width / 2, -truck.height - 10, truck.width, truck.height);
-    
-    // Cabin / Windows
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(-truck.width / 4, -truck.height - 25, truck.width / 2, 18);
-
-    // Roll Cage / Details
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(-truck.width / 2, -truck.height - 10, truck.width, truck.height);
-
-    // Giant Wheels
-    drawWheel(-truck.wheelDist / 2, truck.height / 2 - 5);
-    drawWheel(truck.wheelDist / 2, truck.height / 2 - 5);
-
-    ctx.restore();
-    ctx.restore();
+// Background Sky covering full camera view
+ctx.fillStyle = '#0284c7';
+ctx.fillRect(cameraX, targetCamY, canvas.width, canvas.height);
+// Parallax Mountain Background
+ctx.fillStyle = '#0369a1';
+ctx.beginPath();
+ctx.moveTo(cameraX, targetCamY + canvas.height * 0.65);
+for (let x = cameraX - 100; x < cameraX + canvas.width + 100; x += 100) {
+let my = targetCamY + canvas.height * 0.45 + Math.sin(x * 0.001) * 70;
+ctx.lineTo(x, my);
 }
-
+ctx.lineTo(cameraX + canvas.width + 100, targetCamY + canvas.height + 200);
+ctx.lineTo(cameraX - 100, targetCamY + canvas.height + 200);
+ctx.fill();
+// Draw Terrain Ground
+ctx.fillStyle = '#15803d';
+ctx.beginPath();
+if (terrainPoints.length > 0) {
+ctx.moveTo(terrainPoints[0].x, terrainPoints[0].y);
+for (let pt of terrainPoints) {
+ctx.lineTo(pt.x, pt.y);
+}
+ctx.lineTo(terrainPoints[terrainPoints.length - 1].x, targetCamY + canvas.height + 500);
+ctx.lineTo(terrainPoints[0].x, targetCamY + canvas.height + 500);
+ctx.fill();
+}
+// Draw Fuel Cans
+for (let can of fuelCans) {
+if (!can.collected) {
+ctx.fillStyle = '#ef4444';
+ctx.fillRect(can.x - 12, can.y - 18, 24, 30);
+ctx.fillStyle = '#f8fafc';
+ctx.fillRect(can.x - 6, can.y - 10, 12, 14);
+ctx.fillStyle = '#b91c1c';
+ctx.fillRect(can.x - 4, can.y - 24, 8, 6);
+}
+}
+// Draw Monster Truck
+ctx.save();
+ctx.translate(truck.x, truck.y);
+ctx.rotate(truck.angle);
+// Truck Chassis / Body
+ctx.fillStyle = '#dc2626';
+ctx.fillRect(-truck.width / 2, -truck.height - 10, truck.width, truck.height);
+// Cabin / Windows
+ctx.fillStyle = '#38bdf8';
+ctx.fillRect(-truck.width / 4, -truck.height - 25, truck.width / 2, 18);
+// Roll Cage / Details
+ctx.strokeStyle = '#0f172a';
+ctx.lineWidth = 4;
+ctx.strokeRect(-truck.width / 2, -truck.height - 10, truck.width, truck.height);
+// Giant Wheels
+drawWheel(-truck.wheelDist / 2, truck.height / 2 - 5);
+drawWheel(truck.wheelDist / 2, truck.height / 2 - 5);
+ctx.restore();
+ctx.restore();
+}
 function drawWheel(wx, wy) {
-    ctx.save();
-    ctx.translate(wx, wy);
-    // Rotate wheel based on distance traveled
-    ctx.rotate(truck.x * 0.05);
-
-    // Outer Tire
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath();
-    ctx.arc(0, 0, truck.wheelRadius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = '#0f172a';
-    ctx.stroke();
-
-    // Rim
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath();
-    ctx.arc(0, 0, truck.wheelRadius * 0.4, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
+ctx.save();
+ctx.translate(wx, wy);
+ctx.rotate(truck.x * 0.05);
+// Outer Tire
+ctx.fillStyle = '#1e293b';
+ctx.beginPath();
+ctx.arc(0, 0, truck.wheelRadius, 0, Math.PI * 2);
+ctx.fill();
+ctx.lineWidth = 5;
+ctx.strokeStyle = '#0f172a';
+ctx.stroke();
+// Rim
+ctx.fillStyle = '#38bdf8';
+ctx.beginPath();
+ctx.arc(0, 0, truck.wheelRadius * 0.4, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
 }
-
 // Main Game Loop
 function gameLoop() {
-    update();
-    draw();
-    requestAnimationFrame(gameLoop);
+update();
+draw();
+requestAnimationFrame(gameLoop);
 }
-
 // Initial setup
 generateTerrain();
+truck.x = 180;
+truck.y = getTerrainHeight(truck.x) - truck.wheelRadius;
+cameraX = truck.x - 220;
 draw();
 requestAnimationFrame(gameLoop);
