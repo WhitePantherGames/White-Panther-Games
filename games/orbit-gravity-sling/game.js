@@ -16,7 +16,7 @@ function resize() {
   canvas.height = rect.height * window.devicePixelRatio;
   width = rect.width;
   height = rect.height;
-  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
 }
 window.addEventListener('resize', resize);
 
@@ -418,11 +418,13 @@ function render() {
   }
 
   // Render Ship
+   // Render Ship
   ctx.save();
   ctx.translate(ship.x, ship.y);
   let angle = ship.active ? Math.atan2(ship.vy, ship.vx) : -Math.PI / 2;
   if (isDragging) {
-    angle = Math.atan2(dragCurrentY - dragStartY, dragCurrentX - dragStartX);
+    // Point the ship nose forward along the launch trajectory (opposite the pull)
+    angle = Math.atan2(-(dragCurrentY - dragStartY), -(dragCurrentX - dragStartX));
   }
   ctx.rotate(angle);
 
@@ -440,22 +442,31 @@ function render() {
   ctx.stroke();
   ctx.restore();
 
-  // Render Sling Aim Line
+  // Render Sling Aim Line + Forward Arrowhead
   if (isDragging) {
-    ctx.beginPath();
-    ctx.moveTo(ship.x, ship.y);
-    // Invert pull direction for visual trajectory feedback
     const aimX = ship.x - (dragCurrentX - dragStartX);
     const aimY = ship.y - (dragCurrentY - dragStartY);
+
+    ctx.beginPath();
+    ctx.moveTo(ship.x, ship.y);
     ctx.lineTo(aimX, aimY);
     ctx.strokeStyle = '#22c55e';
     ctx.lineWidth = 3;
-    ctx.setLineDash([4, 4]);
+    ctx.setLineDash([5, 5]);
     ctx.stroke();
     ctx.setLineDash([]);
+
+    // Draw solid arrowhead at the tip of the trajectory line
+    const headLen = 10;
+    ctx.beginPath();
+    ctx.moveTo(aimX, aimY);
+    ctx.lineTo(aimX - headLen * Math.cos(angle - Math.PI / 6), aimY - headLen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(aimX - headLen * Math.cos(angle + Math.PI / 6), aimY - headLen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fillStyle = '#22c55e';
+    ctx.fill();
   }
 }
-
 // Initial setup
 resize();
 initLevel();
