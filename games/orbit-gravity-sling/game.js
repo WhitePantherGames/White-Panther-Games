@@ -137,12 +137,23 @@ function initLevel() {
   spawnDebris(3);
 }
 
+function getSafePoint(margin = 45) {
+  for (let tries = 0; tries < 25; tries++) {
+    const x = Math.random() * (width - margin * 2) + margin;
+    const y = Math.random() * (height * 0.65) + 45;
+    const nearPlanet = planets.some(p => Math.hypot(x - p.x, y - p.y) < p.radius + 36);
+    if (!nearPlanet) return { x, y };
+  }
+  return { x: width * 0.5, y: height * 0.5 };
+}
+
 function spawnOrbs(count) {
   for (let i = 0; i < count; i++) {
+    const pos = getSafePoint(40);
     orbs.push({
-      x: Math.random() * (width - 60) + 30,
-      y: Math.random() * (height * 0.6) + 50,
-      radius: 10,
+      x: pos.x,
+      y: pos.y,
+      radius: 11,
       collected: false,
       pulse: Math.random() * Math.PI
     });
@@ -151,15 +162,17 @@ function spawnOrbs(count) {
 
 function spawnDebris(count) {
   for (let i = 0; i < count; i++) {
+    const pos = getSafePoint(45);
     debrisList.push({
-      x: Math.random() * (width - 60) + 30,
-      y: Math.random() * (height * 0.6) + 50,
-      vx: (Math.random() - 0.5) * 1.5,
-      vy: (Math.random() - 0.5) * 1.5,
-      radius: 12
+      x: pos.x,
+      y: pos.y,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: (Math.random() - 0.5) * 0.9,
+      radius: 10
     });
   }
 }
+
 
 // Input handlers
 function getCanvasCoords(e) {
@@ -295,7 +308,14 @@ function update(dt) {
         return;
       }
     }
-
+ // Gentle damping + speed cap for smoother control
+  ship.vx *= 0.996;
+  ship.vy *= 0.996;
+  const spd = Math.hypot(ship.vx, ship.vy);
+  if (spd > 9.5) {
+    ship.vx = (ship.vx / spd) * 9.5;
+    ship.vy = (ship.vy / spd) * 9.5;
+  }
     // Update ship position
     ship.x += ship.vx;
     ship.y += ship.vy;
@@ -320,15 +340,21 @@ function update(dt) {
       ship.vy = -Math.abs(ship.vy) * 0.85;
     }
 
-    // Debris collision check
-    for (let d of debrisList) {
-      const dist = Math.hypot(ship.x - d.x, ship.y - d.y);
-      if (dist < ship.radius + d.radius) {
-        playSound('hit');
-        triggerGameOver("Probe collided with orbital space debris!");
-        return;
-      }
+   // Debris collision check (deflects probe instead of instant game over)
+  for (let d of debrisList) {
+    const dx = ship.x - d.x;
+    const dy = ship.y - d.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < ship.radius + d.radius && dist > 0) {
+      playSound('hit');
+      const nx = dx / dist;
+      const ny = dy / dist;
+      ship.x = d.x + nx * (ship.radius + d.radius + 2);
+      ship.y = d.y + ny * (ship.radius + d.radius + 2);
+      ship.vx = nx * 4.2;
+      ship.vy = ny * 4.2;
     }
+  }
 
     // Orb collection check
     for (let o of orbs) {
