@@ -206,7 +206,4 @@ main {
   body {
     justify-content: center;
   }
-  #touch-instructions {
-    display: none;
-  }
 }
