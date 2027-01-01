@@ -20,7 +20,7 @@ let grid = [];
 let trayPieces = [null, null, null];
 let selectedPieceIndex = 0;
 
-// Cursor position for keyboard placement
+// Cursor position for keyboard & mouse placement
 let cursor = { x: 3, y: 3 };
 
 let gameState = 'START'; // START, PLAYING, GAMEOVER
@@ -121,7 +121,6 @@ function initGrid() {
 function generateRandomPiece() {
     const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
     const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
-    // Deep copy shape matrix
     const matrix = shape.map(row => [...row]);
     return { matrix, color };
 }
@@ -140,11 +139,16 @@ function renderTray() {
     trayPieces.forEach((piece, idx) => {
         const wrap = document.createElement('div');
         wrap.className = `mini-canvas-wrap ${idx === selectedPieceIndex ? 'selected' : ''}`;
+        wrap.title = 'Click to select (R or Right-Click to rotate)';
         wrap.addEventListener('click', () => {
             if (piece) {
-                selectedPieceIndex = idx;
-                playSound('click');
-                renderTray();
+                if (selectedPieceIndex === idx) {
+                    rotateSelectedPiece();
+                } else {
+                    selectedPieceIndex = idx;
+                    playSound('click');
+                    renderTray();
+                }
             }
         });
 
@@ -156,7 +160,7 @@ function renderTray() {
             mCanvas.width = cols * mCellSize;
             mCanvas.height = rows * mCellSize;
             const mCtx = mCanvas.getContext('2d');
-            
+
             for (let r = 0; r < rows; r++) {
                 for (let c = 0; c < cols; c++) {
                     if (piece.matrix[r][c]) {
@@ -241,14 +245,12 @@ function placePieceAt(piece, startR, startC) {
     playSound('place');
 
     trayPieces[selectedPieceIndex] = null;
-    
+
     checkLines();
 
-    // Check if tray is empty
     if (trayPieces.every(p => p === null)) {
         refillTray();
     } else {
-        // Select next available piece in tray
         let nextIdx = trayPieces.findIndex(p => p !== null);
         if (nextIdx !== -1) {
             selectedPieceIndex = nextIdx;
@@ -297,7 +299,6 @@ function checkLines() {
 }
 
 function checkGameOver() {
-    // Check if any remaining tray piece can fit ANYWHERE on the grid
     let possibleMoves = 0;
     trayPieces.forEach(piece => {
         if (!piece) return;
@@ -329,156 +330,158 @@ function rotateSelectedPiece() {
         rotated.push(newRow);
     }
     piece.matrix = rotated;
-    playSound('click');
-    renderTray();
+playSound('click');
+renderTray();
+checkGameOver();
 }
-
 // Drawing
 function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    // Draw grid background & lines
-    for (let r = 0; r < GRID_SIZE; r++) {
-        for (let c = 0; c < GRID_SIZE; c++) {
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
-
-            const color = grid[r][c];
-            if (color) {
-                ctx.fillStyle = color;
-                ctx.shadowColor = color;
-                ctx.shadowBlur = 10;
-                ctx.fillRect(c * CELL_SIZE + 2, r * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
-                ctx.shadowBlur = 0; // reset
-            }
-        }
-    }
-
-    // Draw cursor & ghost preview if playing
-    if (gameState === 'PLAYING') {
-        const currentPiece = trayPieces[selectedPieceIndex];
-        if (currentPiece && canPlacePiece(currentPiece, cursor.y, cursor.x)) {
-            const rows = currentPiece.matrix.length;
-            const cols = currentPiece.matrix[0].length;
-
-            ctx.fillStyle = currentPiece.color;
-            ctx.globalAlpha = 0.4;
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    if (currentPiece.matrix[r][c]) {
-                        ctx.fillRect((cursor.x + c) * CELL_SIZE + 2, (cursor.y + r) * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
-                    }
-                }
-            }
-            ctx.globalAlpha = 1.0;
-
-            // Draw outline cursor
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(cursor.x * CELL_SIZE, cursor.y * CELL_SIZE, cols * CELL_SIZE, rows * CELL_SIZE);
-        }
-    }
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+// Draw grid background & lines
+for (let r = 0; r < GRID_SIZE; r++) {
+for (let c = 0; c < GRID_SIZE; c++) {
+ctx.strokeStyle = '#1e293b';
+ctx.lineWidth = 1;
+ctx.strokeRect(c * CELL_SIZE, r * CELL_SIZE, CELL_SIZE, CELL_SIZE);
+const color = grid[r][c];
+if (color) {
+ctx.fillStyle = color;
+ctx.shadowColor = color;
+ctx.shadowBlur = 10;
+ctx.fillRect(c * CELL_SIZE + 2, r * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
+ctx.shadowBlur = 0;
 }
-
+}
+}
+// Draw cursor & ghost preview if playing
+if (gameState === 'PLAYING') {
+const currentPiece = trayPieces[selectedPieceIndex];
+if (currentPiece) {
+const rows = currentPiece.matrix.length;
+const cols = currentPiece.matrix[0].length;
+const valid = canPlacePiece(currentPiece, cursor.y, cursor.x);
+ctx.fillStyle = valid ? currentPiece.color : '#ef4444';
+ctx.globalAlpha = 0.4;
+for (let r = 0; r < rows; r++) {
+for (let c = 0; c < cols; c++) {
+if (currentPiece.matrix[r][c] && cursor.y + r < GRID_SIZE && cursor.x + c < GRID_SIZE) {
+ctx.fillRect((cursor.x + c) * CELL_SIZE + 2, (cursor.y + r) * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
+}
+}
+}
+ctx.globalAlpha = 1.0;
+ctx.strokeStyle = valid ? '#ffffff' : '#ef4444';
+ctx.lineWidth = 2;
+ctx.strokeRect(cursor.x * CELL_SIZE, cursor.y * CELL_SIZE, cols * CELL_SIZE, rows * CELL_SIZE);
+}
+}
+}
 // Game Loop
 function gameLoop() {
-    draw();
-    requestAnimationFrame(gameLoop);
+draw();
+requestAnimationFrame(gameLoop);
 }
-
 // Event Listeners
 startBtn.addEventListener('click', startGame);
-
 muteBtn.addEventListener('click', () => {
-    isMuted = !isMuted;
-    muteBtn.textContent = isMuted ? '🔇' : '🔊';
+isMuted = !isMuted;
+muteBtn.textContent = isMuted ? '🔇' : '🔊';
 });
-
 window.addEventListener('keydown', (e) => {
-    if (gameState !== 'PLAYING') return;
-
-    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-        cursor.y = Math.max(0, cursor.y - 1);
-        e.preventDefault();
-    } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-        cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
-        e.preventDefault();
-    } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-        cursor.x = Math.max(0, cursor.x - 1);
-        e.preventDefault();
-    } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-        cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
-        e.preventDefault();
-    } else if (e.key === 'r' || e.key === 'R') {
-        rotateSelectedPiece();
-        e.preventDefault();
-    } else if (e.key === ' ' || e.key === 'Enter') {
-        const piece = trayPieces[selectedPieceIndex];
-        if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
-            placePieceAt(piece, cursor.y, cursor.x);
-        } else {
-            playSound('click');
-        }
-        e.preventDefault();
-    } else if (['1', '2', '3'].includes(e.key)) {
-        let idx = parseInt(e.key) - 1;
-        if (trayPieces[idx]) {
-            selectedPieceIndex = idx;
-            playSound('click');
-            renderTray();
-        }
-        e.preventDefault();
-    }
+if (gameState !== 'PLAYING') return;
+if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+cursor.y = Math.max(0, cursor.y - 1);
+e.preventDefault();
+} else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
+e.preventDefault();
+} else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+cursor.x = Math.max(0, cursor.x - 1);
+e.preventDefault();
+} else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
+e.preventDefault();
+} else if (e.key === 'r' || e.key === 'R') {
+rotateSelectedPiece();
+e.preventDefault();
+} else if (e.key === ' ' || e.key === 'Enter') {
+const piece = trayPieces[selectedPieceIndex];
+if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
+placePieceAt(piece, cursor.y, cursor.x);
+} else {
+playSound('click');
+}
+e.preventDefault();
+} else if (['1', '2', '3'].includes(e.key)) {
+let idx = parseInt(e.key) - 1;
+if (trayPieces[idx]) {
+selectedPieceIndex = idx;
+playSound('click');
+renderTray();
+}
+e.preventDefault();
+}
 });
-
+// Live mouse hover preview
+canvas.addEventListener('mousemove', (e) => {
+if (gameState !== 'PLAYING') return;
+const rect = canvas.getBoundingClientRect();
+const scaleX = canvas.width / rect.width;
+const scaleY = canvas.height / rect.height;
+const c = Math.floor(((e.clientX - rect.left) * scaleX) / CELL_SIZE);
+const r = Math.floor(((e.clientY - rect.top) * scaleY) / CELL_SIZE);
+cursor.x = Math.max(0, Math.min(GRID_SIZE - 1, c));
+cursor.y = Math.max(0, Math.min(GRID_SIZE - 1, r));
+});
+// Right-click canvas to rotate
+canvas.addEventListener('contextmenu', (e) => {
+e.preventDefault();
+if (gameState === 'PLAYING') {
+rotateSelectedPiece();
+}
+});
 // Canvas touch/click placement
 canvas.addEventListener('click', (e) => {
-    if (gameState !== 'PLAYING') return;
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const clientX = (e.clientX - rect.left) * scaleX;
-    const clientY = (e.clientY - rect.top) * scaleY;
-
-    const c = Math.floor(clientX / CELL_SIZE);
-    const r = Math.floor(clientY / CELL_SIZE);
-
-    cursor.x = Math.max(0, Math.min(GRID_SIZE - 1, c));
-    cursor.y = Math.max(0, Math.min(GRID_SIZE - 1, r));
-
-    const piece = trayPieces[selectedPieceIndex];
-    if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
-        placePieceAt(piece, cursor.y, cursor.x);
-    }
+if (gameState !== 'PLAYING') return;
+const rect = canvas.getBoundingClientRect();
+const scaleX = canvas.width / rect.width;
+const scaleY = canvas.height / rect.height;
+const clientX = (e.clientX - rect.left) * scaleX;
+const clientY = (e.clientY - rect.top) * scaleY;
+const c = Math.floor(clientX / CELL_SIZE);
+const r = Math.floor(clientY / CELL_SIZE);
+cursor.x = Math.max(0, Math.min(GRID_SIZE - 1, c));
+cursor.y = Math.max(0, Math.min(GRID_SIZE - 1, r));
+const piece = trayPieces[selectedPieceIndex];
+if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
+placePieceAt(piece, cursor.y, cursor.x);
+}
 });
-
 // Mobile controls mapping
 document.getElementById('btn-up').addEventListener('click', () => {
-    if (gameState === 'PLAYING') cursor.y = Math.max(0, cursor.y - 1);
+if (gameState === 'PLAYING') cursor.y = Math.max(0, cursor.y - 1);
 });
 document.getElementById('btn-down').addEventListener('click', () => {
-    if (gameState === 'PLAYING') cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
+if (gameState === 'PLAYING') cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
 });
 document.getElementById('btn-left').addEventListener('click', () => {
-    if (gameState === 'PLAYING') cursor.x = Math.max(0, cursor.x - 1);
+if (gameState === 'PLAYING') cursor.x = Math.max(0, cursor.x - 1);
 });
 document.getElementById('btn-right').addEventListener('click', () => {
-    if (gameState === 'PLAYING') cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
+if (gameState === 'PLAYING') cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
 });
 document.getElementById('btn-rot').addEventListener('click', () => {
-    if (gameState === 'PLAYING') rotateSelectedPiece();
+if (gameState === 'PLAYING') rotateSelectedPiece();
 });
 document.getElementById('btn-drop').addEventListener('click', () => {
-    if (gameState !== 'PLAYING') return;
-    const piece = trayPieces[selectedPieceIndex];
-    if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
-        placePieceAt(piece, cursor.y, cursor.x);
-    } else {
-        playSound('click');
-    }
+if (gameState !== 'PLAYING') return;
+const piece = trayPieces[selectedPieceIndex];
+if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
+placePieceAt(piece, cursor.y, cursor.x);
+} else {
+playSound('click');
+}
 });
-
 // Initialize grid placeholder display
 initGrid();
 requestAnimationFrame(gameLoop);
