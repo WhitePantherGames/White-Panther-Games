@@ -237,7 +237,6 @@ function draw() {
         
         ctx.save();
         ctx.beginPath();
-        // Rounded rect for node
         if (ctx.roundRect) {
           ctx.roundRect(x, y, size, size, radius);
         } else {
@@ -275,4 +274,5 @@ function draw() {
   requestAnimationFrame(draw);
 }
 
+initLevel(1);
 requestAnimationFrame(draw);
