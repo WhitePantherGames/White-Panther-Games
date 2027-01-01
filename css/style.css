@@ -57,6 +57,15 @@ body {
   font-size: 1.2rem;
 }
 
+.site-logo {
+  height: 64px;
+  width: auto;
+  max-width: 240px;
+  display: block;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 .search-box input {
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -289,24 +298,21 @@ body {
 }
 
 @media (max-width: 600px) {
+  .topbar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .site-logo {
+    height: 34px;
+    max-width: 145px;
+  }
   .search-box input {
-    width: 150px;
+    width: 140px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
   }
   .bento-grid {
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     grid-auto-rows: 120px;
-  }
-}
-.site-logo {
-  height: 44px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  border-radius: 6px;
-}
-
-@media (max-width: 600px) {
-  .site-logo {
-    height: 36px;
   }
 }
