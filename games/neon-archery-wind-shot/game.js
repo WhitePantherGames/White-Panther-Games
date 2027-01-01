@@ -161,14 +161,12 @@ canvas.addEventListener('pointermove', (e) => {
     pointer.x = e.clientX - rect.left;
     pointer.y = e.clientY - rect.top;
 });
-
 canvas.addEventListener('pointerup', () => {
     if (!pointer.active || !bow.isDrawing || arrow) return;
     pointer.active = false;
     bow.isDrawing = false;
 
     if (bow.power > 5) {
-        // Launch opposite the pull vector (slingshot feel)
         const aimAngle = Math.atan2(-bow.pullY, -bow.pullX);
         arrow = {
             x: bow.x,
@@ -207,7 +205,7 @@ function update() {
 
     if (arrow && arrow.active) {
         arrow.vx += wind * 0.02;
-        arrow.vy += 0.15; // gravity
+        arrow.vy += 0.15;
         arrow.x += arrow.vx;
         arrow.y += arrow.vy;
 
@@ -267,7 +265,6 @@ function endGame() {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Background grid
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
     ctx.lineWidth = 1;
     for (let x = 0; x < canvas.width; x += 40) {
@@ -277,7 +274,6 @@ function draw() {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
     }
 
-    // Draw Target
     const rings = [
         { r: target.radius, color: '#38bdf8' },
         { r: target.radius * 0.66, color: '#22c55e' },
@@ -294,13 +290,11 @@ function draw() {
         ctx.stroke();
     });
 
-    // Aim direction: points forward opposite the pullback
     const aimAngle = (bow.isDrawing && bow.power > 2)
         ? Math.atan2(-bow.pullY, -bow.pullX)
         : 0;
     const drawDist = bow.isDrawing ? Math.min(bow.power * 0.45, 36) : 0;
 
-    // Dotted forward trajectory preview while aiming
     if (bow.isDrawing && bow.power > 5) {
         const vx0 = Math.cos(aimAngle) * bow.power * 0.25;
         const vy0 = Math.sin(aimAngle) * bow.power * 0.25;
@@ -314,7 +308,6 @@ function draw() {
         }
     }
 
-    // Draw Bow rotated smoothly along aimAngle
     ctx.save();
     ctx.translate(bow.x, bow.y);
     ctx.rotate(aimAngle);
@@ -328,64 +321,65 @@ function draw() {
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-// Bowstring pulled backward (-drawDist along local X)
-ctx.strokeStyle = '#94a3b8';
-ctx.lineWidth = 1.5;
-ctx.beginPath();
-ctx.moveTo(0, -39);
-ctx.lineTo(-drawDist, 0);
-ctx.lineTo(0, 39);
-ctx.stroke();
-// Nocked Arrow pointing forward (+X)
-if (bow.isDrawing) {
-ctx.strokeStyle = '#f43f5e';
-ctx.lineWidth = 3;
-ctx.beginPath();
-ctx.moveTo(-drawDist, 0);
-ctx.lineTo(44 - drawDist, 0);
-ctx.stroke();
-// Arrowhead
-ctx.fillStyle = '#f43f5e';
-ctx.beginPath();
-ctx.moveTo(48 - drawDist, 0);
-ctx.lineTo(38 - drawDist, -5);
-ctx.lineTo(38 - drawDist, 5);
-ctx.closePath();
-ctx.fill();
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, -39);
+    ctx.lineTo(-drawDist, 0);
+    ctx.lineTo(0, 39);
+    ctx.stroke();
+
+    if (bow.isDrawing) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-drawDist, 0);
+        ctx.lineTo(44 - drawDist, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(48 - drawDist, 0);
+        ctx.lineTo(38 - drawDist, -5);
+        ctx.lineTo(38 - drawDist, 5);
+        ctx.closePath();
+        ctx.fill();
+    }
+    ctx.restore();
+
+    if (arrow && arrow.active) {
+        ctx.save();
+        ctx.translate(arrow.x, arrow.y);
+        const angle = Math.atan2(arrow.vy, arrow.vx);
+        ctx.rotate(angle);
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 3;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#f43f5e';
+        ctx.beginPath();
+        ctx.moveTo(-20, 0);
+        ctx.lineTo(20, 0);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    particles.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    });
 }
-ctx.restore();
-// Flying Arrow
-if (arrow && arrow.active) {
-ctx.save();
-ctx.translate(arrow.x, arrow.y);
-const angle = Math.atan2(arrow.vy, arrow.vx);
-ctx.rotate(angle);
-ctx.strokeStyle = '#f43f5e';
-ctx.lineWidth = 3;
-ctx.shadowBlur = 10;
-ctx.shadowColor = '#f43f5e';
-ctx.beginPath();
-ctx.moveTo(-20, 0);
-ctx.lineTo(20, 0);
-ctx.stroke();
-ctx.restore();
-}
-// Particles
-particles.forEach(p => {
-ctx.save();
-ctx.globalAlpha = p.alpha;
-ctx.fillStyle = p.color;
-ctx.shadowBlur = 8;
-ctx.shadowColor = p.color;
-ctx.beginPath();
-ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-ctx.fill();
-ctx.restore();
-});
-}
+
 function loop() {
-update();
-draw();
-requestAnimationFrame(loop);
+    update();
+    draw();
+    requestAnimationFrame(loop);
 }
+
 requestAnimationFrame(loop);
