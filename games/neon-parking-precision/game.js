@@ -76,7 +76,7 @@ let levelBanner = '';
 let highScore = parseInt(localStorage.getItem('neon_parking_highscore') || '0', 10);
 document.getElementById('best-display').innerText = `BEST: ${highScore}`;
 
-// Car Object (smoother speed & responsive turning)
+// Car Object
 const car = {
     x: canvas.width / 2,
     y: canvas.height - 100,
@@ -98,7 +98,7 @@ const slot = {
     height: 92,
     active: false,
     timer: 0,
-    maxTime: 1080 // 18 seconds at 60fps
+    maxTime: 1080
 };
 
 let obstacles = [];
@@ -155,7 +155,6 @@ startBtn.addEventListener('click', () => {
     overlay.classList.add('hidden');
     gameState = 'PLAYING';
 });
-
 function updateHud() {
     document.getElementById('score-display').innerText = `LVL ${level} • SCORE: ${score}`;
 }
@@ -167,15 +166,13 @@ function setupLevel(lvl) {
     car.angle = 0;
     car.speed = 0;
 
-    // Generous slot size on early levels, gradually tightening
     slot.width = Math.max(52, 68 - lvl * 2);
     slot.height = Math.max(78, 96 - lvl * 2);
-    slot.maxTime = Math.max(660, 1140 - (lvl - 1) * 45); // 19s on Level 1 down to 11s min
+    slot.maxTime = Math.max(660, 1140 - (lvl - 1) * 45);
     slot.timer = slot.maxTime;
     slot.active = true;
 
     if (lvl === 1) {
-        // Level 1: Easy straight-ahead / gentle turn with zero obstacles
         slot.x = canvas.width / 2 - slot.width / 2 + 55;
         slot.y = 55;
         obstacles = [];
@@ -195,14 +192,13 @@ function resetGame() {
 
 function spawnObstacles(lvl) {
     obstacles = [];
-    const count = Math.min(lvl - 1, 5); // Level 1: 0, Level 2: 1, Level 3: 2 ... max 5
+    const count = Math.min(lvl - 1, 5);
     for (let i = 0; i < count; i++) {
         for (let tries = 0; tries < 25; tries++) {
             const ox = Math.random() * (canvas.width - 90) + 45;
             const oy = Math.random() * (canvas.height * 0.45) + canvas.height * 0.28;
             const candidate = { x: ox, y: oy, width: 34, height: 34 };
 
-            // Keep obstacles well clear of the parking slot and starting car
             const slotBuffer = { x: slot.x - 45, y: slot.y - 45, width: slot.width + 90, height: slot.height + 90 };
             const carBuffer = { x: car.x - 50, y: car.y - 70, width: car.width + 100, height: car.height + 100 };
             const overlapsExisting = obstacles.some(o => checkCollision(candidate, { x: o.x - 20, y: o.y - 20, width: o.width + 40, height: o.height + 40 }));
@@ -247,7 +243,6 @@ function update() {
         }
     }
 
-    // Smooth responsive steering even at slow parking speeds
     if (Math.abs(car.speed) > 0.15) {
         const steerDir = car.speed >= 0 ? 1 : -1;
         if (turningLeft) car.angle -= car.rotationSpeed * steerDir;
@@ -259,7 +254,6 @@ function update() {
     car.x += Math.sin(car.angle) * car.speed;
     car.y -= Math.cos(car.angle) * car.speed;
 
-    // Gentle wall bounce instead of instant crash
     if (car.x < 4 || car.x + car.width > canvas.width - 4 || car.y < 4 || car.y + car.height > canvas.height - 4) {
         car.x = Math.max(4, Math.min(canvas.width - car.width - 4, prevX));
         car.y = Math.max(4, Math.min(canvas.height - car.height - 4, prevY));
@@ -267,7 +261,6 @@ function update() {
         playSound('hit');
     }
 
-    // Gentle barrier bump instead of instant game over
     for (let obs of obstacles) {
         if (checkCollision({ x: car.x + 3, y: car.y + 3, width: car.width - 6, height: car.height - 6 }, obs)) {
             car.x = prevX;
@@ -277,14 +270,12 @@ function update() {
         }
     }
 
-    // Slot Timer
     slot.timer--;
     if (slot.timer <= 0) {
         triggerGameOver('TIME RAN OUT!');
         return;
     }
 
-    // Forgiving Parking Check (car center inside slot & slowed down)
     const carCenterX = car.x + car.width / 2;
     const carCenterY = car.y + car.height / 2;
 
@@ -306,103 +297,111 @@ function update() {
         }
 
         const clearedLvl = level;
-levelBanner = LEVEL ${clearedLvl} PARKED!;
-updateHud();
-setTimeout(() => {
-levelBanner = '';
-setupLevel(clearedLvl + 1);
-}, 900);
+        levelBanner = `LEVEL ${clearedLvl} PARKED!`;
+        updateHud();
+
+        setTimeout(() => {
+            levelBanner = '';
+            setupLevel(clearedLvl + 1);
+        }, 900);
+    }
 }
-}
+
 function triggerGameOver(reason) {
-gameState = 'GAMEOVER';
-playSound('gameover');
-overlayTitle.innerText = reason;
-overlayDesc.innerText = Reached Level ${level} • Final Score: ${score};
-startBtn.innerText = 'PLAY AGAIN';
-overlay.classList.remove('hidden');
+    gameState = 'GAMEOVER';
+    playSound('gameover');
+    overlayTitle.innerText = reason;
+    overlayDesc.innerText = `Reached Level ${level} • Final Score: ${score}`;
+    startBtn.innerText = 'PLAY AGAIN';
+    overlay.classList.remove('hidden');
 }
+
 function draw() {
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-// Grid Background
-ctx.strokeStyle = '#1e293b';
-ctx.lineWidth = 1;
-const gridSize = 40;
-for (let x = 0; x < canvas.width; x += gridSize) {
-ctx.beginPath();
-ctx.moveTo(x, 0);
-ctx.lineTo(x, canvas.height);
-ctx.stroke();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    const gridSize = 40;
+    for (let x = 0; x < canvas.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvas.height);
+        ctx.stroke();
+    }
+    for (let y = 0; y < canvas.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+    }
+
+    if (slot.active) {
+        ctx.save();
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 3;
+        ctx.shadowColor = '#22c55e';
+        ctx.shadowBlur = 15;
+        ctx.strokeRect(slot.x, slot.y, slot.width, slot.height);
+
+        const progressHeight = (slot.timer / slot.maxTime) * slot.height;
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
+        ctx.fillRect(slot.x, slot.y + (slot.height - progressHeight), slot.width, progressHeight);
+
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.65)';
+        ctx.font = 'bold 20px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('P', slot.x + slot.width / 2, slot.y + slot.height / 2);
+        ctx.restore();
+    }
+
+    for (let obs of obstacles) {
+        ctx.save();
+        ctx.fillStyle = '#ef4444';
+        ctx.shadowColor = '#ef4444';
+        ctx.shadowBlur = 10;
+        ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+        ctx.restore();
+    }
+
+    ctx.save();
+    ctx.translate(car.x + car.width / 2, car.y + car.height / 2);
+    ctx.rotate(car.angle);
+
+    ctx.fillStyle = '#38bdf8';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 12;
+    ctx.fillRect(-car.width / 2, -car.height / 2, car.width, car.height);
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-car.width / 2 + 4, -car.height / 2 + 8, car.width - 8, 13);
+
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(-car.width / 2 + 4, -car.height / 2, 6, 3);
+    ctx.fillRect(car.width / 2 - 10, -car.height / 2, 6, 3);
+    ctx.restore();
+
+    if (levelBanner) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.fillRect(0, canvas.height / 2 - 34, canvas.width, 68);
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(0, canvas.height / 2 - 34, canvas.width, 68);
+
+        ctx.fillStyle = '#22c55e';
+        ctx.font = 'bold 24px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(levelBanner, canvas.width / 2, canvas.height / 2);
+        ctx.restore();
+    }
 }
-for (let y = 0; y < canvas.height; y += gridSize) {
-ctx.beginPath();
-ctx.moveTo(0, y);
-ctx.lineTo(canvas.width, y);
-ctx.stroke();
-}
-// Target Parking Slot
-if (slot.active) {
-ctx.save();
-ctx.strokeStyle = '#22c55e';
-ctx.lineWidth = 3;
-ctx.shadowColor = '#22c55e';
-ctx.shadowBlur = 15;
-ctx.strokeRect(slot.x, slot.y, slot.width, slot.height);
-const progressHeight = (slot.timer / slot.maxTime) * slot.height;
-ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
-ctx.fillRect(slot.x, slot.y + (slot.height - progressHeight), slot.width, progressHeight);
-// "P" Bay Marker
-ctx.fillStyle = 'rgba(34, 197, 94, 0.65)';
-ctx.font = 'bold 20px system-ui, sans-serif';
-ctx.textAlign = 'center';
-ctx.textBaseline = 'middle';
-ctx.fillText('P', slot.x + slot.width / 2, slot.y + slot.height / 2);
-ctx.restore();
-}
-// Obstacles
-for (let obs of obstacles) {
-ctx.save();
-ctx.fillStyle = '#ef4444';
-ctx.shadowColor = '#ef4444';
-ctx.shadowBlur = 10;
-ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
-ctx.restore();
-}
-// Car
-ctx.save();
-ctx.translate(car.x + car.width / 2, car.y + car.height / 2);
-ctx.rotate(car.angle);
-ctx.fillStyle = '#38bdf8';
-ctx.shadowColor = '#38bdf8';
-ctx.shadowBlur = 12;
-ctx.fillRect(-car.width / 2, -car.height / 2, car.width, car.height);
-// Windshield (front indicator)
-ctx.fillStyle = '#0f172a';
-ctx.fillRect(-car.width / 2 + 4, -car.height / 2 + 8, car.width - 8, 13);
-// Headlights
-ctx.fillStyle = '#facc15';
-ctx.fillRect(-car.width / 2 + 4, -car.height / 2, 6, 3);
-ctx.fillRect(car.width / 2 - 10, -car.height / 2, 6, 3);
-ctx.restore();
-// Level Cleared Banner
-if (levelBanner) {
-ctx.save();
-ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
-ctx.fillRect(0, canvas.height / 2 - 34, canvas.width, 68);
-ctx.strokeStyle = '#22c55e';
-ctx.lineWidth = 2;
-ctx.strokeRect(0, canvas.height / 2 - 34, canvas.width, 68);
-ctx.fillStyle = '#22c55e';
-ctx.font = 'bold 24px system-ui, sans-serif';
-ctx.textAlign = 'center';
-ctx.textBaseline = 'middle';
-ctx.fillText(levelBanner, canvas.width / 2, canvas.height / 2);
-ctx.restore();
-}
-}
+
 function gameLoop() {
-update();
-draw();
-requestAnimationFrame(gameLoop);
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
 }
+
 requestAnimationFrame(gameLoop);
