@@ -13,9 +13,10 @@ const flyBtn = document.getElementById('fly-btn');
 // Handle High DPI displays
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
-  canvas.width = rect.width * window.devicePixelRatio;
-  canvas.height = rect.height * window.devicePixelRatio;
-  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
@@ -89,12 +90,13 @@ muteBtn.addEventListener('click', () => {
 const copter = {
   x: 100,
   y: 200,
-  radius: 16,
+  radius: 14,
   vy: 0,
-  gravity: 0.28,
-  lift: -6.5,
-  maxVel: 8,
-  rotorAngle: 0
+  gravity: 0.2,
+  lift: -5.2,
+  maxVel: 6.5,
+  rotorAngle: 0,
+  hoverGrace: 0
 };
 
 // Cave Obstacles
@@ -106,14 +108,17 @@ let bottomHeight = 80;
 let distanceTraveled = 0;
 
 function resetGame() {
+  resizeCanvas();
   copter.x = 100;
   copter.y = canvas.clientHeight / 2;
   copter.vy = 0;
+  copter.hoverGrace = 50;
   score = 0;
   distanceTraveled = 0;
-  caveSpeed = 3.5;
-  topHeight = 90;
-  bottomHeight = 90;
+  caveSpeed = 3.0;
+  const wallStart = Math.max(30, Math.round(canvas.clientHeight * 0.2));
+  topHeight = wallStart;
+  bottomHeight = wallStart;
   currentScoreEl.textContent = score;
   
   cave = [];
@@ -207,11 +212,17 @@ function update() {
   if (gameState !== STATE_PLAYING) return;
 
   // Physics
-  if (isHolding) {
+    if (isHolding) {
+    copter.hoverGrace = 0;
     copter.vy += copter.lift * 0.16;
     playSound('propeller');
   }
-  copter.vy += copter.gravity;
+  if (copter.hoverGrace > 0) {
+    copter.hoverGrace--;
+    copter.vy = Math.sin(copter.hoverGrace * 0.2) * 0.4;
+  } else {
+    copter.vy += copter.gravity;
+  }
   if (copter.vy > copter.maxVel) copter.vy = copter.maxVel;
   if (copter.vy < -copter.maxVel) copter.vy = -copter.maxVel;
   
