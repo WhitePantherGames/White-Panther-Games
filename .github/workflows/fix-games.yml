@@ -14,14 +14,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Repair SVG icons and broken game files
+      - name: Repair SVG icons, broken game files, and sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/fix-games.mjs
+        run: |
+          node scripts/fix-games.mjs
+          node scripts/generate-sitemap.mjs
       - name: Commit fixes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git add games/
-          git diff --staged --quiet || git commit -m "Fix SVG icons and broken game files"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add games/ sitemap.xml
+          git diff --staged --quiet || git commit -m "Fix SVG icons, game files, and sitemap.xml"
           git push
