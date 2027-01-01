@@ -1,3 +1,220 @@
+const GAMES = [
+  {
+    id: "daily-guess",
+    title: "Daily Movie & Song Guess",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-guess/favicon.png",
+    url: "games/daily-guess/index.html",
+    description: "Guess today's mystery movie or song in 5 tries! Each wrong guess or skip unlocks a new clue."
+  },
+  {
+    id: "daily-math",
+    title: "Daily Number Crunch",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-math/favicon.png",
+    url: "games/daily-math/index.html",
+    description: "Solve today's hidden 8-character math equation in 6 tries! Resets daily at midnight."
+  },
+  {
+    id: "country-quiz",
+    title: "Country & Flag Quiz",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/country-quiz/favicon.png",
+    url: "games/country-quiz/index.html",
+    description: "Test your world geography with Flags, Capitals, and Landmarks in Endless Streak or Daily 10 mode!"
+  },
+  {
+    id: "daily-word",
+    title: "Daily Word Grid",
+    category: "Puzzle",
+    featured: true,
+    thumbnail: "games/daily-word/favicon.png",
+    url: "games/daily-word/index.html",
+    description: "Crack today's 4-letter or 5-letter mystery word in 6 tries—or play non-stop in Unlimited mode!"
+  },
+  {
+    id: "brick-breaker",
+    title: "Neon Brick Breaker",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/brick-breaker/favicon.svg",
+    url: "games/brick-breaker/index.html",
+    description: "Smash glowing neon bricks, catch power-ups, and clear endless levels! Drag or use Mouse / Arrow keys."
+  },
+  {
+    id: "neon-stack-tower-builder",
+    title: "Neon Stack Tower Builder",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/neon-stack-tower-builder/favicon.svg",
+    url: "games/neon-stack-tower-builder/index.html",
+    description: "Stack the swinging neon blocks as high as you can by tapping or pressing space when aligned!"
+  },
+  {
+    id: "panther-glide",
+    title: "Panther Glide",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/panther-glide/favicon.svg",
+    url: "games/panther-glide/index.html",
+    description: "Tap or press Space to boost through glowing laser gates and collect bonus energy orbs!"
+  },
+  {
+    id: "neon-snake",
+    title: "Neon Snake",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/neon-snake/favicon.svg",
+    url: "games/neon-snake/index.html",
+    description: "Slither across the neon grid, eat golden bonus orbs, and test your reflexes in Normal or Turbo mode!"
+  },
+  {
+    id: "neon-2048",
+    title: "Neon 2048",
+    category: "Puzzle",
+    featured: false,
+    thumbnail: "games/neaon-2048/favicon.svg",
+    url: "games/neaon-2048/index.html",
+    description: "Slide and merge glowing number tiles to reach 2048! Includes Undo move and auto-save."
+  },
+  {
+    id: "car-racing",
+    title: "Neon Turbo Drift",
+    category: "Car",
+    featured: true,
+    thumbnail: "games/car-racing/favicon.svg",
+    url: "games/car-racing/index.html",
+    description: "Weave through 3 lanes of neon highway traffic, collect turbo coins & shields, and hit Gear 6!"
+  },
+  {
+    id: "galaxy-star-shooter",
+    title: "Galaxy Star Shooter",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/galaxy-star-shooter/favicon.svg",
+    url: "games/galaxy-star-shooter/index.html",
+    description: "Pilot your starship through a hazardous galaxy, blast incoming meteors and enemy starfighters, and collect power-ups in this high-octane arcade space shooter!"
+  },
+  {
+    id: "slope-dash",
+    title: "Slope Dash 3D",
+    category: "Arcade",
+    featured: true,
+    thumbnail: "games/slope-dash/favicon.svg",
+    url: "games/slope-dash/index.html",
+    description: "Steer a high-speed neon orb down an endless 3D ramp! Dodge red barriers and hit cyan boost pads."
+  },
+  {
+    id: "cube-dash",
+    title: "Cyber Cube Dash",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/cube-dash/favicon.svg",
+    url: "games/cube-dash/index.html",
+    description: "One-button neon rhythm jumper! Leap over spikes and platforms across 5 color-shifting stages."
+  },
+  {
+    id: "cyber-arena-3d",
+    title: "Cyber Arena 3D",
+    category: "Action",
+    featured: false,
+    thumbnail: "games/cyber-arena-3d/favicon.svg",
+    url: "games/cyber-arena-3d/index.html",
+    description: "Step into a 3D neon battle arena! Fight Cyber Bot or a friend in 2-Player mode with 3D movement, shields, and plasma blasts."
+  },
+  {
+    id: "neon-air-hockey",
+    title: "Neon Air Hockey",
+    category: "2 Player",
+    featured: false,
+    thumbnail: "games/neon-air-hockey/favicon.svg",
+    url: "games/neon-air-hockey/index.html",
+    description: "Fast-paced retro 2-player arcade air hockey with glowing neon physics and synthetic audio."
+  },
+  {
+    id: "cyber-tower-defense",
+    title: "Cyber Tower Defense",
+    category: "Action",
+    featured: false,
+    thumbnail: "games/cyber-tower-defense/favicon.svg",
+    url: "games/cyber-tower-defense/index.html",
+    description: "Defend the core from waves of corrupting glitches by placing defensive turrets and fighting directly using keyboard and touch controls."
+  },
+  {
+    id: "neon-penalty-shootout",
+    title: "Neon Penalty Shootout",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/neon-penalty-shootout/favicon.svg",
+    url: "games/neon-penalty-shootout/index.html",
+    description: "Score neon goals past an agile cyber-goalkeeper using arrow keys, mouse, or touch controls!"
+  },
+  {
+    id: "neon-asteroid-blaster",
+    title: "Neon Asteroid Blaster",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/neon-asteroid-blaster/favicon.svg",
+    url: "games/neon-asteroid-blaster/index.html",
+    description: "Blast incoming neon asteroids, collect power-ups, and survive using keyboard or touch controls."
+  },
+  {
+    id: "speed-math-blitz",
+    title: "Speed Math Blitz",
+    category: "Puzzle",
+    featured: false,
+    thumbnail: "games/speed-math-blitz/favicon.svg",
+    url: "games/speed-math-blitz/index.html",
+    description: "Solve rapid-fire math equations before the timer runs out using keyboard or touch controls."
+  },
+  {
+    id: "reaction-speed-reflex-test",
+    title: "Reaction Speed Reflex Test",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/reaction-speed-reflex-test/favicon.svg",
+    url: "games/reaction-speed-reflex-test/index.html",
+    description: "Test your reflexes by clicking or tapping as soon as the screen turns green!"
+  },
+  {
+    id: "cyber-ninja-rooftop-runner",
+    title: "Cyber Ninja Rooftop Runner",
+    category: "Action",
+    featured: false,
+    thumbnail: "games/cyber-ninja-rooftop-runner/favicon.svg",
+    url: "games/cyber-ninja-rooftop-runner/index.html",
+    description: "Dash across futuristic neon rooftops, jump gaps, slice drones with your katana, and dodge obstacles using keyboard or touch controls."
+  },
+  {
+    id: "retro-paddle-pong",
+    title: "Retro Paddle Pong",
+    category: "Arcade",
+    featured: false,
+    thumbnail: "games/retro-paddle-pong/favicon.svg",
+    url: "games/retro-paddle-pong/index.html",
+    description: "Bounce the neon ball past your opponent in this classic retro arcade duel using W/S or touch controls."
+  },
+  {
+    id: "cyber-minesweeper",
+    title: "Cyber Minesweeper",
+    category: "Puzzle",
+    featured: false,
+    thumbnail: "games/cyber-minesweeper/favicon.svg",
+    url: "games/cyber-minesweeper/index.html",
+    description: "Uncover the cyber grid, flag corrupted nodes, and clear the system without triggering the malware."
+  },
+  {
+    id: "cyber-zombie-survival-arena",
+    title: "Cyber Zombie Survival Arena",
+    category: "Action",
+    featured: false,
+    thumbnail: "games/cyber-zombie-survival-arena/favicon.svg",
+    url: "games/cyber-zombie-survival-arena/index.html",
+    description: "Survive waves of cyber zombies in a neon arena using WASD/arrows to move, mouse to aim and shoot, and touch controls for mobile."
+  },
   {
     id: "neon-missile-command",
     title: "Neon Missile Command",
