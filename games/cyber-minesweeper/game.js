@@ -328,26 +328,28 @@ function triggerGameOver(won) {
 }
 
 // Event Listeners
+// Event Listeners
 diffBtns.forEach(btn => {
-  btn.addEventListener('click', (e) => {
+  btn.addEventListener('click', () => {
     diffBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentDiff = btn.dataset.diff;
+    initGame();
   });
 });
 
-// Set initial active diff button
-document.querySelector(`.diff-btn[data-diff="${currentDiff}"]`).classList.add('active');
+// Set initial active diff button safely
+document.querySelector(`.diff-btn[data-diff="${currentDiff}"]`)?.classList.add('active');
 
-startBtn.addEventListener('click', () => {
+startBtn?.addEventListener('click', () => {
   initGame();
 });
 
-restartBtn.addEventListener('click', () => {
+restartBtn?.addEventListener('click', () => {
   initGame();
 });
 
-modeToggleBtn.addEventListener('click', () => {
+modeToggleBtn?.addEventListener('click', () => {
   if (mobileMode === 'dig') {
     mobileMode = 'flag';
     modeToggleBtn.textContent = 'MODE: FLAG 🚩';
@@ -362,7 +364,10 @@ modeToggleBtn.addEventListener('click', () => {
   playSound('click');
 });
 
-muteBtn.addEventListener('click', () => {
+muteBtn?.addEventListener('click', () => {
   isMuted = !isMuted;
   muteBtn.textContent = isMuted ? '🔇' : '🔊';
 });
+
+// Build the initial 8x8 grid on load
+initGame();
