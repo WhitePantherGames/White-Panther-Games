@@ -1,42 +1,42 @@
 <!DOCTYPE html>
-<html lang=""en"">
+<html lang="en">
 <head>
-  <meta charset=""UTF-8"">
-  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laser Sword Samurai Slash - White Panther Games</title>
-  <link rel=""stylesheet"" href=""./style.css"">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div id=""game-container">
+  <div id="game-container">
     <header>
-      <a href=""../../index.html"">← White Panther Games</a>
-      <div id=""hud">
-        <span>Score: <strong id=""score-val"">0</strong></span>
-        <span>Best: <strong id=""best-val"">0</strong></span>
-        <button id=""mute-btn"" aria-label=""Toggle Mute"">🔊</button>
+      <a href="../../index.html">← White Panther Games</a>
+      <div id="hud">
+        <span>Score: <strong id="score-val">0</strong></span>
+        <span>Best: <strong id="best-val">0</strong></span>
+        <button id="mute-btn" aria-label="Toggle Mute">🔊</button>
       </div>
     </header>
 
     <main>
-      <div id=""canvas-wrapper">
-        <canvas id=""gameCanvas"" width=""800"" height=""450""></canvas>
-        <div id=""overlay">
-          <h1 id=""overlay-title"">Laser Sword Samurai Slash</h1>
-          <p id=""overlay-desc"">Slash incoming drones! Click/Tap or use Space/Arrows to swing your laser katana.</p>
-          <button id=""start-btn"">Start Game</button>
+      <div id="canvas-wrapper">
+        <canvas id="gameCanvas" width="800" height="450"></canvas>
+        <div id="overlay">
+          <h1 id="overlay-title">Laser Sword Samurai Slash</h1>
+          <p id="overlay-desc">Slash incoming drones! Click/Tap or use Space/Arrows to swing your laser katana.</p>
+          <button id="start-btn">Start Game</button>
         </div>
       </div>
     </main>
 
     <footer>
-      <div id=""touch-controls">
-        <button id=""touch-left"" class=""touch-btn"">◀</button>
-        <button id=""touch-slash"" class=""touch-btn slash"">⚔️</button>
-        <button id=""touch-right"" class=""touch-btn"">▶</button>
+      <div id="touch-controls">
+        <button id="touch-left" class="touch-btn">◀</button>
+        <button id="touch-slash" class="touch-btn slash">⚔️</button>
+        <button id="touch-right" class="touch-btn">▶</button>
       </div>
     </footer>
   </div>
-  <script src=""./game.js""></script>
   <script src="../../js/sfx.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>
