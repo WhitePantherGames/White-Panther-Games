@@ -351,12 +351,12 @@ url: "games/hexa-number-merge/index.html",
 description: "Merge matching hexagonal numbered tiles on a grid to create higher numbers before running out of space."
 },
 {
-id: "neon-cyberbike-tron-trail",
+id: "neon-cyberbike-light-trail",
 title: "Neon Cyberbike Light Trail",
 category: "Arcade",
 featured: false,
-thumbnail: "games/neon-cyberbike-tron-trail/favicon.svg",
-url: "games/neon-cyberbike-tron-trail/index.html",
+thumbnail: "games/neon-cyberbike-light-trail/favicon.svg",
+url: "games/neon-cyberbike-light-trail/index.html",
 description: "Navigate a high-speed cyberbike, lay down glowing neon light trails, and outmaneuver the AI opponent using arrow keys or touch controls."
 },
 {
