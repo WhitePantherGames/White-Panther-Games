@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play free instant-play HTML5 browser games at White Panther Games — including daily word and trivia puzzles, 3D car racing, retro arcade classics, and 2-player action battles on desktop and mobile." />
   <title>White Panther Games — Free Online Browser Games</title>
   <link rel="icon" type="image/png" href="games/daily-guess/favicon.png" />
   <link rel="stylesheet" href="css/style.css" />
@@ -30,7 +31,7 @@
     <button class="pill" data-category="Puzzle">Puzzle</button>
     <button class="pill" data-category="Arcade">Arcade</button>
     <button class="pill" data-category="Action">Action</button>
-    <button class="pill" data-category="2 Player">🏎️ Car</button>
+    <button class="pill" data-category="Car">🏎️ Car</button>
     <button class="pill" data-category="2 Player">👥 2 Player</button>
   </nav>
 
@@ -41,10 +42,33 @@
     </div>
 
     <section class="bento-grid" id="gamesGrid"></section>
+
+    <section class="portal-info" style="margin-top:40px; padding:24px; background:#1e293b; border:1px solid rgba(56,189,248,0.2); border-radius:16px; color:#cbd5e1; line-height:1.65;">
+      <h2 style="color:#f8fafc; font-size:1.3rem; margin-bottom:10px;">About White Panther Games</h2>
+      <p style="margin-bottom:12px;">
+        <strong>White Panther Games</strong> is a free online browser game portal built for instant, zero-download fun across desktop computers, Chromebooks, tablets, and mobile phones. Every game runs directly inside your web browser with responsive keyboard and touch controls, local high-score tracking, and synthesized Web Audio sound effects.
+      </p>
+      <h3 style="color:#38bdf8; font-size:1.05rem; margin:14px 0 6px;">Explore Our Game Categories</h3>
+      <ul style="padding-left:20px; margin-bottom:12px;">
+        <li><strong>Daily Challenges &amp; Puzzles:</strong> Test your vocabulary, logic, and reflexes with fresh daily guessing games, Minesweeper grids, block-fitting boards, and speed math sprints.</li>
+        <li><strong>3D Car &amp; Slope Racing:</strong> Drift through neon highways, dodge traffic and police cruisers, and master high-speed 3D tracks.</li>
+        <li><strong>Arcade &amp; Space Shooters:</strong> Blast incoming asteroids, pilot cave helicopters, and defend neon cities in fast-paced arcade classics.</li>
+        <li><strong>Action &amp; 2-Player Arena Battles:</strong> Challenge smart CPU bots or share a keyboard with a friend in 2-player cyber arena brawls and retro paddle matches.</li>
+      </ul>
+      <p style="font-size:0.9rem; color:#94a3b8;">
+        No accounts, plugins, or installations required — pick any title above and start playing immediately.
+      </p>
+    </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> White Panther Games • <a href="privacy.html" style="color:#38bdf8;">Privacy Policy</a> • <a href="terms.html" style="color:#38bdf8;">Terms of Use</a></p>
+    <p>
+      © <span id="year"></span> White Panther Games •
+      <a href="about.html" style="color:#38bdf8;">About Us</a> •
+      <a href="contact.html" style="color:#38bdf8;">Contact</a> •
+      <a href="privacy.html" style="color:#38bdf8;">Privacy Policy</a> •
+      <a href="terms.html" style="color:#38bdf8;">Terms of Use</a>
+    </p>
   </footer>
 
   <script src="js/games.js"></script>
@@ -63,8 +87,11 @@
       if (cat === "Daily") {
         return /daily/i.test(game.title) || /daily/i.test(game.description || "");
       }
+      if (cat === "Car") {
+        return game.category === "Car" || /car|drift|highway|racing|slope/i.test(game.title + " " + (game.description || ""));
+      }
       if (cat === "2 Player") {
-        return game.category === "2 Player" || /2-player|2 player/i.test(game.description || "");
+        return game.category === "2 Player" || /2-player|2 player|brawl|arena|pong/i.test(game.description || "");
       }
       return game.category === cat;
     }
