@@ -125,10 +125,10 @@ function initLevel() {
   ship.active = false;
   ship.trail = [];
 
-  planets = [
-    { x: width * 0.3, y: height * 0.35, radius: 35, mass: 3500, color: '#38bdf8' },
-    { x: width * 0.7, y: height * 0.55, radius: 45, mass: 5500, color: '#ec4899' },
-    { x: width * 0.5, y: height * 0.2, radius: 25, mass: 2000, color: '#22c55e' }
+     planets = [
+    { x: width * 0.28, y: height * 0.35, radius: 30, mass: 1100, color: '#38bdf8' },
+    { x: width * 0.72, y: height * 0.52, radius: 36, mass: 1500, color: '#ec4899' },
+    { x: width * 0.5, y: height * 0.18, radius: 22, mass: 750, color: '#22c55e' }
   ];
 
   orbs = [];
@@ -192,17 +192,16 @@ canvas.addEventListener('touchend', (e) => {
 function onPointerDown(e) {
   initAudio();
   if (gameState !== STATE_PLAYING) return;
-  if (!ship.active) {
     const coords = getCanvasCoords(e);
     const dist = Math.hypot(coords.x - ship.x, coords.y - ship.y);
-    if (dist < 40) {
+    if (dist < 80) {
       isDragging = true;
+      ship.active = false;
       dragStartX = ship.x;
       dragStartY = ship.y;
       dragCurrentX = coords.x;
       dragCurrentY = coords.y;
     }
-  }
 }
 
 function onPointerMove(e) {
@@ -306,9 +305,19 @@ function update(dt) {
     if (ship.trail.length > 25) ship.trail.shift();
 
     // Screen bounds check
-    if (ship.x < 0 || ship.x > width || ship.y < 0 || ship.y > height) {
-      triggerGameOver("Probe drifted into deep space void!");
-      return;
+        if (ship.x < ship.radius) {
+      ship.x = ship.radius;
+      ship.vx = Math.abs(ship.vx) * 0.85;
+    } else if (ship.x > width - ship.radius) {
+      ship.x = width - ship.radius;
+      ship.vx = -Math.abs(ship.vx) * 0.85;
+    }
+    if (ship.y < ship.radius) {
+      ship.y = ship.radius;
+      ship.vy = Math.abs(ship.vy) * 0.85;
+    } else if (ship.y > height - ship.radius) {
+      ship.y = height - ship.radius;
+      ship.vy = -Math.abs(ship.vy) * 0.85;
     }
 
     // Debris collision check
