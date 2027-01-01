@@ -1,36 +1,36 @@
 <!DOCTYPE html>
-<html lang=""en"">
+<html lang="en">
 <head>
-    <meta charset=""UTF-8"">
-    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cyber Knife Hit Target - White Panther Games</title>
-    <link rel=""stylesheet"" href=""./style.css"">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div id=""game-container"">
+    <div id="game-container">
         <header>
-            <a href=""../../index.html"" id=""back-link"">← White Panther Games</a>
-            <div id=""hud"">
-                <div class=""hud-item"">SCORE: <span id=""score-val"">0</span></div>
-                <div class=""hud-item"">BEST: <span id=""best-val"">0</span></div>
-                <div class=""hud-item"">KNIVES: <span id=""knives-val"">10</span></div>
-                <button id=""mute-btn"" title=""Toggle Mute"">🔊</button>
+            <a href="../../index.html" id="back-link">← White Panther Games</a>
+            <div id="hud">
+                <div class="hud-item">SCORE: <span id="score-val">0</span></div>
+                <div class="hud-item">BEST: <span id="best-val">0</span></div>
+                <div class="hud-item">KNIVES: <span id="knives-val">10</span></div>
+                <button id="mute-btn" title="Toggle Mute">🔊</button>
             </div>
         </header>
         
         <main>
-            <canvas id=""game-canvas""></canvas>
+            <canvas id="game-canvas"></canvas>
             
-            <div id=""overlay"" class=""screen"">
-                <div class=""card"">
-                    <h1 id=""overlay-title"">CYBER KNIFE</h1>
-                    <p id=""overlay-desc"">Tap or Press Space to Throw Knives into the Core!</p>
-                    <button id=""start-btn"" class=""cyber-btn"">INITIATE</button>
+            <div id="overlay" class="screen">
+                <div class="card">
+                    <h1 id="overlay-title">CYBER KNIFE</h1>
+                    <p id="overlay-desc">Tap or Press Space to Throw Knives into the Core!</p>
+                    <button id="start-btn" class="cyber-btn">INITIATE</button>
                 </div>
             </div>
         </main>
     </div>
-    <script src=""./game.js""></script>
-  <script src="../../js/sfx.js"></script>
+    <script src="../../js/sfx.js"></script>
+    <script src="./game.js"></script>
 </body>
 </html>
