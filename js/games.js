@@ -171,15 +171,6 @@ const GAMES = [
     description: "Solve rapid-fire math equations before the timer runs out using keyboard or touch controls."
   },
   {
-    id: "neon-highway-police-chase",
-    title: "Neon Highway Police Chase",
-    category: "Car",
-    featured: false,
-    thumbnail: "games/neon-highway-police-chase/favicon.svg",
-    url: "games/neon-highway-police-chase/index.html",
-    description: "Evade the neon police cruisers, dodge oncoming cyber-traffic, and collect energy cells to survive the futuristic highway."
-  },
-  {
     id: "reaction-speed-reflex-test",
     title: "Reaction Speed Reflex Test",
     category: "Arcade",
