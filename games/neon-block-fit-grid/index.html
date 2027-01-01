@@ -1,62 +1,62 @@
 <!DOCTYPE html>
-<html lang=""en"">
+<html lang="en">
 <head>
-    <meta charset=""UTF-8"">
-    <meta name=""viewport"" content=""width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Neon Block Fit Grid - White Panther Games</title>
-    <link rel=""stylesheet"" href=""./style.css"">
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-    <div class=""game-container"">
-        <header class=""game-header"">
-            <a href=""../../index.html"" class=""back-link"">&larr; White Panther Games</a>
-            <button id=""mute-btn"" aria-label=""Mute Sound"">🔊</button>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../../index.html" class="back-link">&larr; White Panther Games</a>
+            <button id="mute-btn" aria-label="Mute Sound">🔊</button>
         </header>
         
-        <div class=""game-card"">
+        <div class="game-card">
             <h1>Neon Block Fit Grid</h1>
-            <div class=""hud"">
-                <div class=""stat-box"">Score: <span id=""score-val"">0</span></div>
-                <div class=""stat-box"">Best: <span id=""best-val"">0</span></div>
+            <div class="hud">
+                <div class="stat-box">Score: <span id="score-val">0</span></div>
+                <div class="stat-box">Best: <span id="best-val">0</span></div>
             </div>
 
-            <div class=""canvas-wrapper"">
-                <canvas id=""gameCanvas"" width=""320"" height=""320""></canvas>
+            <div class="canvas-wrapper">
+                <canvas id="gameCanvas" width="320" height="320"></canvas>
                 
-                <div id=""overlay"" class=""overlay"">
-                    <h2 id=""overlay-title"">Neon Block Fit</h2>
-                    <p id=""overlay-desc"">Drag or use arrow keys to place neon blocks. Clear lines for high scores!</p>
-                    <button id=""start-btn"" class=""neon-btn"">Play Game</button>
+                <div id="overlay" class="overlay">
+                    <h2 id="overlay-title">Neon Block Fit</h2>
+                    <p id="overlay-desc">Drag or use arrow keys to place neon blocks. Clear lines for high scores!</p>
+                    <button id="start-btn" class="neon-btn">Play Game</button>
                 </div>
             </div>
 
-            <div class=""tray-container"">
-                <div id=""piece-tray"" class=""piece-tray">
+            <div class="tray-container">
+                <div id="piece-tray" class="piece-tray">
                     <!-- Generated dynamically -->
                 </div>
             </div>
 
-            <div class=""controls-hint"">
+            <div class="controls-hint">
                 <span>Use Arrow/WASD to move, Space/Enter to place, R to rotate</span>
             </div>
 
-            <div class=""mobile-controls"">
-                <div class=""d-pad"">
-                    <button id=""btn-up"" class=""ctrl-btn"">&uarr;</button>
-                    <div class=""d-row"">
-                        <button id=""btn-left"" class=""ctrl-btn"">&larr;</button>
-                        <button id=""btn-rot"" class=""ctrl-btn action-btn"">&#8635;</button>
-                        <button id=""btn-right"" class=""ctrl-btn"">&rarr;</button>
+            <div class="mobile-controls">
+                <div class="d-pad">
+                    <button id="btn-up" class="ctrl-btn">&uarr;</button>
+                    <div class="d-row">
+                        <button id="btn-left" class="ctrl-btn">&larr;</button>
+                        <button id="btn-rot" class="ctrl-btn action-btn">↻</button>
+                        <button id="btn-right" class="ctrl-btn">&rarr;</button>
                     </div>
-                    <button id=""btn-down"" class=""ctrl-btn"">&darr;</button>
+                    <button id="btn-down" class="ctrl-btn">&darr;</button>
                 </div>
-                <div class=""action-pad"">
-                    <button id=""btn-drop"" class=""ctrl-btn drop-btn"">PLACE</button>
+                <div class="action-pad">
+                    <button id="btn-drop" class="ctrl-btn drop-btn">PLACE</button>
                 </div>
             </div>
         </div>
     </div>
-    <script src=""./game.js""></script>
-  <script src="../../js/sfx.js"></script>
+    <script src="../../js/sfx.js"></script>
+    <script src="./game.js"></script>
 </body>
 </html>
