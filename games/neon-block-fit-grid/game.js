@@ -21,7 +21,7 @@ let trayPieces = [null, null, null];
 let selectedPieceIndex = 0;
 
 // Cursor position for keyboard & mouse placement
-let cursor = { x: 3, y: 3 };
+let cursor = { x: 2, y: 2 };
 
 let gameState = 'START'; // START, PLAYING, GAMEOVER
 let isMuted = false;
@@ -107,6 +107,15 @@ function playSound(type) {
     }
 }
 
+function clampCursor() {
+    const piece = trayPieces[selectedPieceIndex];
+    if (!piece) return;
+    const maxY = Math.max(0, GRID_SIZE - piece.matrix.length);
+    const maxX = Math.max(0, GRID_SIZE - piece.matrix[0].length);
+    cursor.y = Math.max(0, Math.min(maxY, cursor.y));
+    cursor.x = Math.max(0, Math.min(maxX, cursor.x));
+}
+
 function initGrid() {
     grid = [];
     for (let r = 0; r < GRID_SIZE; r++) {
@@ -130,6 +139,8 @@ function refillTray() {
         trayPieces[i] = generateRandomPiece();
     }
     selectedPieceIndex = 0;
+    cursor = { x: 2, y: 2 };
+    clampCursor();
     renderTray();
     checkGameOver();
 }
@@ -139,13 +150,14 @@ function renderTray() {
     trayPieces.forEach((piece, idx) => {
         const wrap = document.createElement('div');
         wrap.className = `mini-canvas-wrap ${idx === selectedPieceIndex ? 'selected' : ''}`;
-        wrap.title = 'Click to select (R or Right-Click to rotate)';
+        wrap.title = 'Click to select (Click again, R, or Right-Click to rotate)';
         wrap.addEventListener('click', () => {
             if (piece) {
                 if (selectedPieceIndex === idx) {
                     rotateSelectedPiece();
                 } else {
                     selectedPieceIndex = idx;
+                    clampCursor();
                     playSound('click');
                     renderTray();
                 }
@@ -188,7 +200,8 @@ function startGame() {
     scoreEl.textContent = score;
     gameState = 'PLAYING';
     overlay.style.opacity = '0';
-    setTimeout(() => overlay.style.display = 'none', 300);
+    overlay.style.display = 'none';
+    window.focus();
     refillTray();
     playSound('click');
 }
@@ -255,6 +268,7 @@ function placePieceAt(piece, startR, startC) {
         if (nextIdx !== -1) {
             selectedPieceIndex = nextIdx;
         }
+        clampCursor();
         renderTray();
         checkGameOver();
     }
@@ -312,30 +326,31 @@ function checkGameOver() {
     });
 
     if (possibleMoves === 0 && trayPieces.some(p => p !== null)) {
-        gameOver();
-    }
+gameOver();
 }
-
+}
 function rotateSelectedPiece() {
-    const piece = trayPieces[selectedPieceIndex];
-    if (!piece) return;
-    const rows = piece.matrix.length;
-    const cols = piece.matrix[0].length;
-    let rotated = [];
-    for (let c = 0; c < cols; c++) {
-        let newRow = [];
-        for (let r = rows - 1; r >= 0; r--) {
-            newRow.push(piece.matrix[r][c]);
-        }
-        rotated.push(newRow);
-    }
-    piece.matrix = rotated;
+const piece = trayPieces[selectedPieceIndex];
+if (!piece) return;
+const rows = piece.matrix.length;
+const cols = piece.matrix[0].length;
+let rotated = [];
+for (let c = 0; c < cols; c++) {
+let newRow = [];
+for (let r = rows - 1; r >= 0; r--) {
+newRow.push(piece.matrix[r][c]);
+}
+rotated.push(newRow);
+}
+piece.matrix = rotated;
+clampCursor();
 playSound('click');
 renderTray();
 checkGameOver();
 }
 // Drawing
 function draw() {
+clampCursor();
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 // Draw grid background & lines
 for (let r = 0; r < GRID_SIZE; r++) {
@@ -361,7 +376,7 @@ const rows = currentPiece.matrix.length;
 const cols = currentPiece.matrix[0].length;
 const valid = canPlacePiece(currentPiece, cursor.y, cursor.x);
 ctx.fillStyle = valid ? currentPiece.color : '#ef4444';
-ctx.globalAlpha = 0.4;
+ctx.globalAlpha = 0.45;
 for (let r = 0; r < rows; r++) {
 for (let c = 0; c < cols; c++) {
 if (currentPiece.matrix[r][c] && cursor.y + r < GRID_SIZE && cursor.x + c < GRID_SIZE) {
@@ -391,15 +406,19 @@ window.addEventListener('keydown', (e) => {
 if (gameState !== 'PLAYING') return;
 if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
 cursor.y = Math.max(0, cursor.y - 1);
+clampCursor();
 e.preventDefault();
 } else if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
+cursor.y = cursor.y + 1;
+clampCursor();
 e.preventDefault();
 } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
 cursor.x = Math.max(0, cursor.x - 1);
+clampCursor();
 e.preventDefault();
 } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
+cursor.x = cursor.x + 1;
+clampCursor();
 e.preventDefault();
 } else if (e.key === 'r' || e.key === 'R') {
 rotateSelectedPiece();
@@ -416,6 +435,7 @@ e.preventDefault();
 let idx = parseInt(e.key) - 1;
 if (trayPieces[idx]) {
 selectedPieceIndex = idx;
+clampCursor();
 playSound('click');
 renderTray();
 }
@@ -430,8 +450,9 @@ const scaleX = canvas.width / rect.width;
 const scaleY = canvas.height / rect.height;
 const c = Math.floor(((e.clientX - rect.left) * scaleX) / CELL_SIZE);
 const r = Math.floor(((e.clientY - rect.top) * scaleY) / CELL_SIZE);
-cursor.x = Math.max(0, Math.min(GRID_SIZE - 1, c));
-cursor.y = Math.max(0, Math.min(GRID_SIZE - 1, r));
+cursor.x = c;
+cursor.y = r;
+clampCursor();
 });
 // Right-click canvas to rotate
 canvas.addEventListener('contextmenu', (e) => {
@@ -448,10 +469,9 @@ const scaleX = canvas.width / rect.width;
 const scaleY = canvas.height / rect.height;
 const clientX = (e.clientX - rect.left) * scaleX;
 const clientY = (e.clientY - rect.top) * scaleY;
-const c = Math.floor(clientX / CELL_SIZE);
-const r = Math.floor(clientY / CELL_SIZE);
-cursor.x = Math.max(0, Math.min(GRID_SIZE - 1, c));
-cursor.y = Math.max(0, Math.min(GRID_SIZE - 1, r));
+cursor.x = Math.floor(clientX / CELL_SIZE);
+cursor.y = Math.floor(clientY / CELL_SIZE);
+clampCursor();
 const piece = trayPieces[selectedPieceIndex];
 if (piece && canPlacePiece(piece, cursor.y, cursor.x)) {
 placePieceAt(piece, cursor.y, cursor.x);
@@ -459,16 +479,28 @@ placePieceAt(piece, cursor.y, cursor.x);
 });
 // Mobile controls mapping
 document.getElementById('btn-up').addEventListener('click', () => {
-if (gameState === 'PLAYING') cursor.y = Math.max(0, cursor.y - 1);
+if (gameState === 'PLAYING') {
+cursor.y = Math.max(0, cursor.y - 1);
+clampCursor();
+}
 });
 document.getElementById('btn-down').addEventListener('click', () => {
-if (gameState === 'PLAYING') cursor.y = Math.min(GRID_SIZE - 1, cursor.y + 1);
+if (gameState === 'PLAYING') {
+cursor.y = cursor.y + 1;
+clampCursor();
+}
 });
 document.getElementById('btn-left').addEventListener('click', () => {
-if (gameState === 'PLAYING') cursor.x = Math.max(0, cursor.x - 1);
+if (gameState === 'PLAYING') {
+cursor.x = Math.max(0, cursor.x - 1);
+clampCursor();
+}
 });
 document.getElementById('btn-right').addEventListener('click', () => {
-if (gameState === 'PLAYING') cursor.x = Math.min(GRID_SIZE - 1, cursor.x + 1);
+if (gameState === 'PLAYING') {
+cursor.x = cursor.x + 1;
+clampCursor();
+}
 });
 document.getElementById('btn-rot').addEventListener('click', () => {
 if (gameState === 'PLAYING') rotateSelectedPiece();
