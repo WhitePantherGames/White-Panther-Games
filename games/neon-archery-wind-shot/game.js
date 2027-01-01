@@ -1,9 +1,29 @@
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d');
 
+const bow = {
+    x: 100,
+    y: 300,
+    pullX: 0,
+    pullY: 0,
+    isDrawing: false,
+    power: 0
+};
+
+let target = {
+    x: 650,
+    y: 300,
+    radius: 50,
+    speed: 1.5,
+    dir: 1
+};
+
 function resizeCanvas() {
     canvas.width = canvas.parentElement.clientWidth;
     canvas.height = canvas.parentElement.clientHeight;
+    bow.x = Math.min(110, canvas.width * 0.16);
+    bow.y = canvas.height * 0.55;
+    target.x = Math.max(canvas.width - 130, canvas.width * 0.82);
 }
 window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
@@ -84,24 +104,7 @@ muteBtn.addEventListener('click', () => {
     muteBtn.innerText = isMuted ? '🔇' : '🔊';
 });
 
-const bow = {
-    x: 100,
-    y: 300,
-    pullX: 0,
-    pullY: 0,
-    isDrawing: false,
-    power: 0
-};
-
 let arrow = null;
-let target = {
-    x: 650,
-    y: 300,
-    radius: 50,
-    speed: 1.5,
-    dir: 1
-};
-
 let particles = [];
 
 function spawnParticles(x, y, color) {
@@ -125,7 +128,7 @@ function resetRound() {
     bow.power = 0;
     wind = (Math.random() - 0.5) * 3;
     windDisplay.innerText = `Wind: ${wind.toFixed(1)}`;
-    target.y = 150 + Math.random() * (canvas.height - 300);
+    target.y = 120 + Math.random() * Math.max(80, canvas.height - 240);
 }
 
 startBtn.addEventListener('click', () => {
@@ -137,14 +140,16 @@ startBtn.addEventListener('click', () => {
     resetRound();
 });
 
-let pointer = { x: 0, y: 0, active: false };
+let pointer = { startX: 0, startY: 0, x: 0, y: 0, active: false };
 
 canvas.addEventListener('pointerdown', (e) => {
     if (gameState !== 'PLAYING' || arrow) return;
     initAudio();
     const rect = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
+    pointer.startX = e.clientX - rect.left;
+    pointer.startY = e.clientY - rect.top;
+    pointer.x = pointer.startX;
+    pointer.y = pointer.startY;
     pointer.active = true;
     bow.isDrawing = true;
     playSound('draw');
@@ -161,14 +166,15 @@ canvas.addEventListener('pointerup', () => {
     if (!pointer.active || !bow.isDrawing || arrow) return;
     pointer.active = false;
     bow.isDrawing = false;
-    
+
     if (bow.power > 5) {
-        const angle = Math.atan2(bow.pullY, bow.pullX);
+        // Launch opposite the pull vector (slingshot feel)
+        const aimAngle = Math.atan2(-bow.pullY, -bow.pullX);
         arrow = {
             x: bow.x,
             y: bow.y,
-            vx: -Math.cos(angle) * bow.power * 1.2,
-            vy: -Math.sin(angle) * bow.power * 1.2,
+            vx: Math.cos(aimAngle) * bow.power * 0.25,
+            vy: Math.sin(aimAngle) * bow.power * 0.25,
             active: true
         };
         playSound('shoot');
@@ -181,8 +187,8 @@ function update() {
     if (gameState !== 'PLAYING') return;
 
     if (bow.isDrawing) {
-        let dx = pointer.x - bow.x;
-        let dy = pointer.y - bow.y;
+        let dx = pointer.x - pointer.startX;
+        let dy = pointer.y - pointer.startY;
         let dist = Math.sqrt(dx * dx + dy * dy);
         let maxPull = 80;
         if (dist > maxPull) {
@@ -232,7 +238,7 @@ function update() {
             }
             spawnParticles(target.x, target.y, color);
             playSound('hit');
-            
+
             setTimeout(() => {
                 resetRound();
             }, 600);
@@ -261,7 +267,7 @@ function endGame() {
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Background grid / stars
+    // Background grid
     ctx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
     ctx.lineWidth = 1;
     for (let x = 0; x < canvas.width; x += 40) {
@@ -277,7 +283,7 @@ function draw() {
         { r: target.radius * 0.66, color: '#22c55e' },
         { r: target.radius * 0.33, color: '#f43f5e' }
     ];
-    
+
     rings.forEach(ring => {
         ctx.beginPath();
         ctx.arc(target.x, target.y, ring.r, 0, Math.PI * 2);
@@ -288,78 +294,98 @@ function draw() {
         ctx.stroke();
     });
 
-    // Draw Bow
+    // Aim direction: points forward opposite the pullback
+    const aimAngle = (bow.isDrawing && bow.power > 2)
+        ? Math.atan2(-bow.pullY, -bow.pullX)
+        : 0;
+    const drawDist = bow.isDrawing ? Math.min(bow.power * 0.45, 36) : 0;
+
+    // Dotted forward trajectory preview while aiming
+    if (bow.isDrawing && bow.power > 5) {
+        const vx0 = Math.cos(aimAngle) * bow.power * 0.25;
+        const vy0 = Math.sin(aimAngle) * bow.power * 0.25;
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+        for (let t = 4; t <= 28; t += 4) {
+            const px = bow.x + vx0 * t + 0.5 * (wind * 0.02) * t * t;
+            const py = bow.y + vy0 * t + 0.5 * 0.15 * t * t;
+            ctx.beginPath();
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    // Draw Bow rotated smoothly along aimAngle
     ctx.save();
     ctx.translate(bow.x, bow.y);
+    ctx.rotate(aimAngle);
+
     ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 4;
     ctx.shadowBlur = 10;
     ctx.shadowColor = '#38bdf8';
-
     ctx.beginPath();
     ctx.arc(0, 0, 40, -Math.PI / 2.2, Math.PI / 2.2);
     ctx.stroke();
+    ctx.shadowBlur = 0;
 
-    // Bowstring
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    if (bow.isDrawing) {
-        ctx.moveTo(0, -40);
-        ctx.lineTo(-bow.pullX, -bow.pullY);
-        ctx.lineTo(0, 40);
-    } else {
-        ctx.moveTo(0, -40);
-        ctx.lineTo(0, 40);
-    }
-    ctx.stroke();
-
-    // Arrow on bow
-    if (bow.isDrawing) {
-        ctx.strokeStyle = '#f43f5e';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(-bow.pullX - 30, -bow.pullY);
-        ctx.lineTo(-bow.pullX + 20, -bow.pullY);
-        ctx.stroke();
-    }
-    ctx.restore();
-
-    // Flying Arrow
-    if (arrow && arrow.active) {
-        ctx.save();
-        ctx.translate(arrow.x, arrow.y);
-        const angle = Math.atan2(arrow.vy, arrow.vx);
-        ctx.rotate(angle);
-        ctx.strokeStyle = '#f43f5e';
-        ctx.lineWidth = 3;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = '#f43f5e';
-        ctx.beginPath();
-        ctx.moveTo(-20, 0);
-        ctx.lineTo(20, 0);
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    // Particles
-    particles.forEach(p => {
-        ctx.save();
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-    });
+// Bowstring pulled backward (-drawDist along local X)
+ctx.strokeStyle = '#94a3b8';
+ctx.lineWidth = 1.5;
+ctx.beginPath();
+ctx.moveTo(0, -39);
+ctx.lineTo(-drawDist, 0);
+ctx.lineTo(0, 39);
+ctx.stroke();
+// Nocked Arrow pointing forward (+X)
+if (bow.isDrawing) {
+ctx.strokeStyle = '#f43f5e';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.moveTo(-drawDist, 0);
+ctx.lineTo(44 - drawDist, 0);
+ctx.stroke();
+// Arrowhead
+ctx.fillStyle = '#f43f5e';
+ctx.beginPath();
+ctx.moveTo(48 - drawDist, 0);
+ctx.lineTo(38 - drawDist, -5);
+ctx.lineTo(38 - drawDist, 5);
+ctx.closePath();
+ctx.fill();
 }
-
+ctx.restore();
+// Flying Arrow
+if (arrow && arrow.active) {
+ctx.save();
+ctx.translate(arrow.x, arrow.y);
+const angle = Math.atan2(arrow.vy, arrow.vx);
+ctx.rotate(angle);
+ctx.strokeStyle = '#f43f5e';
+ctx.lineWidth = 3;
+ctx.shadowBlur = 10;
+ctx.shadowColor = '#f43f5e';
+ctx.beginPath();
+ctx.moveTo(-20, 0);
+ctx.lineTo(20, 0);
+ctx.stroke();
+ctx.restore();
+}
+// Particles
+particles.forEach(p => {
+ctx.save();
+ctx.globalAlpha = p.alpha;
+ctx.fillStyle = p.color;
+ctx.shadowBlur = 8;
+ctx.shadowColor = p.color;
+ctx.beginPath();
+ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+});
+}
 function loop() {
-    update();
-    draw();
-    requestAnimationFrame(loop);
+update();
+draw();
+requestAnimationFrame(loop);
 }
-
 requestAnimationFrame(loop);
