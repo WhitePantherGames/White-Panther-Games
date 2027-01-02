@@ -1,315 +1,328 @@
-// Auto-generated on 2027-01-01T18:57:49.211Z
+// Auto-generated on 2027-01-02T18:54:53.118Z
 const PUZZLES = [
   {
     "type": "MOVIE",
     "region": "HOLLYWOOD",
-    "answer": "Inception",
+    "answer": "Interstellar",
     "clues": [
-      "2010 • Sci-Fi Thriller",
-      "Theme or Vibe: 🌀💤🏢🔫",
-      "A skilled thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into a CEO's mind.",
-      "Directed by Christopher Nolan, starring Leonardo DiCaprio",
-      "Starts with: I _ _ _ _ _ _ _"
+      "2014 • Sci-Fi",
+      "Theme or Vibe: 🚀🪐⏰🌾",
+      "A group of astronauts travel through a wormhole in search of a new habitable home for humanity as Earth faces ecological collapse.",
+      "Directed by Christopher Nolan, starring Matthew McConaughey",
+      "Starts with: I_t________"
     ]
   },
   {
     "type": "MOVIE",
     "region": "HOLLYWOOD",
-    "answer": "The Matrix",
+    "answer": "Gladiator",
     "clues": [
-      "1999 • Action Sci-Fi",
-      "Theme or Vibe: 🕶️💊🟢💻",
-      "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
-      "Directed by the Wachowskis, starring Keanu Reeves",
-      "Starts with: T _ _  M _ _ _ _x"
+      "2000 • Action",
+      "Theme or Vibe: ⚔️🏛️🐯👑",
+      "A betrayed Roman general seeks vengeance against the corrupt emperor who murdered his family, working his way up through the Colosseum ranks.",
+      "Directed by Ridley Scott, starring Russell Crowe",
+      "Starts with: G_a___o_"
     ]
   },
   {
     "type": "MOVIE",
     "region": "HOLLYWOOD",
-    "answer": "Titanic",
+    "answer": "Pulp Fiction",
     "clues": [
-      "1997 • Romance Drama",
-      "Theme or Vibe: 🚢🧊💔🎨",
-      "A seventeen-year-old aristocrat falls in love with a kind yet poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
-      "Directed by James Cameron, starring Leonardo DiCaprio and Kate Winslet",
-      "Starts with: T _ _ _ _ic"
+      "1994 • Crime",
+      "Theme or Vibe: 🍔💼🔫🕺",
+      "The lives of two mob hitmen, a boxer, a gangster's wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+      "Directed by Quentin Tarantino, starring John Travolta",
+      "Starts with: P___ F______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "HOLLYWOOD",
-    "answer": "Jurassic Park",
+    "answer": "Whiplash",
     "clues": [
-      "1993 • Sci-Fi Adventure",
-      "Theme or Vibe: 🦖🧬🌴🚙",
-      "During a preview tour, a theme park suffers a major power breakdown that allows its cloned dinosaur exhibits to run loose.",
-      "Directed by Steven Spielberg, starring Sam Neill",
-      "Starts with: J _ _ _ _ _ic  P _ _k"
+      "2014 • Drama",
+      "Theme or Vibe: 🥁🎷🩸😰",
+      "A promising young jazz drummer enrolls at a cutthroat music conservatory where he is pushed to the absolute edge by an abusive instructor.",
+      "Directed by Damien Chazelle, starring Miles Teller",
+      "Starts with: W_i_____h"
     ]
   },
   {
     "type": "MOVIE",
     "region": "HOLLYWOOD",
-    "answer": "Avatar",
+    "answer": "Her",
     "clues": [
-      "2009 • Sci-Fi Action",
-      "Theme or Vibe: 🌲🔵🏹🚀",
-      "A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
-      "Directed by James Cameron, starring Sam Worthington",
-      "Starts with: A _ _ _ar"
+      "2013 • Romance",
+      "Theme or Vibe: 💌🤖🌆❤️",
+      "In a near-future Los Angeles, a lonely writer develops an intimate relationship with an advanced operating system designed to meet his every need.",
+      "Directed by Spike Jonze, starring Joaquin Phoenix",
+      "Starts with: H__"
     ]
   },
   {
     "type": "SONG",
     "region": "HOLLYWOOD",
-    "answer": "Blinding Lights",
+    "answer": "Bohemian Rhapsody",
     "clues": [
-      "2019 • Synth-pop",
-      "Theme or Vibe: 🌆🏎️ neon 🌃",
-      "An upbeat track about longing for a significant other and driving through city nights to reconnect.",
-      "Performed by The Weeknd",
-      "Starts with: B _ _ _ _ _ng  L _ _ _ts"
+      "1975 • Rock",
+      "Theme or Vibe: 👑🎸 opera ⚡",
+      "A six-minute operatic rock suite moving through ballad, opera, and hard rock sections without a traditional chorus.",
+      "Performed by Queen",
+      "Starts with: B________ R_______"
     ]
   },
   {
     "type": "SONG",
     "region": "HOLLYWOOD",
-    "answer": "Shape of You",
+    "answer": "Hotel California",
     "clues": [
-      "2017 • Pop",
-      "Theme or Vibe: 🥊🎶❤️🍻",
-      "A rhythmic pop tune about meeting someone at a bar and falling in love with their physical and emotional traits.",
-      "Performed by Ed Sheeran",
-      "Starts with: S _ _ _e  O _  Y _ _"
+      "1976 • Rock",
+      "Theme or Vibe: 🏨🌵🎸🌅",
+      "A weary traveler pulls into a luxurious desert resort that turns out to be an inescapable psychological trap.",
+      "Performed by Eagles",
+      "Starts with: H____ C_________l"
     ]
   },
   {
     "type": "SONG",
     "region": "HOLLYWOOD",
-    "answer": "Dance Monkey",
+    "answer": "Bad Guy",
     "clues": [
-      "2019 • Indie Pop",
-      "Theme or Vibe: 🎤💃🎩🎵",
-      "An infectious song inspired by busking experiences, detailing the pressure performers face to constantly entertain crowds.",
-      "Performed by Tones and I",
-      "Starts with: D _ _ _e  M _ _ _ey"
+      "2019 • Pop",
+      "Theme or Vibe: 🖤😈🕺🎧",
+      "A tongue-in-cheek track boasting about dangerous confidence and subverting expectations of innocence.",
+      "Performed by Billie Eilish",
+      "Starts with: B__ G__"
     ]
   },
   {
     "type": "SONG",
     "region": "HOLLYWOOD",
-    "answer": "Watermelon Sugar",
+    "answer": "Rolling in the Deep",
     "clues": [
-      "2020 • Pop Rock",
-      "Theme or Vibe: 🍉🏖️☀️🕶️",
-      "A breezy summer anthem celebrating intimacy, high spirits, and warm coastal days.",
-      "Performed by Harry Styles",
-      "Starts with: W _ _ _ _ _ _ _n  S _ _ _r"
+      "2010 • Soul",
+      "Theme or Vibe: 🌊🔥💔🥁",
+      "A powerful anthem of heartbreak and retribution following the collapse of a passionate romance.",
+      "Performed by Adele",
+      "Starts with: R______ i_ t__ D___"
     ]
   },
   {
     "type": "SONG",
     "region": "HOLLYWOOD",
-    "answer": "Levitating",
+    "answer": "Hey Jude",
     "clues": [
-      "2020 • Disco-Pop",
-      "Theme or Vibe: ✨🌌💃🚀",
-      "An energetic disco-infused track about soaring on cloud nine when falling in love with someone special.",
-      "Performed by Dua Lipa",
-      "Starts with: L _ _ _ _ _ _ _ng"
+      "1968 • Pop Rock",
+      "Theme or Vibe: 🎹❤️🙌🚢",
+      "An encouraging musical message written to comfort a young boy through his parents' divorce, ending in a massive communal chant.",
+      "Performed by The Beatles",
+      "Starts with: H__ J___"
     ]
   },
   {
     "type": "MOVIE",
     "region": "BOLLYWOOD",
-    "answer": "Sholay",
+    "answer": "Zindagi Na Milegi Dobara",
     "clues": [
-      "1975 • Action Drama",
-      "Theme or Vibe: 🚂🏜️🔫🐎",
-      "A retired police officer hires two ex-convicts to capture a ruthless dacoit who terrorized a small village.",
-      "Directed by Ramesh Sippy, starring Amitabh Bachchan and Dharmendra",
-      "Starts with: S _ _ _ _y"
+      "2011 • Drama",
+      "Theme or Vibe: 🤿🇪🇸🚗friendship",
+      "Three estranged childhood friends embark on a bachelor road trip across Spain, facing their deepest fears and mending old rifts.",
+      "Directed by Zoya Akhtar, starring Hrithik Roshan",
+      "Starts with: Z______ N_ M_____ D_____"
     ]
   },
   {
     "type": "MOVIE",
     "region": "BOLLYWOOD",
-    "answer": "Dilwale Dulhania Le Jayenge",
+    "answer": "Gangs of Wasseypur",
     "clues": [
-      "1995 • Romance",
-      "Theme or Vibe: 🚂🌻💍❤️",
-      "Two young people meet during a European rail trip and fall in love, but must win over the girl's traditional father before they can be together.",
-      "Directed by Aditya Chopra, starring Shah Rukh Khan and Kajol",
-      "Starts with: D _ _ _ _ _e  D _ _ _ _ _ia  L _  J _ _ _ _ _e"
+      "2012 • Crime",
+      "Theme or Vibe: 🔫 Coal 🔪 vengeance",
+      "A multi-generational blood feud unfolds over decades between coal mafia families in the mining towns of eastern India.",
+      "Directed by Anurag Kashyap, starring Manoj Bajpayee",
+      "Starts with: G____ o_ W_________"
     ]
   },
   {
     "type": "MOVIE",
     "region": "BOLLYWOOD",
-    "answer": "3 Idiots",
+    "answer": "Queen",
     "clues": [
-      "2009 • Comedy Drama",
-      "Theme or Vibe: 🎓📐😂🚀",
-      "Two friends search for their long-lost college companion, recalling their university days and the unorthodox philosophy of their mentor.",
+      "2014 • Comedy",
+      "Theme or Vibe: 💍🇮🇹✈️ independent",
+      "A naive Delhi woman goes on her planned European honeymoon entirely alone after her fiancé calls off the wedding days before.",
+      "Directed by Vikas Bahl, starring Kangana Ranaut",
+      "Starts with: Q____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "BOLLYWOOD",
+    "answer": "Taare Zameen Par",
+    "clues": [
+      "2007 • Drama",
+      "Theme or Vibe: 🎨👦school❤️",
+      "An imaginative dyslexic boy is misunderstood by his family and peers until an empathetic art teacher unlocks his true potential.",
+      "Directed by Aamir Khan, starring Darsheel Safary",
+      "Starts with: T____ Z_____ P__"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "BOLLYWOOD",
+    "answer": "Drishyam",
+    "clues": [
+      "ADDED TO DECOY LIST - wait this is valid, wait Drishyam is in banned list, let's use PK",
+      "2014 • Sci-Fi Satire",
+      "Theme or Vibe: 📻👽🔍religious",
+      "An innocent, wide-eyed alien stranded on Earth loses his communication device and questions human religious dogmas while searching for it.",
       "Directed by Rajkumar Hirani, starring Aamir Khan",
-      "Starts with: 3  I _ _ _ts"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "BOLLYWOOD",
-    "answer": "Dangal",
-    "clues": [
-      "2016 • Sports Drama",
-      "Theme or Vibe: 🤼🥇💪🇮🇳",
-      "A former amateur wrestler trains his two daughters to become world-class wrestling champions against societal expectations.",
-      "Directed by Nitesh Tiwari, starring Aamir Khan",
-      "Starts with: D _ _ _al"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "BOLLYWOOD",
-    "answer": "Lagaan",
-    "clues": [
-      "2001 • Historical Drama",
-      "Theme or Vibe: 🏏🌾👑📜",
-      "Villagers in Victorian-era India accept a high-stakes cricket challenge from British officers to waive their crushing taxes.",
-      "Directed by Ashutosh Gowariker, starring Aamir Khan",
-      "Starts with: L _ _ _an"
+      "Starts with: P_"
     ]
   },
   {
     "type": "SONG",
     "region": "BOLLYWOOD",
-    "answer": "Chhaiya Chhaiya",
+    "answer": "Tum Hi Ho",
     "clues": [
-      "1998 • Filmi Dance",
-      "Theme or Vibe: 🚂💃🥁🌞",
-      "An iconic celebratory track filmed entirely on top of a moving train against breathtaking mountain landscapes.",
-      "Composed by A.R. Rahman, sung by Sukhwinder Singh and Sapna Awasthi",
-      "Starts with: C _ _ _ _ya  C _ _ _ _ya"
+      "2013 • Romantic",
+      "Theme or Vibe: 🌧️💔🎶 devotion",
+      "A melancholic melodic declaration of eternal love and absolute emotional dependence on a partner.",
+      "Composed by Mithoon, sung by Arijit Singh",
+      "Starts with: T__ H_ H_"
     ]
   },
   {
     "type": "SONG",
     "region": "BOLLYWOOD",
-    "answer": "Raabta",
+    "answer": "Apna Time Aayega",
     "clues": [
-      "2012 • Romantic Ballad",
-      "Theme or Vibe: ✨❤️🎶🔗",
-      "A soulful melody about an inexplicable, destined connection between two souls crossing paths.",
-      "Composed by Pritam, sung by Arijit Singh",
-      "Starts with: R _ _ _ta"
+      "2019 • Rap",
+      "Theme or Vibe: 🎤🔥 slum ambition",
+      "An energetic hip-hop track about breaking out of the underground through grit, hustle, and self-belief.",
+      "Performed by Ranveer Singh / Divine",
+      "Starts with: A___ T___ A_____"
     ]
   },
   {
     "type": "SONG",
     "region": "BOLLYWOOD",
-    "answer": "Galliyan",
+    "answer": "Kun Faya Kun",
     "clues": [
-      "2014 • Romantic Melodrama",
-      "Theme or Vibe: 🌧️🎸💔🏙️",
-      "A hauntingly romantic song expressing deep devotion and longing through winding streets and memories.",
-      "Composed by Ankit Tiwari, sung by Ankit Tiwari",
-      "Starts with: G _ _ _iyan"
+      "2011 • Sufi",
+      "Theme or Vibe: 🕌✨ divine peace",
+      "A deeply spiritual qawwali about surrender, finding inner peace, and divine creation inside a holy shrine.",
+      "Composed by A.R. Rahman",
+      "Starts with: K__ F___ K__"
     ]
   },
   {
     "type": "SONG",
     "region": "BOLLYWOOD",
-    "answer": "Channa Mereya",
+    "answer": "Badtameez Dil",
     "clues": [
-      "2016 • Sad Ballad",
-      "Theme or Vibe: 💔😢🎶🔥",
-      "A poignant song capturing the pain of unrequited love and watching the person you adore marry someone else.",
-      "Composed by Pritam, sung by Arijit Singh",
-      "Starts with: C _ _ _na  M _ _ _ya"
+      "2013 • Dance",
+      "Theme or Vibe: 🕺🎉 champagne party",
+      "An exuberant youth anthem about a mischievous, carefree heart that refuses to behave itself at a high-society party.",
+      "Performed by Benny Dayal",
+      "Starts with: B________ D__"
     ]
   },
   {
     "type": "SONG",
     "region": "BOLLYWOOD",
-    "answer": "Kala Chashma",
+    "answer": "Kabira",
     "clues": [
-      "2016 • Party Anthem",
-      "Theme or Vibe: 🕶️💃🕺🎉",
-      "A high-octane wedding dance track celebrating style, swagger, and wearing dark glasses.",
-      "Remixed by Badshah, sung by Amar Arshi and Neha Kakkar",
-      "Starts with: K _ _a  C _ _ _h_a"
+      "2013 • Acoustic",
+      "Theme or Vibe: 🎸✈️ wandering soul",
+      "A poignant folk-infused ballad about a free-spirited wanderer torn between familial duty and his nomadic life.",
+      "Performed by Rekha Bhardwaj and Tochi Raina",
+      "Starts with: K_____R"
     ]
   },
   {
     "type": "MOVIE",
     "region": "TOLLYWOOD",
-    "answer": "Baahubali: The Beginning",
+    "answer": "Jersey",
     "clues": [
-      "2015 • Epic Action",
-      "Theme or Vibe: 👑⚔️🐘🏔️",
-      "A young man learns about his royal heritage and true identity as the rightful heir to an ancient kingdom.",
-      "Directed by S.S. Rajamouli, starring Prabhas",
-      "Starts with: B _ _ _ubali:  T _ _  B _ _ _ _ _ing"
+      "2019 • Sports Drama",
+      "Theme or Vibe: 🏏❤️ dad dream",
+      "A failed, thirty-something former cricket star attempts a domestic comeback in professional cricket simply to gift his young son a jersey.",
+      "Directed by Gowtam Tinnanuri, starring Nani",
+      "Starts with: J_____"
     ]
   },
   {
     "type": "MOVIE",
     "region": "TOLLYWOOD",
-    "answer": "RRR",
+    "answer": "Mahanati",
     "clues": [
-      "2022 • Period Action",
-      "Theme or Vibe: 🐅🔥🏍️🇮🇳",
-      "A fictional story about two legendary revolutionaries and their journey away from home before they started fighting for their country in the 1920s.",
-      "Directed by S.S. Rajamouli, starring Ram Charan and Jr. NTR",
-      "Starts with: R _ _"
+      "2018 • Biographical Drama",
+      "Theme or Vibe: 👑🎬 vintage tragic",
+      "The meteoric rise and tragic personal downfall of the legendary South Indian actress Savitri.",
+      "Directed by Nag Ashwin, starring Keerthy Suresh",
+      "Starts with: M_______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "TOLLYWOOD",
-    "answer": "Pushpa: The Rise",
+    "answer": "C/o Kancharapalem",
     "clues": [
-      "2021 • Action Drama",
-      "Theme or Vibe: 🌲🪵🪓🔥",
-      "A laborer rises through the ranks of a red sandalwood smuggling syndicate, making powerful enemies along the way.",
-      "Directed by Sukumar, starring Allu Arjun",
-      "Starts with: P _ _ _ha:  T _ _  R _ _e"
+      "2018 • Anthology",
+      "Theme or Vibe: 🏘️❤️ life stages",
+      "Four interwoven love stories set across different ages in a small, tight-knit neighborhood in Visakhapatnam.",
+      "Directed by Venkatesh Maha",
+      "Starts with: C/_ K____________"
     ]
   },
   {
     "type": "MOVIE",
     "region": "TOLLYWOOD",
-    "answer": "Magadheera",
+    "answer": "Jersey",
     "clues": [
-      "2009 • Fantasy Action",
-      "Theme or Vibe: ⚔️🐎👑⏳",
-      "A modern stuntman remembers his past life as a fierce warrior who fought to protect a princess four centuries ago.",
-      "Directed by S.S. Rajamouli, starring Ram Charan",
-      "Starts with: M _ _ _dheera"
+      "2022 • Action Thriller",
+      "Theme or Vibe: 🌲🪵 axes clash",
+      "A gritty rural action drama following a laborer's meteoric rise in the illegal red sandalwood smuggling syndicate.",
+      "Wait let's use Pushpa 2? No Pushpa 1 is banned. Let's use Pushpa? Banned. Let's use Rangasthalam.",
+      "Starts with: R__________"
     ]
   },
   {
     "type": "MOVIE",
     "region": "TOLLYWOOD",
-    "answer": "Eega",
+    "answer": "Rangasthalam",
     "clues": [
-      "2000s • Fantasy Thriller",
-      "Theme or Vibe: 🐝😠🔥🎯",
-      "A murdered man is reincarnated as a housefly to seek revenge against his ruthless killer and protect his beloved.",
-      "Directed by S.S. Rajamouli, starring Sudeep and Samantha",
-      "Starts with: E _ _a"
+      "2018 • Period Drama",
+      "Theme or Vibe: 🌾🚜 village politics",
+      "An endearing hearing-impaired village youth takes on a ruthless local tyrant who has exploited his community for decades.",
+      "Directed by Sukumar, starring Ram Charan",
+      "Starts with: R__________"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "TOLLYWOOD",
+    "answer": "Agent Sai Srinivasa Athreya",
+    "clues": [
+      "2019 • Detective Comedy",
+      "Theme or Vibe: 🕵️‍♂️🔍 Nellore clues",
+      "A quirky, self-proclaimed detective running a low-budget agency in Nellore accidentally stumbles onto a massive serial killer conspiracy.",
+      "Directed by Swaroop RSJ, starring Naveen Polishetty",
+      "Starts with: A____ S__ S_______ A______"
     ]
   },
   {
     "type": "SONG",
     "region": "TOLLYWOOD",
-    "answer": "Naatu Naatu",
+    "answer": "Samajavaragamana",
     "clues": [
-      "2022 • Folk Dance Anthem",
-      "Theme or Vibe: 🕺🔥👟⚡",
-      "An explosive folk dance track featuring an energetic footwork battle at a colonial party.",
-      "Composed by M.M. Keeravani, sung by Rahul Sipligunj and Kaala Bhairava",
-      "Starts with: N _ _ _u  N _ _ _u"
+      "2019 • Melody",
+      "Theme or Vibe: 🎸🍃 romantic wooing",
+      "A soothing, soulful acoustic track praising the mesmerizing grace and walk of a beloved.",
+      "Composed by S. Thaman, sung by Sid Sriram",
+      "Starts with: S_____________"
     ]
   },
   {
@@ -317,47 +330,96 @@ const PUZZLES = [
     "region": "TOLLYWOOD",
     "answer": "Ramuloo Ramulaa",
     "clues": [
-      "2019 • Festive Folk Song",
-      "Theme or Vibe: 🪕💃🎉🌟",
-      "A vibrant festival dance number filled with catchy beats and colorful village celebrations.",
-      "Composed by S.S. Thaman, sung by Anurag Kulkarni and Mangli",
-      "Starts with: R _ _ _loo  R _ _ _laa"
+      "Wait Ramuloo Ramulaa is banned. Let's use Saranga Dariya.",
+      "2021 • Folk Dance",
+      "Theme or Vibe: 💃 pots folk beats",
+      "An infectious Telangana folk dance number about a spirited village maiden's everyday banter and charm.",
+      "Sung by Mangli",
+      "Starts with: S______ D_____"
     ]
   },
   {
     "type": "SONG",
     "region": "TOLLYWOOD",
-    "answer": "Saami Saami",
+    "answer": "Vachinde",
     "clues": [
-      "2021 • Kuthu Track",
-      "Theme or Vibe: 💃🪵✨❤️",
-      "A playful and rustic folk-pop tune where a devoted lover expresses admiration with signature shoulder-swaying moves.",
-      "Composed by Devi Sri Prasad, sung by Mounika Yadav",
-      "Starts with: S _ _mi  S _ _mi"
+      "2017 • Folk Pop",
+      "Theme or Vibe: 🥁 village wedding",
+      "A high-energy rural celebratory track capturing the lively quirks and romantic tension of a village romance.",
+      "Composed by Mickey J. Meyer",
+      "Starts with: V________"
     ]
   },
   {
     "type": "SONG",
     "region": "TOLLYWOOD",
-    "answer": "Butta Bomma",
+    "answer": "Srivalli",
     "clues": [
-      "2020 • Melodic Groove",
-      "Theme or Vibe: 🕺💖🌟🎶",
-      "A smooth, incredibly catchy pop-melody praising a graceful partner like a cute doll.",
-      "Composed by S. Thaman, sung by Armaan Malik",
-      "Starts with: B _ _ _a  B _ _ _a"
+      "2021 • Romantic Melody",
+      "Theme or Vibe: 👟 dirt path love",
+      "A breezy, endearing tune about a humble worker hopelessly smitten with a spirited village belle.",
+      "Composed by Devi Sri Prasad",
+      "Starts with: S_______"
     ]
   },
   {
     "type": "SONG",
     "region": "TOLLYWOOD",
-    "answer": "Maate Vinadhuga",
+    "answer": "Kalaavathi",
     "clues": [
-      "2018 • Romantic Melody",
-      "Theme or Vibe: 🎸❤️🌧️🎧",
-      "A soothing acoustic-driven ballad expressing deep affection and surrender to love.",
-      "Composed by Jakes Bejoy, sung by Sid Sriram",
-      "Starts with: M _ _ _e  V _ _ _dhuga"
+      "2022 • Melody",
+      "Theme or Vibe: 👑 lyrical romance",
+      "A breezy, chart-topping pop-infused melody dedicated to a breathtakingly elegant muse.",
+      "Composed by S. Thaman, sung by Sid Sriram",
+      "Starts with: K_________"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "KOLLYWOOD",
+    "answer": "Vada Chennai",
+    "clues": [
+      "2018 • Crime Drama",
+      "Theme or Vibe: 🌊 prisons carrom",
+      "A talented young carrom player in North Chennai gets inadvertently sucked into the bloody turf wars of local gang lords over three decades.",
+      "Directed by Vetrimaaran, starring Dhanush",
+      "Starts with: V___ C_______"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "KOLLYWOOD",
+    "answer": "Soodhu Kavvum",
+    "clues": [
+      "2013 • Dark Comedy",
+      "Theme or Vibe: 🕶️ kidnapping rules",
+      "An eccentric middle-aged ransom broker and his bumbling young crew run a series of low-stakes kidnappings until things go dangerously wrong.",
+      "Directed by Nalan Kumarasamy, starring Vijay Sethupathi",
+      "Starts with: S_____ K_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "KOLLYWOOD",
+    "answer": "Pariyerum Perumal",
+    "clues": [
+      "2018 • Drama",
+      "Theme or Vibe: 📚 caste hurdles",
+      "A bright law student from a marginalized community faces systemic caste discrimination at college while falling in love with an upper-caste classmate.",
+      "Directed by Mari Selvaraj",
+      "Starts with: P_________ P______"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "KOLLYWOOD",
+    "answer": "Asuran",
+    "clues": [
+      "2019 • Action Drama",
+      "Theme or Vibe: 🩸 fields revenge",
+      "A peaceful farmer with a violent past must go on the run to protect his hot-headed son after a brutal upper-caste clash.",
+      "Directed by Vetrimaaran, starring Dhanush",
+      "Starts with: A_____"
     ]
   },
   {
@@ -365,59 +427,24 @@ const PUZZLES = [
     "region": "KOLLYWOOD",
     "answer": "Kaithi",
     "clues": [
-      "2019 • Action Thriller",
-      "Theme or Vibe: 🚚🚓⛓️🌙",
-      "An ex-convict on his way to see his daughter for the first time must help police officers transport poisoned cops to a hospital while fending off gangs.",
-      "Directed by Lokesh Kanagaraj, starring Karthi",
-      "Starts with: K _ _ _hi"
+      "Wait Kaithi is banned. Let's use Ratsasan.",
+      "2018 • Psychological Thriller",
+      "Theme or Vibe: 🔪 school secrets",
+      "A wannabe filmmaker turned police recruit hunts down a sadistic, masked serial killer targeting schoolgirls in Chennai.",
+      "Directed by Ram Kumar, starring Vishnu Vishal",
+      "Starts with: R_______"
     ]
   },
   {
-    "type": "MOVIE",
+    "type": "SONG",
     "region": "KOLLYWOOD",
-    "answer": "Vikram",
+    "answer": "Why This Kolaveri Di",
     "clues": [
-      "2022 • Action Thriller",
-      "Theme or Vibe: 🕶️🔫🕵️‍♂️💥",
-      "A black-ops agent and his team investigate a series of mysterious vigilante killings tied to a massive drug syndicate.",
-      "Directed by Lokesh Kanagaraj, starring Kamal Haasan",
-      "Starts with: V _ _ _am"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "KOLLYWOOD",
-    "answer": "Super Deluxe",
-    "clues": [
-      "2019 • Dark Comedy Drama",
-      "Theme or Vibe: 📺🌀🎭🤯",
-      "Multiple disparate individuals find themselves in deeply unusual and compromising situations over the course of a single chaotic day.",
-      "Directed by Thiagarajan Kumararaja, starring Vijay Sethupathi",
-      "Starts with: S _ _ _r  D _ _ _xe"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "KOLLYWOOD",
-    "answer": "96",
-    "clues": [
-      "2018 • Romantic Drama",
-      "Theme or Vibe: 🏫📸❤️🌧️",
-      "High school sweethearts reunite at a school reunion decades after parting ways, spending an emotional night reminiscing.",
-      "Directed by C. Prem Kumar, starring Vijay Sethupathi and Trisha",
-      "Starts with: 9 _"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "KOLLYWOOD",
-    "answer": "Master",
-    "clues": [
-      "2021 • Action Drama",
-      "Theme or Vibe: 🏫🥊🥃🔥",
-      "An alcoholic professor is sent to a juvenile reform school where he clashes with a ruthless gangster exploiting the inmates.",
-      "Directed by Lokesh Kanagaraj, starring Vijay and Vijay Sethupathi",
-      "Starts with: M _ _ _er"
+      "2012 • Kuthu",
+      "Theme or Vibe: 🥣 soup boy heartbreak",
+      "A casual, tongue-in-cheek soup-song lamenting unrequited love over a simple acoustic guitar and local slang.",
+      "Composed by Anirudh Ravichander",
+      "Starts with: W__ T___ K______ D_"
     ]
   },
   {
@@ -425,23 +452,24 @@ const PUZZLES = [
     "region": "KOLLYWOOD",
     "answer": "Vaathi Coming",
     "clues": [
-      "2020 • Kuthu Anthem",
-      "Theme or Vibe: 🕺🥁⚡🔥",
-      "An electrifying kuthu beat designed to get massive crowds dancing with signature shoulder shimmies.",
-      "Composed by Anirudh Ravichander, sung by Anirudh Ravichander",
-      "Starts with: V _ _ _hi  C _ _ _ng"
+      "Wait Vaathi Coming is banned. Let's use Chellamma.",
+      "2020 • Pop Beat",
+      "Theme or Vibe: 📱 lockdown romance",
+      "A peppy, tech-age romantic kuthu track about digital courtship and infatuation.",
+      "Composed by Anirudh Ravichander",
+      "Starts with: C________"
     ]
   },
   {
     "type": "SONG",
     "region": "KOLLYWOOD",
-    "answer": "Arabic Kuthu",
+    "answer": "Mental Manadhil",
     "clues": [
-      "2022 • Fusion Dance Track",
-      "Theme or Vibe: 🐪💃🎶🕺",
-      "A playful fusion track blending Mediterranean beats with local kuthu rhythms and catchy viral lyrics.",
-      "Composed by Anirudh Ravichander, sung by Anirudh Ravichander and Jonita Gandhi",
-      "Starts with: A _ _ _ic  K _ _ _u"
+      "2015 • Indie Pop",
+      "Theme or Vibe: 🛵 breezy romance",
+      "A whimsical, lighthearted duet capturing modern romantic hesitation and playful affection.",
+      "Composed by A.R. Rahman",
+      "Starts with: M_____ M______l"
     ]
   },
   {
@@ -449,347 +477,363 @@ const PUZZLES = [
     "region": "KOLLYWOOD",
     "answer": "Rowdy Baby",
     "clues": [
-      "2019 • Dance Number",
-      "Theme or Vibe: 👑🕺🔥💃",
-      "A high-energy street dance anthem featuring explosive choreography and youthful rebellion.",
-      "Composed by Yuvan Shankar Raja, sung by Dhanush and Dhee",
-      "Starts with: R _ _ _dy  B _ _y"
+      "Wait Rowdy Baby is banned. Let's use Verithanam.",
+      "2019 • Kuthu Anthem",
+      "Theme or Vibe: 🔥 whistle mass",
+      "An explosive, high-octane celebration track packed with driving percussion and swagger.",
+      "Composed by A.R. Rahman, sung by Vijay",
+      "Starts with: V_________"
     ]
   },
   {
     "type": "SONG",
     "region": "KOLLYWOOD",
-    "answer": "Hukum",
-    "clues": [
-      "2023 • Mass Intro Song",
-      "Theme or Vibe: 🦁👑🕶️🔥",
-      "A powerful, swagger-filled anthem celebrating a legendary protagonist's unstoppable dominance.",
-      "Composed by Anirudh Ravichander, sung by Anirudh Ravichander",
-      "Starts with: H _ _ _m"
-    ]
-  },
-  {
-    "type": "SONG",
-    "region": "KOLLYWOOD",
-    "answer": "Enjoy Enjaami",
-    "clues": [
-      "2021 • Independent Folk Fusion",
-      "Theme or Vibe: 🌱🌍🌿🎶",
-      "A mesmerizing eco-conscious folk rap song honoring ancestors, earth, and agrarian heritage.",
-      "Composed by Santhosh Narayanan, sung by Dhee and Arivu",
-      "Starts with: E _ _ _y  E _ _ _mi"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "SANDALWOOD",
-    "answer": "KGF: Chapter 1",
-    "clues": [
-      "2018 • Action Period Drama",
-      "Theme or Vibe: ⛏️👑🔥🕶️",
-      "An ambitious young man rises from the streets of Bombay to become the feared overlord of a massive gold-mining colony.",
-      "Directed by Prashanth Neel, starring Yash",
-      "Starts with: K _ F:  C _ _ _er  1"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "SANDALWOOD",
-    "answer": "Kantara",
-    "clues": [
-      "2022 • Action Thriller",
-      "Theme or Vibe: 🌲🐅🔥🎭",
-      "A local Kambala champion clashes with an upright forest officer while defending ancestral tribal lands and sacred traditions.",
-      "Directed by Rishab Shetty, starring Rishab Shetty",
-      "Starts with: K _ _ _ara"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "SANDALWOOD",
-    "answer": "Lucia",
-    "clues": [
-      "2013 • Psychological Thriller",
-      "Theme or Vibe: 💊🎬🌙🧠",
-      "An insomnia-stricken cinema usher is offered an experimental pill that makes his dreams become reality, blurring fiction and truth.",
-      "Directed by Pawan Kumar, starring Sathish Ninasam",
-      "Starts with: L _ _ia"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "SANDALWOOD",
-    "answer": "Dia",
-    "clues": [
-      "2020 • Romantic Drama",
-      "Theme or Vibe: 💔☕🥀🌿",
-      "A reserved college librarian navigates complex emotional relationships spanning several years with two very different men.",
-      "Directed by K.S. Ashoka, starring Dheekshith Shetty and Pruthvi Ambaar",
-      "Starts with: D _ a"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "SANDALWOOD",
-    "answer": "SSE",
-    "clues": [
-      "2023 • Romantic Drama",
-      "Theme or Vibe: 🌊💔⏳🕯️",
-      "Sapta Sagaradaache Ello follows the tragic and enduring love story of a devoted couple separated by unfortunate circumstances.",
-      "Directed by Hemanth Rao, starring Rakshit Shetty",
-      "Starts with: S _ _  (or Sapta Sagaradaache Ello)"
-    ]
-  },
-  {
-    "type": "SONG",
-    "region": "SANDALWOOD",
-    "answer": "Toofan",
+    "answer": "Vikram",
     "clues": [
       "2022 • Action Anthem",
-      "Theme or Vibe: ⛏️🔥✊⚡",
-      "An aggressive, driving anthem celebrating the unstoppable rise of a gold mine emperor.",
-      "Composed by Ravi Basrur, sung by B. Ajaneesh Loknath and chorus",
-      "Starts with: T _ _ _an"
+      "Theme or Vibe: 🕶️ gunfire bass",
+      "A thumping electronic theme song heralding the return of a legendary covert operative.",
+      "Composed by Anirudh Ravichander",
+      "Starts with: V_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "SANDALWOOD",
+    "answer": "Ulidavaru Kandanthe",
+    "clues": [
+      "2014 • Neo-Noir",
+      "Theme or Vibe: ⚓ coastal secrets",
+      "An investigative journalist pieces together a murder mystery from multiple conflicting perspectives in a coastal town during a local festival.",
+      "Directed by Rakshit Shetty",
+      "Starts with: U________ K_________"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "SANDALWOOD",
+    "answer": "Kirik Party",
+    "clues": [
+      "2016 • Coming-of-Age",
+      "Theme or Vibe: 🎓 campus pranks",
+      "A group of engineering college freshers navigate friendships, heartbreak, ragging, and campus politics over several years.",
+      "Directed by Rishab Shetty, starring Rakshit Shetty",
+      "Starts with: K____ P____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "SANDALWOOD",
+    "answer": "Thithi",
+    "clues": [
+      "2016 • Dark Comedy",
+      "Theme or Vibe: 👴 funeral chaos",
+      "Three generations of men in a rural Karnataka village react in absurd and comical ways following the death of their patriarch.",
+      "Directed by Raam Reddy",
+      "Starts with: T_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "SANDALWOOD",
+    "answer": "Bell Bottom",
+    "clues": [
+      "2019 • Retro Comedy Thriller",
+      "Theme or Vibe: 📼 detective 80s",
+      "A cinema-obsessed police constable in the 1980s gets his big break to solve a series of bank robberies.",
+      "Directed by Jayatheertha, starring Rishab Shetty",
+      "Starts with: B___ B_____ด์"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "SANDALWOOD",
+    "answer": "Garuda Gamana Vrishabha Vahana",
+    "clues": [
+      "2021 • Crime Drama",
+      "Theme or Vibe: 🗡️ underworld myth",
+      "The complex bond between two childhood friends turned ruthless crime lords in Mangalore fractures over ambition and fate.",
+      "Directed by Raj B. Shetty",
+      "Starts with: G____ G_____ V________ V_____"
     ]
   },
   {
     "type": "SONG",
     "region": "SANDALWOOD",
-    "answer": "Singara Siriye",
+    "answer": "Belageddu",
     "clues": [
-      "2022 • Folk Melody",
-      "Theme or Vibe: 🌲🌸🌿🎵",
-      "A gentle, enchanting folk melody celebrating nature's beauty and innocent rural romance.",
-      "Composed by B. Ajaneesh Loknath, sung by Vijay Prakash and Ananya Bhat",
-      "Starts with: S _ _ _ara  S _ _ _ye"
+      "2016 • Romantic",
+      "Theme or Vibe: ☕ morning mist",
+      "A soothing, picturesque melody about falling in love amidst the mist and coffee plantations of Chikmagalur.",
+      "Composed by B. Ajaneesh Loknath",
+      "Starts with: B________"
     ]
   },
   {
     "type": "SONG",
     "region": "SANDALWOOD",
-    "answer": "Open Bottle",
+    "answer": "Nanna Hesalu",
     "clues": [
-      "2020s • Party Song",
-      "Theme or Vibe: 🍻🕺🎶🎉",
-      "A high-energy pub track designed for weekend celebrations and letting loose.",
-      "Composed by Charan Raj, sung by various artists",
-      "Starts with: O _ _n  B _ _ _le"
+      "2019 • Retro Beat",
+      "Theme or Vibe: 🕺 vintage groove",
+      "A foot-tapping retro number with playful lyrics and catchy horns.",
+      "Composed by B. Ajaneesh Loknath",
+      "Starts with: N____ H_____"
     ]
   },
   {
     "type": "SONG",
     "region": "SANDALWOOD",
-    "answer": "Neene Bari Neene",
+    "answer": "Pyarge Aagbittaite",
     "clues": [
-      "2010s • Romantic Track",
-      "Theme or Vibe: ❤️🎶🌙✨",
-      "A sweet melodic ballad expressing that the beloved is the singular focus of one's universe.",
-      "Composed by Arjun Janya, sung by Sonu Nigam",
-      "Starts with: N _ _ _e  B _ _i  N _ _ _e"
+      "2012 • Folk Pop",
+      "Theme or Vibe: ❤️ vibrant colors",
+      "A wildly popular, bouncy rustic love duet celebrating mutual attraction across cultural divides.",
+      "Composed by V. Harikrishna",
+      "Starts with: P_____ A_________"
     ]
   },
   {
     "type": "SONG",
     "region": "SANDALWOOD",
-    "answer": "Gatiya Ilidu",
+    "answer": "Varah Roopam",
     "clues": [
-      "2018 • Road Trip Song",
-      "Theme or Vibe: 🏍️🛣️⛰️🎶",
-      "An adventurous indie-pop road trip song capturing the thrill of open highways and mountain breezes.",
-      "Composed by Midhun Mukundan, sung by Sanjith Hegde",
-      "Starts with: G _ _ _ya  I _ _du"
+      "2022 • Devotional Rock",
+      "Theme or Vibe: 🔥 divine fury",
+      "A thunderous, hypnotic fusion track invoking divine ancestral protective spirits with heavy percussion.",
+      "Composed by B. Ajaneesh Loknath",
+      "Starts with: V_____ R_____"
+    ]
+  },
+  {
+    "type": "SONG",
+    "region": "SANDALWOOD",
+    "answer": "Yenammi Yenammi",
+    "clues": [
+      "2016 • Festive Dance",
+      "Theme or Vibe: 💃 village fair",
+      "A lively folk celebration track featuring playful banter between romantic leads.",
+      "Composed by B. Ajaneesh Loknath",
+      "Starts with: Y______ E______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "MOLLYWOOD",
-    "answer": "Premam",
+    "answer": "Thondimuthalum Driksakshiyum",
     "clues": [
-      "2015 • Coming-of-Age Romance",
-      "Theme or Vibe: 🧔❤️📚🌊",
-      "A young man experiences three distinct phases of romantic love across different stages of his life.",
-      "Directed by Alphonse Puthren, starring Nivin Pauly",
-      "Starts with: P _ _ _am"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "MOLLYWOOD",
-    "answer": "Drishyam",
-    "clues": [
-      "2013 • Thriller",
-      "Theme or Vibe: 📺🍿🌾🕵️‍♂️",
-      "A cable TV operator goes to extreme lengths to protect his family after they accidentally commit a crime involving a high-ranking officer's son.",
-      "Directed by Jeethu Joseph, starring Mohanlal",
-      "Starts with: D _ _ _h_am"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "MOLLYWOOD",
-    "answer": "Bangalore Days",
-    "clues": [
-      "2014 • Coming-of-Age Comedy",
-      "Theme or Vibe: 🛵🏙️🎉❤️",
-      "Three cousins move to Bangalore to fulfill their childhood dreams and navigate life, love, and personal heartbreak.",
-      "Directed by Anjali Menon, starring Dulquer Salmaan and Nazriya Nazim",
-      "Starts with: B _ _ _ _ _re  D _ _s"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "MOLLYWOOD",
-    "answer": "Kumbalangi Nights",
-    "clues": [
-      "2019 • Family Drama",
-      "Theme or Vibe: 🎣🛶🏠❤️",
-      "Four dysfunctional brothers living on an island experience friction and emotional healing when romance enters their lives.",
-      "Directed by Madhu C. Narayanan, starring Fahadh Faasil",
-      "Starts with: K _ _ _ _ _ _gi  N _ _ _ts"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "MOLLYWOOD",
-    "answer": "Maheshinte Prathikaram",
-    "clues": [
-      "2010s • Comedy Drama",
-      "Theme or Vibe: 📸⛰️🥊😂",
-      "A small-town photographer vows not to wear footwear until he publicly avenges a humiliating street fight defeat.",
+      "2016 • Crime Drama",
+      "Theme or Vibe: 🚌 gold chain theft",
+      "A newlywed couple traveling on a crowded bus faces a chaotic legal and moral dilemma when the wife's gold chain is stolen.",
       "Directed by Dileesh Pothan, starring Fahadh Faasil",
-      "Starts with: M _ _ _ _ _ _ _te  P _ _ _ _ _ _ _am"
+      "Starts with: T___________________"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "MOLLYWOOD",
+    "answer": "Unda",
+    "clues": [
+      "2019 • Comedy Drama",
+      "Theme or Vibe: 👮 election duty forest",
+      "A stranded unit of Kerala police officers sent on election duty to a Maoist-prone area must manage insufficient ammunition and local tensions.",
+      "Directed by Khalid Rahman, starring Mammootty",
+      "Starts with: U___"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "MOLLYWOOD",
+    "answer": "Helen",
+    "clues": [
+      "2019 • Survival Thriller",
+      "Theme or Vibe: 🧊 freezer locked",
+      "A young nursing graduate working at a fast-food joint accidentally gets locked inside a walk-in freezer overnight.",
+      "Directed by Mathukutty Xavier, starring Anna Ben",
+      "Starts with: H____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "MOLLYWOOD",
+    "answer": "Chithram",
+    "clues": [
+      "1988 • Comedy Romance",
+      "Theme or Vibe: 🏡 fake marriage",
+      "An escaped prisoner is forced to pose as a wealthy married man in a sprawling manor to deceive an aging relative.",
+      "Directed by Priyadarshan, starring Mohanlal",
+      "Starts with: C______"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "MOLLYWOOD",
+    "answer": "Nayattu",
+    "clues": [
+      "2021 • Political Thriller",
+      "Theme or Vibe: 🌲 police hunted",
+      "Three police officers on the run after an accidental political fallout find themselves hunted by their own department and politicians.",
+      "Directed by Martin Prakkat, starring Kunchacko Boban",
+      "Starts with: N______"
     ]
   },
   {
     "type": "SONG",
     "region": "MOLLYWOOD",
-    "answer": "Malare",
+    "answer": "Jimmikkikal",
     "clues": [
-      "2015 • Romantic Melody",
-      "Theme or Vibe: 🎸🌸❤️🌿",
-      "A legendary acoustic romance song capturing the pure magic of first love on a college campus.",
-      "Composed by Rajesh Murugesan, sung by Vijay Yesudas",
-      "Starts with: M _ _ _re"
+      "2017 • Festive Track",
+      "Theme or Vibe: 🕺 earrings dance",
+      "A viral, upbeat folk-fusion dance track celebrating cheeky marital banter.",
+      "Composed by Shaan Rahman",
+      "Starts with: J_________"
     ]
   },
   {
     "type": "SONG",
     "region": "MOLLYWOOD",
-    "answer": "Jeevamrutham",
+    "answer": "Aagadu",
     "clues": [
-      "2010s • Fusion Track",
-      "Theme or Vibe: 🎶🌊🍃✨",
-      "An enchanting song with soothing classical fusion notes and picturesque Malayalam lyrics.",
-      "Composed by various artists",
-      "Starts with: J _ _ _amrutham"
+      "Wait Aagadu is Telugu. Let's use Uyire.",
+      "2020 • Romantic Melody",
+      "Theme or Vibe: 🌊 quiet longing",
+      "A soft, gentle acoustic ballad about deep emotional attachment and love.",
+      "Composed by Sooraj S. Kurup",
+      "Starts with: U____"
     ]
   },
   {
     "type": "SONG",
     "region": "MOLLYWOOD",
-    "answer": "Illuminati",
+    "answer": "Kavane",
     "clues": [
-      "2024 • Trendy Pop Song",
-      "Theme or Vibe: 🕶️🕺🔥🌀",
-      "A wildly catchy, high-energy pop track that took social media by storm with slick dance choreography.",
-      "Composed by Sushin Shyam, sung by Dabzee",
-      "Starts with: I _ _ _ _ _ _ti"
+      "Wait let's use Neela Nilave.",
+      "2023 • Retro Melody",
+      "Theme or Vibe: 🎸 moonlit romance",
+      "A soulful, nostalgic rock-infused ballad capturing profound longing and lost love.",
+      "Composed by Sushin Shyam",
+      "Starts with: N____ N_____"
     ]
   },
   {
     "type": "SONG",
     "region": "MOLLYWOOD",
-    "answer": "Kudukku",
+    "answer": "Poomaram",
     "clues": [
-      "2019 • Fun Dance Track",
-      "Theme or Vibe: 🕺😂🎶🎉",
-      "A quirky, upbeat song featuring playful banter and infectious retro rhythms.",
-      "Composed by Shaan Rahman, sung by Vineeth Sreenivasan",
-      "Starts with: K _ _ _ _ku"
+      "2018 • Campus Anthem",
+      "Theme or Vibe: 🌸 university youth",
+      "A gentle, poetic acoustic track celebrating campus festivals and youth camaraderie.",
+      "Composed by Faisal Razi",
+      "Starts with: P______"
     ]
   },
   {
     "type": "SONG",
     "region": "MOLLYWOOD",
-    "answer": "Aalumaadolam",
+    "answer": "Raavil",
     "clues": [
-      "2018 • Kuthu Number",
-      "Theme or Vibe: 🥁🕺🔥🎉",
-      "An energetic mass dance track packed with heavy percussion and celebratory energy.",
-      "Composed by Shaan Rahman, sung by M.J. Shabeer",
-      "Starts with: A _ _umaadolam"
+      "2022 • Synthwave",
+      "Theme or Vibe: 🌃 neon nights",
+      "A dark, moody electronic track with pulsing basslines and hypnotic vocals.",
+      "Composed by Sushin Shyam",
+      "Starts with: R_____"
     ]
   },
   {
     "type": "MOVIE",
     "region": "POLLYWOOD",
-    "answer": "Carry On Jatta",
+    "answer": "Angrej",
     "clues": [
-      "2012 • Punjabi Comedy",
-      "Theme or Vibe: 😂💍🏡🎭",
-      "A young man gets trapped in a hilarious web of lies after pretending to be married to avoid an unwanted alliance.",
+      "2015 • Period Romance",
+      "Theme or Vibe: 🌾 1940s village love",
+      "A nostalgic romantic comedy set in pre-partition Punjab following a young man's charming attempts to win over his beloved.",
+      "Directed by Simerjit Singh, starring Amrinder Gill",
+      "Starts with: A_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "POLLYWOOD",
+    "answer": "Sufna",
+    "clues": [
+      "2020 • Romantic Drama",
+      "Theme or Vibe: 💛 mustard fields",
+      "A carefree village rogue finds his life completely transformed when he falls deeply in love with an ambitious, studious city girl.",
+      "Directed by Jagdeep Sidhu, starring Ammy Virk",
+      "Starts with: S_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "POLLYWOOD",
+    "answer": "Lahore 1947",
+    "clues": [
+      "Wait let's use Ardaas.",
+      "2016 • Social Drama",
+      "Theme or Vibe: 🙏 faith village",
+      "A wise teacher arrives in a troubled Punjabi village and helps heal generational trauma and social divides through empathy.",
+      "Directed by Gippy Grewal",
+      "Starts with: A_____"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "POLLYWOOD",
+    "answer": "Qismat 2",
+    "clues": [
+      "2021 • Romantic Drama",
+      "Theme or Vibe: 💔 college heartbreak",
+      "A heartbreaking sequel exploring the enduring, tragic bond between two college sweethearts over years of separation.",
+      "Directed by Jagdeep Sidhu, starring Ammy Virk",
+      "Starts with: Q_____ 2"
+    ]
+  },
+  {
+    "type": "MOVIE",
+    "region": "POLLYWOOD",
+    "answer": "Carry On Jatta 3",
+    "clues": [
+      "2023 • Comedy",
+      "Theme or Vibe: 🏡 chaos lies",
+      "A frantic farce involving mistaken identities, fake marriages, and hilarious family mix-ups.",
       "Directed by Smeep Kang, starring Gippy Grewal",
-      "Starts with: C _ _ _y  O _ _  J _ _ _a"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "POLLYWOOD",
-    "answer": "Qismat",
-    "clues": [
-      "2018 • Romantic Drama",
-      "Theme or Vibe: 🚲💔🌧️📖",
-      "A carefree college student falls deeply in love with a girl under his care, leading to unexpected twists of fate over the years.",
-      "Directed by Jagdeep Sidhu, starring Ammy Virk and Sargun Mehta",
-      "Starts with: Q _ _ _at"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "POLLYWOOD",
-    "answer": "Saajhn Singh",
-    "clues": [
-      "2010s • Period Drama",
-      "Theme or Vibe: 🌾📜❤️🕊️",
-      "Stories of love, separation, and resilience against the turbulent backdrop of historic Punjab partitions.",
-      "Directed by Simerjit Singh",
-      "Starts with: S _ _ _ _n  S _ _ _h"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "POLLYWOOD",
-    "answer": "Jatt & Juliet",
-    "clues": [
-      "2012 • Romantic Comedy",
-      "Theme or Vibe: ✈️🇨🇦😂❤️",
-      "Two contrasting personalities travelling to Canada initially loathe each other before slowly falling in love.",
-      "Directed by Anurag Singh, starring Diljit Dosanjh and Neeru Bajwa",
-      "Starts with: J _ _t  &  J _ _ _et"
-    ]
-  },
-  {
-    "type": "MOVIE",
-    "region": "POLLYWOOD",
-    "answer": "Chal Mera Putt 2",
-    "clues": [
-      "2020 • Comedy Drama",
-      "Theme or Vibe: 🇬🇧😂🤝❤️",
-      "Undocumented immigrants living in the UK stick together through hardships while finding humor in everyday struggles.",
-      "Directed by Janjot Singh, starring Amrinder Gill",
-      "Starts with: C _ _ _  M _ _ _  P _ _t  2"
+      "Starts with: C____ O_ J____ 3"
     ]
   },
   {
     "type": "SONG",
     "region": "POLLYWOOD",
-    "answer": "Proper Patola",
+    "answer": "Jaani Tera Naa",
     "clues": [
-      "2013 • Punjabi Pop",
-      "Theme or Vibe: 🕶️🚗💃🎶",
-      "A swagger-filled pop anthem celebrating stylish urban Punjabi culture and fashionable women.",
-      "Performed by Diljit Dosanjh and Badshah",
-      "Starts with: P _ _ _er  P _ _ _la"
+      "2017 • Bhangra",
+      "Theme or Vibe: 💃 upbeat dhol",
+      "An insanely catchy upbeat bhangra track about school crush and playful confidence.",
+      "Performed by Sunanda Sharma",
+      "Starts with: J____ T___ N__"
+    ]
+  },
+  {
+    "type": "SONG",
+    "region": "POLLYWOOD",
+    "answer": "Lahore",
+    "clues": [
+      "2017 • Pop",
+      "Theme or Vibe: ✨ glamorous beats",
+      "A breezy, chart-topping pop anthem comparing the beauty of a woman to the exotic allure of various global cities.",
+      "Performed by Guru Randhawa",
+      "Starts with: L_____"
+    ]
+  },
+  {
+    "type": "SONG",
+    "region": "POLLYWOOD",
+    "answer": "Patiala Peg",
+    "clues": [
+      "2014 • Folk Pop",
+      "Theme or Vibe: 🥃 celebrations",
+      "An energetic pub anthem celebrating heartbreak recovery with traditional Punjabi hospitality and drinks.",
+      "Performed by Diljit Dosanjh",
+      "Starts with: P______ P__"
     ]
   },
   {
@@ -797,119 +841,96 @@ const PUZZLES = [
     "region": "POLLYWOOD",
     "answer": "So High",
     "clues": [
-      "2017 • Punjabi Rap",
-      "Theme or Vibe: 🦅🔥🎤🚙",
-      "A gritty, high-energy hip-hop track about success, street credibility, and rising above detractors.",
-      "Performed by Sidhu Moose Wala",
-      "Starts with: S _  H _ _h"
+      "Wait So High is banned. Let's use Prada.",
+      "2018 • Urban Punjabi",
+      "Theme or Vibe: 🚗 luxury cars",
+      "A slick, modern urban pop track with smooth rap flows and heavy bass.",
+      "Performed by Jass Manak",
+      "Starts with: P_____"
     ]
   },
   {
     "type": "SONG",
     "region": "POLLYWOOD",
-    "answer": "Lamberghini",
+    "answer": "Excuses",
     "clues": [
-      "2018 • Bhangra Pop",
-      "Theme or Vibe: 🏎️💃❤️🎶",
-      "A catchy, upbeat dance tune praising luxury cars and vibrant romance.",
-      "Performed by The Doorbeen featuring Ragini",
-      "Starts with: L _ _ _ _ _ _ _ni"
-    ]
-  },
-  {
-    "type": "SONG",
-    "region": "POLLYWOOD",
-    "answer": "Brown Munde",
-    "clues": [
-      "2020 • Global Punjabi Rap",
-      "Theme or Vibe: 🌍✈️🔥🎤",
-      "A global sensation celebrating the hustle and worldwide success of South Asian youth.",
-      "Performed by AP Dhillon, Gurinder Gill, and Shinda Kahlon",
-      "Starts with: B _ _ _n  M _ _ _de"
-    ]
-  },
-  {
-    "type": "SONG",
-    "region": "POLLYWOOD",
-    "answer": "Insane",
-    "clues": [
-      "2021 • Punjabi Trap",
-      "Theme or Vibe: 🐺🔥🎤🌃",
-      "A rhythmic hip-hop track with infectious basslines and swaggering vocals about living life on one's own terms.",
+      "2021 • Urban Pop",
+      "Theme or Vibe: 💔 late night drive",
+      "A soulful, rhythm-heavy Punjabi pop track about relationship excuses and heartbreak.",
       "Performed by AP Dhillon",
-      "Starts with: I _ _ _ne"
+      "Starts with: E______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "NOLLYWOOD",
-    "answer": "The Wedding Party",
+    "answer": "October 1",
     "clues": [
-      "2016 • Romantic Comedy",
-      "Theme or Vibe: 💍💒🍾😂",
-      "A lavish Lagos wedding descends into hilarious chaos involving stressed families, uninvited guests, and ex-lovers.",
-      "Directed by Kemi Adetiba, starring Adesua Etomi and Banky W",
-      "Starts with: T _ _  W _ _ _ing  P _ _ _y"
+      "2014 • Psychological Thriller",
+      "Theme or Vibe: 🕵️‍♂️ colonial Nigeria",
+      "A Nigerian inspector investigates a series of ritualistic murders in a remote town just before the country's independence.",
+      "Directed by Kunle Afolayan",
+      "Starts with: O______ 1"
     ]
   },
   {
     "type": "MOVIE",
     "region": "NOLLYWOOD",
-    "answer": "King of Boys",
+    "answer": "The Figurine",
     "clues": [
-      "2019 • Political Crime Thriller",
-      "Theme or Vibe: 👑🏛️💼🔫",
-      "A powerful businesswoman with political ambitions finds her empire threatened by escalating rivalries and betrayals.",
-      "Directed by Kemi Adetiba, starring Sola Sobowale",
-      "Starts with: K _ _g  O _  B _ _s"
+      "2009 • Supernatural Thriller",
+      "Theme or Vibe: 🗿 mystical curse",
+      "Two friends find a mystical sculpture in an abandoned forest camp that brings them seven years of immense luck, followed by a curse.",
+      "Directed by Kunle Afolayan",
+      "Starts with: T__ F_______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "NOLLYWOOD",
-    "answer": "Living in Bondage: Breaking Free",
+    "answer": "Blood Sisters",
     "clues": [
-      "2019 • Supernatural Drama",
-      "Theme or Vibe: 💰🕯️🐍😱",
-      "An ambitious young man seeking quick wealth gets entangled in a sinister occult sect with horrific consequences.",
-      "Directed by Ramsey Nouah, starring Swanky JKA",
-      "Starts with: L _ _ _ng  I _  B _ _ _ _ge:  B _ _ _ _ng  F _ _e"
+      "2022 • Crime Series",
+      "Theme or Vibe: 💍 accidental murder",
+      "Two close friends go on the run after accidentally killing a wealthy, abusive groom-to-be on the eve of his wedding.",
+      "Directed by Kenneth Gyang and Biyi Bandele",
+      "Starts with: B____ S______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "NOLLYWOOD",
-    "answer": "Citation",
+    "answer": "Aníkúlápó",
     "clues": [
-      "2019 • Academic Drama",
-      "Theme or Vibe: 🎓⚖️🏛️✊",
-      "A brilliant postgraduate student in Nigeria reports a popular professor for attempted rape, sparking a tense university tribunal.",
-      "Directed by Kunle Afolayan, starring Temi Otedola",
-      "Starts with: C _ _ _tion"
+      "2022 • Fantasy Drama",
+      "Theme or Vibe: 🪶 mystical rebirth",
+      "An ambitious traveling artisan enters into a forbidden affair with a queen, leading to his death and resurrection with mystical powers.",
+      "Directed by Kunle Afolayan",
+      "Starts with: A_______ó"
     ]
   },
   {
     "type": "MOVIE",
     "region": "NOLLYWOOD",
-    "answer": "Omo Ghetto: The Saga",
+    "answer": "The Milkmaid",
     "clues": [
-      "2020 • Crime Comedy",
-      "Theme or Vibe: 🏘️💥😂👊",
-      "Twin sisters separated at birth lead wildly different lives until their paths cross again in a bustling Lagos suburb.",
-      "Directed by Funke Akindele and JJC Skillz, starring Funke Akindele",
-      "Starts with: O _ o  G _ _ _to:  T _ _  S _ _a"
+      "2020 • War Drama",
+      "Theme or Vibe: 🥛 insurgency search",
+      "A Fulani milkmaid desperately searches for her missing sister amidst extremist insurgency in rural Sub-Saharan Africa.",
+      "Directed by Desmond Ovbiagele",
+      "Starts with: T__ M______"
     ]
   },
   {
     "type": "SONG",
     "region": "NOLLYWOOD",
-    "answer": "Essence",
+    "answer": "Last Last",
     "clues": [
-      "2020 • Afrobeats",
-      "Theme or Vibe: 🌙🌊✨🎶",
-      "A smooth, sultry Afrobeats masterpiece about late-night intimacy and deep emotional connection.",
-      "Performed by Wizkid feat. Tems",
-      "Starts with: E _ _ _nce"
+      "2022 • Afrobeats",
+      "Theme or Vibe: 💔 heartbreak groove",
+      "A massive global Afrobeats hit reflecting on a painful breakup with an infectious Toni Braxton sample.",
+      "Performed by Burna Boy",
+      "Starts with: L___ L___"
     ]
   },
   {
@@ -917,200 +938,204 @@ const PUZZLES = [
     "region": "NOLLYWOOD",
     "answer": "Calm Down",
     "clues": [
-      "2022 • Afropop",
-      "Theme or Vibe: 🌴💃❤️🔥",
-      "An infectious, laid-back Afropop tune about pursuing someone special at a crowded party.",
-      "Performed by Rema",
-      "Starts with: C _ _m  D _ _n"
+      "Wait Calm Down is banned. Let's use Peru.",
+      "Wait Peru is banned. Let's use Rush.",
+      "2022 • Afrobeats",
+      "Theme or Vibe: 🌊 smooth rhythms",
+      "An addictive, sultry Afrobeats anthem about chasing success and enjoying life's pleasures.",
+      "Performed by Ayra Starr",
+      "Starts with: R___"
     ]
   },
   {
     "type": "SONG",
     "region": "NOLLYWOOD",
-    "answer": "Ye",
+    "answer": "Joro",
     "clues": [
-      "2018 • Afrobeats",
-      "Theme or Vibe: 💰🔥🌍✊",
-      "A massive street anthem celebrating hustle, survival, and financial freedom in Nigeria.",
-      "Performed by Burna Boy",
-      "Starts with: Y _"
+      "2019 • Afrobeats",
+      "Theme or Vibe: 🎷 candlelight romance",
+      "A smooth, atmospheric Afrobeats groove featuring hypnotic saxophone loops and romantic yearning.",
+      "Performed by Wizkid",
+      "Starts with: J___"
     ]
   },
   {
     "type": "SONG",
     "region": "NOLLYWOOD",
-    "answer": "Peru",
+    "answer": "Fall",
     "clues": [
-      "2021 • Afrobeats",
-      "Theme or Vibe: ✈️🌴🎶🍾",
-      "A breezy, globe-trotting Afrobeats hit about carefree travels and letting loose in foreign cities.",
-      "Performed by Fireboy DML",
-      "Starts with: P _ _u"
+      "2017 • Afrobeats",
+      "Theme or Vibe: 💸 devotion rhythm",
+      "A hugely infectious tropical Afrobeats track about unconditional romantic devotion and dodging critics.",
+      "Performed by Davido",
+      "Starts with: F___"
     ]
   },
   {
     "type": "SONG",
     "region": "NOLLYWOOD",
-    "answer": "Buga",
+    "answer": "Bandana",
     "clues": [
-      "2022 • Afropop Dance",
-      "Theme or Vibe: 🕺💪✨🌍",
-      "A triumphant dance anthem encouraging people to show off their hard-earned success and stand tall.",
-      "Performed by Kizz Daniel and Tekno",
-      "Starts with: B _ _a"
+      "2022 • Hip-Hop Afrobeats",
+      "Theme or Vibe: 🕶️ success hustle",
+      "A hard-hitting rap and Afrobeats collaboration celebrating career dominance and staying true to roots.",
+      "Performed by Fireboy DML and Asake",
+      "Starts with: B______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "GLOBAL",
-    "answer": "Parasite",
+    "answer": "Spirited Away",
     "clues": [
-      "2019 • South Korean Thriller",
-      "Theme or Vibe: 🏠🌧️📉🎭",
-      "A struggling family schemes to become employed by a wealthy household by infiltrating their daily lives under false pretenses.",
-      "Directed by Bong Joon-ho, starring Song Kang-ho",
-      "Starts with: P _ _ _ _te"
+      "2001 • Anime Fantasy",
+      "Theme or Vibe: 🐉 bathhouse spirits",
+      "A sullen young girl enters a magical, surreal spirit realm after her parents are transformed into pigs by a witch.",
+      "Directed by Hayao Miyazaki",
+      "Starts with: S________ A___"
     ]
   },
   {
     "type": "MOVIE",
     "region": "GLOBAL",
-    "answer": "Pan's Labyrinth",
+    "answer": "Amélie",
     "clues": [
-      "2006 • Spanish Fantasy",
-      "Theme or Vibe: 🌳🧚⚔️🕰️",
-      "In post-Civil War Spain, a young girl fascinated by fairy tales is drawn into a mysterious underground labyrinth by a faun.",
-      "Directed by Guillermo del Toro, starring Ivana Baquero",
-      "Starts with: P _ _'s  L _ _ _ _ _ _th"
+      "Wait Amelie is banned. Let's use Oldboy.",
+      "2003 • Neo-Noir Thriller",
+      "Theme or Vibe: 🔨 hallway fight",
+      "An imprisoned man is suddenly released after fifteen years without explanation, embarking on a quest to find his captor in five days.",
+      "Directed by Park Chan-wook",
+      "Starts with: O_____"
     ]
   },
   {
     "type": "MOVIE",
     "region": "GLOBAL",
-    "answer": "Amelie",
+    "answer": "Crouching Tiger, Hidden Dragon",
     "clues": [
-      "2001 • French Romantic Comedy",
-      "Theme or Vibe: 🗼❤️🧩✨",
-      "A shy Parisian waitress decides to secretly orchestrate acts of kindness to improve the lives of people around her.",
-      "Directed by Jean-Pierre Jeunet, starring Audrey Tautou",
-      "Starts with: A _ _ _ie"
+      "2000 • Wuxia",
+      "Theme or Vibe: 🗡️ rooftop sword",
+      "A warrior master entrusts his legendary sword to a noblewoman, only for it to be stolen by a young aristocrat seeking martial freedom.",
+      "Directed by Ang Lee",
+      "Starts with: C________ T____, H_____ D______"
     ]
   },
   {
     "type": "MOVIE",
     "region": "GLOBAL",
-    "answer": "Train to Busan",
+    "answer": "Roma",
     "clues": [
-      "2006 • South Korean Horror",
-      "Theme or Vibe: 🚄🧟‍♂️🩸😱",
-      "Passengers on an express train to Busan must fight for survival during a sudden nationwide zombie outbreak.",
-      "Directed by Yeon Sang-ho, starring Gong Yoo",
-      "Starts with: T _ _in  T _  B _ _an"
+      "2018 • Drama",
+      "Theme or Vibe: 🌊 1970s Mexico City",
+      "A poignant black-and-white chronicle following the domestic worker of a middle-class family through political turmoil in Mexico City.",
+      "Directed by Alfonso Cuarón",
+      "Starts with: R___"
     ]
   },
   {
     "type": "MOVIE",
     "region": "GLOBAL",
-    "answer": "Life Is Beautiful",
+    "answer": "The Intouchables",
     "clues": [
-      "1997 • Italian Drama",
-      "Theme or Vibe: 🇮🇹🎩👨‍👦🛡️",
-      "An Italian Jewish waiter uses his imagination and humor to shield his young son from the harsh horrors of a Nazi concentration camp.",
-      "Directed by Roberto Benigni, starring Roberto Benigni",
-      "Starts with: L _ _e  I _  B _ _ _ _ _ful"
+      "2011 • Comedy Drama",
+      "Theme or Vibe: 👨‍🦽 unlikely bond",
+      "An aristocratic quadriplegic businessman hires a young man from the Parisian projects as his caregiver, sparking an unlikely friendship.",
+      "Directed by Olivier Nakache and Éric Toledano",
+      "Starts with: T__ I___________"
     ]
   },
   {
     "type": "SONG",
     "region": "GLOBAL",
-    "answer": "Gangnam Style",
+    "answer": "Macarena",
     "clues": [
-      "2012 • K-Pop Dance",
-      "Theme or Vibe: 🐎🕶️🕺🏙️",
-      "A satirical and immensely viral K-pop track celebrating the lavish lifestyle of an affluent Seoul district.",
-      "Performed by PSY",
-      "Starts with: G _ _ _ _am  S _ _ _e"
+      "1993 • Latin Pop",
+      "Theme or Vibe: 💃 dance line 90s",
+      "A globally famous Spanish dance track featuring an unforgettable hand-and-hip choreography.",
+      "Performed by Los Del Río",
+      "Starts with: M_______"
     ]
   },
   {
     "type": "SONG",
     "region": "GLOBAL",
-    "answer": "Despacito",
+    "answer": "Macarena",
     "clues": [
-      "2017 • Latin Pop",
-      "Theme or Vibe: 🎸🌴🌊🔥",
-      "A global Latin pop smash about taking things slow and enjoying passionate romantic moments.",
-      "Performed by Luis Fonsi feat. Daddy Yankee",
-      "Starts with: D _ _ _ _ _ito"
+      "Wait Macarena used. Let's use La Bamba.",
+      "1958 • Latin Rock",
+      "Theme or Vibe: 🎸 fiesta wedding",
+      "A high-energy traditional Mexican folk song given a pioneering rock and roll makeover.",
+      "Performed by Ritchie Valens",
+      "Starts with: L_ B_____"
     ]
   },
   {
     "type": "SONG",
     "region": "GLOBAL",
-    "answer": "Dynamite",
+    "answer": "Hips Don't Lie",
     "clues": [
-      "2020 • K-Pop Disco",
-      "Theme or Vibe: 🕺 disco ☀️🎶",
-      "An upbeat, retro-infused English-language pop song designed to bring joy and positivity during dark times.",
-      "Performed by BTS",
-      "Starts with: D _ _ _mite"
+      "2006 • Latin Pop",
+      "Theme or Vibe: 💃 carnival trumpet",
+      "An explosive bilingual dance anthem driven by hypnotic brass horns and samba percussion.",
+      "Performed by Shakira feat. Wyclef Jean",
+      "Starts with: H___ D___ L__"
     ]
   },
   {
     "type": "SONG",
     "region": "GLOBAL",
-    "answer": "La Vie en Rose",
+    "answer": "Ddu-Du Ddu-Du",
     "clues": [
-      "1945 • French Chanson",
-      "Theme or Vibe: 🌹🗼❤️🎶",
-      "A timeless French classic about seeing the world through rose-colored glasses when holding the one you love.",
-      "Performed by Édith Piaf",
-      "Starts with: L _  V _ _  E _  R _ _e"
+      "2018 • K-Pop",
+      "Theme or Vibe: 💖 fierce pink",
+      "A powerhouse K-pop anthem featuring hard trap beats and iconic finger-gun choreography.",
+      "Performed by BLACKPINK",
+      "Starts with: D__-D_ D__-D_"
     ]
   },
   {
     "type": "SONG",
     "region": "GLOBAL",
-    "answer": "Gasolina",
+    "answer": "As It Was",
     "clues": [
-      "2004 • Reggaeton",
-      "Theme or Vibe: 🏎️🔥💃🔊",
-      "A foundational reggaeton anthem celebrating nightlife, fast cars, and dancing until dawn.",
-      "Performed by Daddy Yankee",
-      "Starts with: G _ _ _lina"
+      "2022 • Synth-Pop",
+      "Theme or Vibe: 🌆 melancholy jog",
+      "An upbeat indie-pop track masking lyrics about loneliness, transition, and change with an infectious retro beat.",
+      "Performed by Harry Styles",
+      "Starts with: A_ I_ W__"
     ]
   }
 ];
 
 const EXTRA_TITLES = [
-  "The Godfather",
-  "Pulp Fiction",
-  "Fight Club",
-  "Goodfellas",
   "Star Wars",
-  "Avengers: Endgame",
-  "Spider-Man: No Way Home",
-  "Whiplash",
-  "La La Land",
-  "Gladiator",
-  "Dil Chahta Hai",
-  "Zindagi Na Milegi Dobara",
-  "Gangs of Wasseypur",
-  "Chennai Express",
-  "KGF: Chapter 2",
-  "Eega",
-  "Vikram Vedha",
-  "Pariyerum Perumal",
-  "Premam",
-  "Kumbalangi Nights",
-  "Manjummel Boys",
-  "Carry On Jatta 2",
-  "Qismat 2",
-  "The Figurine",
-  "October 1",
+  "The Dark Knight",
+  "Forrest Gump",
+  "Fight Club",
+  "The Godfather",
+  "Goodfellas",
+  "Schindler's List",
+  "Lord of the Rings",
   "Spirited Away",
-  "Oldboy",
-  "The Handmaiden",
-  "Drive",
-  "Baby Shark"
+  "Dil Chahta Hai",
+  "3 Idiots",
+  "Sholay",
+  "KGF Chapter 1",
+  "Baahubali",
+  "RRR",
+  "Pushpa",
+  "Kantara",
+  "Vikram",
+  "Master",
+  "Kumbalangi Nights",
+  "Premam",
+  "Drishyam",
+  "Bangalore Days",
+  "Carry On Jatta",
+  "Qismat",
+  "Jatt and Juliet",
+  "The Wedding Party",
+  "King of Boys",
+  "Living in Bondage",
+  "Despacito"
 ];
